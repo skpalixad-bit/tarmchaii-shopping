@@ -1153,11 +1153,20 @@
       .status-sel { padding: 6px 10px; border-radius: 6px; border: 1px solid var(--line-strong); font-size: 12px; font-weight: 900; cursor: pointer; background: var(--surface); }
 
       .toast {
-        position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(90px);
+        position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+        opacity: 0; pointer-events: none;
         background: var(--ink); color: #fff; padding: 11px 20px; border-radius: var(--radius-sm);
-        font-size: 13.5px; font-weight: 900; z-index: 140; transition: transform 0.25s ease;
+        font-size: 13.5px; font-weight: 900; z-index: 140; transition: transform 0.25s ease, opacity 0.25s ease;
+        max-width: calc(100vw - 28px); text-align: center;
       }
-      .toast.show { transform: translateX(-50%) translateY(0); }
+      .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+      /* Mobile-only helpers (hidden on desktop) */
+      .mobile-bottom-nav { display: none; }
+      .mobile-add-toggle { display: none; }
+      .admin-mobile-cards { display: none; }
+      .as-tabs-row { display: flex; flex-direction: column; gap: 4px; }
+      .as-footer-actions { margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.12); display: flex; flex-direction: column; gap: 8px; }
 
       /* ================= RESPONSIVE ================= */
       @media (max-width: 1060px) {
@@ -1167,77 +1176,263 @@
         .admin-sidebar { position: static; }
       }
       @media (max-width: 768px) {
-        body { padding-bottom: 84px; }
+        body { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
         .container, .hero > div, .controls-bar, .sourcing-band > div, .ed-card, .contact-section > div { min-width: 0; max-width: 100%; }
-        .promo-bar { font-size: 11px; padding: 7px 10px; gap: 8px; }
+        .promo-bar { font-size: 10.5px; padding: 6px 10px; gap: 6px; line-height: 1.3; }
+        .promo-bar > span:first-child, .promo-bar > .promo-sep:first-of-type { display: none; }
         .header-inner { padding: 9px 12px; gap: 6px; }
         .brand-logo { width: 34px; height: 34px; flex-shrink: 0; }
-        .brand-title { font-size: 13.5px; white-space: nowrap; }
+        .brand-title { font-size: 14px; white-space: nowrap; }
         .brand-sub, .nav-links, .btn-cart > span:first-of-type { display: none; }
         .mobile-nav-strip { display: flex; }
         .btn-admin-toggle { padding: 6px 10px; font-size: 11px; }
         .btn-cart { padding: 6px 10px; font-size: 12px; gap: 5px; }
-        .container { padding: 0 14px; }
+        .container { padding: 0 12px; }
 
-        .hero { padding: 20px 0 24px; gap: 24px; }
-        .hero h1 { font-size: 29px; }
-        .hero-desc { font-size: 14px; }
-        .hero-cta-row { gap: 8px; }
-        .btn-primary, .btn-outline { width: 100%; justify-content: center; padding: 12px 16px; font-size: 13.5px; }
-        .hero-metrics { margin-top: 22px; padding-top: 16px; text-align: center; }
-        .hm-val { font-size: 21px; }
-        .hm-lbl { font-size: 11px; }
+        /* Native Mobile Bottom App Bar */
+        .mobile-bottom-nav {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          position: fixed;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          z-index: 75;
+          background: rgba(255, 255, 255, 0.96);
+          backdrop-filter: blur(16px);
+          border-top: 1px solid var(--line-strong);
+          padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+          box-shadow: 0 -8px 24px rgba(22, 21, 29, 0.08);
+        }
+        .mbn-btn {
+          border: none;
+          background: transparent;
+          color: var(--muted);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 3px;
+          padding: 5px 4px;
+          font-size: 10.5px;
+          font-weight: 900;
+          cursor: pointer;
+          position: relative;
+          border-radius: 8px;
+        }
+        .mbn-btn svg.ico { width: 19px; height: 19px; }
+        .mbn-btn.active { color: var(--pink); }
+        .mbn-badge {
+          position: absolute;
+          top: 1px;
+          right: calc(50% - 20px);
+          min-width: 17px;
+          height: 17px;
+          padding: 0 4px;
+          border-radius: 999px;
+          background: var(--pink);
+          color: #fff;
+          font-family: var(--font-num);
+          font-size: 10px;
+          font-weight: 900;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .mbn-badge.zero { display: none; }
 
-        /* Mobile Editorial Stage scaled cleanly */
-        .editorial-stage { max-width: 100%; aspect-ratio: 1 / 1.04; padding: 14px; border-radius: 14px; }
-        .ef-1 { left: 14px; top: 14px; width: 47%; }
-        .ef-2 { right: 14px; top: 18px; width: 41%; }
-        .ef-3 { right: 14px; bottom: 14px; width: 46%; }
-        .ef-4 { left: 14px; bottom: 16px; width: 41%; }
+        .hero { padding: 16px 0 20px; gap: 20px; }
+        .hero-eyebrow { font-size: 10.5px; margin-bottom: 10px; }
+        .hero h1 { font-size: 27px; }
+        .hero-desc { font-size: 13.5px; margin-top: 12px; }
+        .hero-cta-row { margin-top: 18px; gap: 8px; }
+        .btn-primary, .btn-outline { width: 100%; justify-content: center; padding: 12px 16px; font-size: 13.5px; min-height: 44px; }
+        .hero-metrics { margin-top: 18px; padding-top: 14px; text-align: center; }
+        .hm-val { font-size: 20px; }
+        .hm-lbl { font-size: 10.5px; }
+
+        /* Mobile Editorial Stage */
+        .editorial-stage { max-width: 100%; aspect-ratio: 1 / 1.02; padding: 12px; border-radius: 14px; }
+        .ef-1 { left: 12px; top: 12px; width: 46%; }
+        .ef-2 { right: 12px; top: 12px; width: 44%; }
+        .ef-3 { right: 12px; bottom: 12px; width: 46%; }
+        .ef-4 { left: 12px; bottom: 12px; width: 44%; }
         .ed-frame { padding: 4px; border-radius: 9px; }
         .ed-frame-cap { font-size: 9.5px; margin-top: 4px; }
-        .seal-hub { width: 112px; height: 112px; }
-        .seal-logo-upright { width: 66px; height: 66px; }
-        .cat-visual-strip { display: flex; overflow-x: auto; scrollbar-width: none; gap: 8px; margin-bottom: 16px; }
+        .ed-frame-cap.top { margin-bottom: 4px; }
+        .seal-hub { width: 106px; height: 106px; }
+        .seal-logo-upright { width: 62px; height: 62px; }
+        .cat-visual-strip { display: flex; overflow-x: auto; scrollbar-width: none; gap: 8px; margin-bottom: 12px; padding-bottom: 2px; }
         .cat-visual-strip::-webkit-scrollbar { display: none; }
         .cv-item { flex-shrink: 0; padding: 6px 10px; }
         .cv-item img { width: 36px; height: 36px; }
 
-        .ticker-band { margin-bottom: 28px; padding: 9px 0; }
-        .ticker-track { font-size: 12px; }
+        .ticker-band { margin-bottom: 24px; padding: 8px 0; }
+        .ticker-track { font-size: 11.5px; }
+        .section-head { margin-bottom: 14px; gap: 12px; }
+        .section-title { font-size: 22px; }
+        .section-sub { font-size: 12.5px; }
         .price-mode-switch { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
-        .pm-btn { padding: 8px; font-size: 12px; text-align: center; }
-        .controls-bar { padding: 12px; }
-        .search-row { flex-direction: column; }
-        .search-wrap input, .sort-select, .sourcing-form input, .c-form input, .c-form textarea, .cust-form input, .cust-form select, .cust-form textarea { font-size: 16px; }
-        .cat-pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-        .cat-pills::-webkit-scrollbar { display: none; }
-        .cat-pill { white-space: nowrap; flex-shrink: 0; font-size: 12.5px; }
+        .pm-btn { padding: 9px 8px; font-size: 12px; text-align: center; min-height: 40px; }
+        .controls-bar { padding: 10px !important; margin-bottom: 14px; }
+        .search-row { flex-direction: column; gap: 8px; }
+        .search-wrap input, .sort-select, .sourcing-form input, .c-form input, .c-form textarea, .cust-form input, .cust-form select, .cust-form textarea, .form-group input, .form-group select, .form-group textarea, #admin-search {
+          font-size: 16px !important;
+        }
 
-        .product-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 40px; }
+        /* Crisp 2-col Mobile Product Cards */
+        .product-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 34px; }
         .p-quick-bar { display: none; }
         .p-body { padding: 10px; }
+        .p-top-meta { font-size: 10px; }
         .p-name { font-size: 13px; min-height: 35px; }
         .p-price { font-size: 15.5px; }
-        .btn-add, .btn-view { padding: 8px; font-size: 11.5px; }
+        .p-old { font-size: 11px; }
+        .p-actions { padding-top: 10px; gap: 6px; }
+        .btn-add, .btn-view { padding: 8px 6px; font-size: 11.5px; min-height: 36px; }
 
         .process-grid, .sourcing-band, .editorial-split, .contact-section, .footer-inner, .addr-2col { grid-template-columns: 1fr; }
-        .proc-col { padding: 20px 0 !important; border-right: none; border-bottom: 1px solid var(--line); }
+        .proc-col { padding: 18px 0 !important; border-right: none; border-bottom: 1px solid var(--line); }
         .proc-col:last-child { border-bottom: none; }
-        .sourcing-band, .ed-card, .contact-section { padding: 24px 18px; gap: 20px; }
+        .sourcing-band, .ed-card, .contact-section { padding: 22px 16px; gap: 18px; }
 
-        .overlay { padding: 10px; align-items: flex-end; }
-        .modal-card { grid-template-columns: 1fr; max-height: 92dvh; }
+        /* Mobile Bottom-Sheet Product Modal */
+        .overlay { padding: 0; align-items: flex-end; }
+        .modal-card { grid-template-columns: 1fr; max-height: 92dvh; border-radius: 18px 18px 0 0; border-bottom: none; }
         .modal-img-col { padding: 14px 14px 0; background: var(--surface); }
-        .modal-img-box { height: 230px; aspect-ratio: auto; }
-        .modal-info-col { padding: 18px; }
+        .modal-img-box { height: 225px; aspect-ratio: auto; }
+        .modal-info-col { padding: 16px 16px calc(18px + env(safe-area-inset-bottom)); }
+        .var-btn { min-height: 38px; padding: 7px 13px; }
 
-        .drawer { max-width: 100%; height: 100dvh; }
-        .drawer-head, .drawer-body { padding: 14px 16px; }
+        /* Mobile Fullscreen Checkout Drawer */
+        .drawer { max-width: 100%; height: 100dvh; border-left: none; }
+        .drawer-head { padding: 13px 16px; }
+        .drawer-body { padding: 14px 16px; }
         .drawer-foot { padding: 12px 16px calc(14px + env(safe-area-inset-bottom)); }
-        .float-cart-bar { bottom: calc(12px + env(safe-area-inset-bottom)); width: calc(100vw - 24px); justify-content: space-between; padding: 9px 10px 9px 14px; }
-        .admin-kpis { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-        #panel-overview > div, #panel-settings > div { grid-template-columns: 1fr !important; }
+        .branch-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 3px; }
+        .branch-chips::-webkit-scrollbar { display: none; }
+        .b-chip { flex-shrink: 0; white-space: nowrap; min-height: 34px; }
+        .ship-opt { padding: 12px; }
+        .btn-wa { min-height: 46px; }
+
+        /* Floating Checkout Dock above Bottom Nav */
+        .float-cart-bar {
+          bottom: calc(68px + env(safe-area-inset-bottom));
+          width: calc(100vw - 24px);
+          justify-content: space-between;
+          padding: 9px 10px 9px 14px;
+          gap: 10px;
+        }
+        .fcb-price { font-size: 15px; }
+        .fcb-btn { padding: 9px 13px; font-size: 12px; }
+        .toast { top: 64px; bottom: auto; transform: translateX(-50%) translateY(-16px); box-shadow: 0 12px 28px rgba(22, 21, 29, 0.25); }
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+        /* ================= MOBILE ADMIN PRO APP MODE ================= */
+        #admin-view { padding: 12px 0 36px; }
+        .admin-shell { gap: 14px; }
+        .admin-sidebar { padding: 12px; border-radius: 14px; }
+        .as-head {
+          padding: 0 2px 10px;
+          margin-bottom: 10px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 8px;
+        }
+        .as-tabs-row {
+          flex-direction: row;
+          overflow-x: auto;
+          scrollbar-width: none;
+          gap: 6px;
+          padding-bottom: 2px;
+        }
+        .as-tabs-row::-webkit-scrollbar { display: none; }
+        .as-tab {
+          width: auto;
+          flex-shrink: 0;
+          white-space: nowrap;
+          padding: 9px 12px;
+          font-size: 12.5px;
+          margin-bottom: 0;
+          gap: 6px;
+          background: rgba(255, 255, 255, 0.08);
+        }
+        .as-footer-actions {
+          margin-top: 10px;
+          padding-top: 10px;
+          flex-direction: row;
+          gap: 8px;
+        }
+        .as-footer-actions button { min-height: 38px; font-size: 12px !important; padding: 8px 10px !important; }
+
+        .admin-kpis { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
+        .akpi { padding: 13px; }
+        .akpi-l { font-size: 11px; }
+        .akpi-v { font-size: 18px !important; }
+        .admin-card { padding: 14px; margin-bottom: 14px; }
+        .admin-card h3 { font-size: 15px; margin-bottom: 11px; }
+        #panel-overview > div, #panel-settings > div { grid-template-columns: 1fr !important; gap: 12px !important; }
+        .cat-bar-row { grid-template-columns: 112px 1fr 56px; font-size: 11.5px; gap: 8px; }
+
+        /* Collapsible Add/Edit Form on Mobile so Product List shows first! */
+        .mobile-add-toggle {
+          display: flex;
+          width: 100%;
+          align-items: center;
+          justify-content: space-between;
+          background: var(--ink);
+          color: #fff;
+          border: none;
+          border-radius: var(--radius-sm);
+          padding: 13px 15px;
+          font-size: 14px;
+          font-weight: 900;
+          cursor: pointer;
+          margin-bottom: 12px;
+        }
+        #admin-form-card.mobile-collapsed { display: none; }
+        .form-2col { grid-template-columns: 1fr 1fr; gap: 8px; }
+        #admin-search { width: 100%; }
+
+        /* Swap wide desktop Admin Table for crisp Touch Product Cards on Phone! */
+        .admin-table-wrap { display: none; }
+        .admin-mobile-cards { display: flex; flex-direction: column; gap: 10px; }
+        .amc-card {
+          border: 1px solid var(--line-strong);
+          border-radius: 10px;
+          padding: 12px;
+          background: var(--bg);
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .amc-top { display: flex; gap: 10px; align-items: flex-start; }
+        .amc-top img { width: 58px; height: 58px; border-radius: 8px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--line); }
+        .amc-info { flex: 1; min-width: 0; }
+        .amc-name { font-size: 13.5px; font-weight: 900; line-height: 1.3; color: var(--ink); }
+        .amc-meta { font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+        .amc-price { font-family: var(--font-num); font-size: 15px; font-weight: 900; color: var(--pink); margin-top: 3px; }
+        .amc-bottom {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 8px;
+          padding-top: 9px;
+          border-top: 1px solid var(--line);
+          flex-wrap: wrap;
+        }
+        .amc-stock { display: inline-flex; align-items: center; gap: 6px; }
+        .amc-stock .stk-btn { width: 34px; height: 34px; font-size: 16px; border-radius: 7px; }
+        .amc-btns { display: flex; gap: 6px; }
+        .amc-btns .t-btn { padding: 8px 11px; font-size: 12px; min-height: 34px; }
+
+        /* Mobile Order Cards */
+        .order-card { padding: 13px; gap: 10px; }
+        .order-actions-col { width: 100%; align-items: stretch !important; text-align: left !important; border-top: 1px solid var(--line); padding-top: 10px; }
+        .order-actions-row { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+        .order-actions-row .t-btn, .order-actions-row .status-sel { width: 100%; min-height: 40px; text-align: center; font-size: 12px; }
+
         .mythos-credit { width: 100%; }
       }
     </style>
@@ -1534,17 +1729,21 @@
       <div class="admin-shell">
         <aside class="admin-sidebar">
           <div class="as-head">
-            <div style="font-family:var(--font-num);font-size:10.5px;font-weight:900;letter-spacing:2px;color:#ff77bc;">MYTHOS ADMIN PRO</div>
-            <div style="font-size:16.5px;font-weight:900;margin-top:3px;">Tarmchaii Backend</div>
+            <div>
+              <div style="font-family:var(--font-num);font-size:10px;font-weight:900;letter-spacing:2px;color:#ff77bc;">MYTHOS ADMIN PRO</div>
+              <div style="font-size:16px;font-weight:900;margin-top:2px;">Tarmchaii Backend</div>
+            </div>
           </div>
-          <button class="as-tab active" data-tab="overview" onclick="switchAdminTab('overview')"><span>ພາບລວມ &amp; ສະຖິຕິ</span></button>
-          <button class="as-tab" data-tab="products" onclick="switchAdminTab('products')"><span>ຈັດການສິນຄ້າ</span><span class="as-pill" id="tab-cnt-prod">20</span></button>
-          <button class="as-tab" data-tab="orders" onclick="switchAdminTab('orders')"><span>ລາຍການອໍເດີ້</span><span class="as-pill" id="tab-cnt-ord">3</span></button>
-          <button class="as-tab" data-tab="settings" onclick="switchAdminTab('settings')"><span>ຂົນສົ່ງ &amp; ຕັ້ງຄ່າ</span></button>
+          <div class="as-tabs-row">
+            <button class="as-tab active" data-tab="overview" onclick="switchAdminTab('overview')"><span>ພາບລວມ</span></button>
+            <button class="as-tab" data-tab="products" onclick="switchAdminTab('products')"><span>ສິນຄ້າ</span><span class="as-pill" id="tab-cnt-prod">20</span></button>
+            <button class="as-tab" data-tab="orders" onclick="switchAdminTab('orders')"><span>ອໍເດີ້</span><span class="as-pill" id="tab-cnt-ord">3</span></button>
+            <button class="as-tab" data-tab="settings" onclick="switchAdminTab('settings')"><span>ຂົນສົ່ງ &amp; ຕັ້ງຄ່າ</span></button>
+          </div>
 
-          <div style="margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.12);display:flex;flex-direction:column;gap:8px;">
-            <button class="btn-primary" style="width:100%;justify-content:center;padding:10px;font-size:13px;background:var(--pink);border-color:var(--pink);" onclick="switchView('store')">ກັບເບິ່ງໜ້າຮ້ານ</button>
-            <button class="t-btn" style="width:100%;padding:9px;background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.16);color:#fff;" onclick="resetDemoData()">ຣີເຊັດຂໍ້ມູນຕົວຢ່າງ</button>
+          <div class="as-footer-actions">
+            <button class="btn-primary" style="flex:1;width:100%;justify-content:center;padding:10px;font-size:13px;background:var(--pink);border-color:var(--pink);" onclick="switchView('store')">ກັບເບິ່ງໜ້າຮ້ານ</button>
+            <button class="t-btn" style="flex:1;width:100%;padding:9px;background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.16);color:#fff;" onclick="resetDemoData()">ຣີເຊັດຂໍ້ມູນ</button>
           </div>
         </aside>
 
@@ -1570,8 +1769,12 @@
           </div>
 
           <div id="panel-products" class="admin-panel">
+            <button type="button" class="mobile-add-toggle" id="mobile-add-toggle" onclick="toggleMobileProductForm()">
+              <span id="mobile-add-toggle-lbl">+ ເພີ່ມສິນຄ້າໃໝ່</span>
+              <span style="font-family:var(--font-num);font-size:12px;opacity:0.8;">ເປີດ / ປິດຟອມ</span>
+            </button>
             <div class="crud-grid">
-              <div class="admin-card">
+              <div class="admin-card mobile-collapsed" id="admin-form-card">
                 <h3 id="form-heading">ເພີ່ມສິນຄ້າໃໝ່</h3>
                 <form id="product-form" onsubmit="saveProduct(event)">
                   <input type="hidden" id="f-id" />
@@ -1613,12 +1816,13 @@
                   <h3 style="margin:0;">ລາຍການສິນຄ້າ (ປັບສະຕັອກ &amp; ເຊື່ອງ/ສະແດງ)</h3>
                   <input id="admin-search" type="text" placeholder="ຄົ້ນຫາສິນຄ້າ..." oninput="renderAdminTable()" style="padding:8px 12px;border-radius:8px;border:1px solid var(--line-strong);font-size:13px;font-weight:700;" />
                 </div>
-                <div style="overflow-x:auto;">
+                <div class="admin-table-wrap" style="overflow-x:auto;">
                   <table class="admin-table">
                     <thead><tr><th>ສິນຄ້າ</th><th>ລາຄາ</th><th>ສະຕັອກ</th><th>ສະຖານະ</th><th>ຈັດການ</th></tr></thead>
                     <tbody id="admin-tbody"></tbody>
                   </table>
                 </div>
+                <div class="admin-mobile-cards" id="admin-mobile-cards"></div>
               </div>
             </div>
           </div>
@@ -1822,6 +2026,27 @@
     </footer>
 
     <div id="toast" class="toast"></div>
+
+    <!-- NATIVE MOBILE BOTTOM APP BAR -->
+    <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Mobile Navigation">
+      <button class="mbn-btn active" id="mbn-home" onclick="scrollToSec('hero'); setBottomNav('home')">
+        <svg class="ico" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>ໜ້າຫຼັກ</span>
+      </button>
+      <button class="mbn-btn" id="mbn-catalog" onclick="scrollToSec('catalog'); setBottomNav('catalog')">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>ສິນຄ້າ</span>
+      </button>
+      <button class="mbn-btn" id="mbn-cart" onclick="openCart()">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="mbn-badge zero" id="mbn-cart-badge">0</span>
+        <span>ກະຕ່າ</span>
+      </button>
+      <button class="mbn-btn" id="mbn-admin" onclick="toggleAdmin()">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        <span id="mbn-admin-lbl">ຫຼັງບ້ານ</span>
+      </button>
+    </nav>
 
     <script>
       const WA_NUMBER = "8562054232626";
@@ -2233,6 +2458,21 @@
         else cart.push({ key, id: product.id, name: product.name, variant, qty });
         updateCartBadge();
       }
+      function setBottomNav(activeKey) {
+        ["home", "catalog", "admin"].forEach(k => {
+          const el = document.getElementById("mbn-" + k);
+          if (el) el.classList.toggle("active", k === activeKey);
+        });
+      }
+      function toggleMobileProductForm(forceOpen) {
+        const card = document.getElementById("admin-form-card");
+        if (!card) return;
+        const willOpen = typeof forceOpen === "boolean" ? forceOpen : card.classList.contains("mobile-collapsed");
+        card.classList.toggle("mobile-collapsed", !willOpen);
+        const lbl = document.getElementById("mobile-add-toggle-lbl");
+        if (lbl) lbl.textContent = willOpen ? "✕ ປິດຟອມເພີ່ມ/ແກ້ໄຂສິນຄ້າ" : "+ ເພີ່ມສິນຄ້າໃໝ່";
+      }
+
       function updateCartBadge() {
         const count = cart.reduce((s, i) => s + i.qty, 0);
         const sub = cart.reduce((s, i) => {
@@ -2240,6 +2480,8 @@
           return s + getEffectivePrice(p) * i.qty;
         }, 0);
         document.getElementById("cart-badge").textContent = count;
+        const mb = document.getElementById("mbn-cart-badge");
+        if (mb) { mb.textContent = count; mb.classList.toggle("zero", count === 0); }
         const bar = document.getElementById("float-cart-bar");
         const isAdmin = document.getElementById("admin-view").style.display === "block";
         document.getElementById("fcb-count").textContent = `${count} ລາຍການໃນກະຕ່າ (${priceMode === "wholesale" ? "ລາຄາຕົວແທນ" : "ລາຄາປີກ"})`;
@@ -2449,6 +2691,9 @@
         const btn = document.getElementById("admin-toggle-btn");
         btn.classList.toggle("active", isAdmin);
         btn.querySelector("span").textContent = isAdmin ? "ໜ້າຮ້ານ" : "ຫຼັງບ້ານ Pro";
+        const mbAdminLbl = document.getElementById("mbn-admin-lbl");
+        if (mbAdminLbl) mbAdminLbl.textContent = isAdmin ? "ໜ້າຮ້ານ" : "ຫຼັງບ້ານ";
+        setBottomNav(isAdmin ? "admin" : "home");
         updateCartBadge();
         if (isAdmin) renderAdminAll();
         else { renderCategories(); renderCatalog(); }
@@ -2548,6 +2793,39 @@
             </tr>
           `;
         }).join("");
+
+        const mobWrap = document.getElementById("admin-mobile-cards");
+        if (mobWrap) {
+          mobWrap.innerHTML = rows.map(p => {
+            const imgSrc = p.imgData || p.img || "assets/products/p_tumbler.jpg";
+            const vis = p.visible !== false;
+            return `
+              <div class="amc-card">
+                <div class="amc-top">
+                  <img src="${imgSrc}" alt="${p.name}" />
+                  <div class="amc-info">
+                    <div class="amc-name">${p.name}</div>
+                    <div class="amc-meta">${p.sku} · ${p.cat}</div>
+                    <div class="amc-price">${fmtLAK(p.price)}</div>
+                  </div>
+                  <button class="t-btn t-vis ${vis ? "" : "off"}" onclick="toggleVisible(${p.id})">${vis ? "ສະແດງ" : "ເຊື່ອງ"}</button>
+                </div>
+                <div class="amc-bottom">
+                  <div class="amc-stock">
+                    <span style="font-size:11.5px;color:var(--muted);font-weight:700;">ສະຕັອກ:</span>
+                    <button class="stk-btn" onclick="quickRestock(${p.id}, -1)">−</button>
+                    <span style="min-width:26px;text-align:center;font-family:var(--font-num);font-weight:900;font-size:14px;color:${p.stock < 10 ? "var(--red)" : "var(--ink)"};">${p.stock}</span>
+                    <button class="stk-btn" onclick="quickRestock(${p.id}, 1)">+</button>
+                  </div>
+                  <div class="amc-btns">
+                    <button class="t-btn t-edit" onclick="editProduct(${p.id})">ແກ້ໄຂ</button>
+                    <button class="t-btn t-del" onclick="deleteProduct(${p.id})">ລຶບ</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
       }
 
       function renderAdminOrders() {
@@ -2567,9 +2845,9 @@
                 <div style="font-size:12.5px;font-weight:900;color:var(--pink);margin-top:2px;">ສາຂາ/ຈຸດສົ່ງ: ${o.branch}</div>
                 <div style="font-size:12px;color:var(--muted);margin-top:4px;">${o.items}</div>
               </div>
-              <div style="text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:7px;">
-                <div style="font-family:var(--font-num);font-size:17px;font-weight:900;">${fmtLAK(o.total)}</div>
-                <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+              <div class="order-actions-col" style="text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:7px;">
+                <div style="font-family:var(--font-num);font-size:17px;font-weight:900;color:var(--pink);">${fmtLAK(o.total)}</div>
+                <div class="order-actions-row" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
                   <button class="t-btn t-edit" onclick="copyOrderWaybill(${idx})">ກັອບປີ້ໃບປະໜ້າກ່ອງ</button>
                   <select class="status-sel" onchange="updateOrderStatus(${idx}, this.value)">
                     <option value="ລໍຖ້າໂອນ" ${o.status === "ລໍຖ້າໂອນ" ? "selected" : ""}>ລໍຖ້າໂອນ</option>
@@ -2656,6 +2934,7 @@
       function editProduct(id) {
         const p = products.find(x => x.id === id);
         if (!p) return;
+        toggleMobileProductForm(true);
         document.getElementById("form-heading").textContent = `ແກ້ໄຂສິນຄ້າ (${p.sku})`;
         document.getElementById("f-id").value = p.id;
         document.getElementById("f-name").value = p.name;
@@ -2667,7 +2946,7 @@
         document.getElementById("f-desc").value = p.desc;
         document.getElementById("f-img-data").value = p.imgData || "";
         document.getElementById("upload-preview").innerHTML = `<img src="${p.imgData || p.img}" />`;
-        window.scrollTo({ top: 140, behavior: "smooth" });
+        document.getElementById("admin-form-card")?.scrollIntoView({ behavior: "smooth", block: "start" });
       }
       function deleteProduct(id) {
         const p = products.find(x => x.id === id);
@@ -2681,6 +2960,7 @@
         document.getElementById("f-id").value = "";
         document.getElementById("f-img-data").value = "";
         document.getElementById("upload-preview").innerHTML = "ຕົວຢ່າງຮູບສິນຄ້າຈະສະແດງບ່ອນນີ້";
+        toggleMobileProductForm(false);
       }
       function resetDemoData() {
         products = structuredClone(DEFAULT_PRODUCTS);
