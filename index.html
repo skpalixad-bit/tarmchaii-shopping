@@ -1,0 +1,2537 @@
+<!doctype html>
+<html lang="lo">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TARMCHAII SHOPPING — ສິນຄ້າລາຄາໂຮງງານ · ເລືອກສິນຄ້າ &amp; ຂົນສົ່ງເອງໄດ້</title>
+    <style>
+      @font-face {
+        font-family: "MiSansLao";
+        src: url("assets/fonts/MiSansLao-Heavy.otf") format("opentype");
+        font-weight: 900;
+      }
+      @font-face {
+        font-family: "MiSansLao";
+        src: url("assets/fonts/MiSansLao-Bold.otf") format("opentype");
+        font-weight: 700;
+      }
+      @font-face {
+        font-family: "NotoSansLao";
+        src: url("assets/fonts/NotoSansLao-Bold.ttf") format("truetype");
+        font-weight: 700;
+      }
+
+      :root {
+        --pink: #ff1e8e;
+        --pink-dark: #d90f76;
+        --pink-soft: #fff0f8;
+        --pink-border: #ffcce6;
+        --indigo: #3726b5;
+        --indigo-dark: #221682;
+        --indigo-soft: #eef0ff;
+        --ink: #151326;
+        --muted: #63607a;
+        --bg: #faf9f7;
+        --card: #ffffff;
+        --line: rgba(21, 19, 38, 0.09);
+        --green: #16a34a;
+        --green-dark: #15803d;
+        --amber: #d97706;
+        --red: #e11d48;
+        --font: "MiSansLao", "NotoSansLao", -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-num: "Helvetica Neue", -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        font-family: var(--font);
+        background: var(--bg);
+        background-image: radial-gradient(rgba(55, 38, 181, 0.055) 1px, transparent 1px);
+        background-size: 24px 24px;
+        color: var(--ink);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      button, input, select, textarea { font-family: inherit; }
+      img { max-width: 100%; display: block; }
+
+      /* ================= TOP BAR ================= */
+      .promo-bar {
+        background: var(--ink);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 9px 20px;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .promo-bar .hl { color: #ff80c3; }
+      .promo-bar .badge-mini {
+        background: var(--pink);
+        color: #fff;
+        padding: 2px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 900;
+      }
+
+      /* ================= STICKY HEADER ================= */
+      .header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--line);
+      }
+      .header-inner {
+        max-width: 1260px;
+        margin: 0 auto;
+        padding: 12px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .brand-lockup {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+      }
+      .brand-logo {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2.5px solid var(--pink);
+        box-shadow: 0 4px 12px rgba(255, 30, 142, 0.22);
+      }
+      .brand-title {
+        font-family: var(--font-num);
+        font-size: 19px;
+        font-weight: 900;
+        letter-spacing: -0.3px;
+        line-height: 1.1;
+      }
+      .brand-title span { color: var(--pink); }
+      .brand-sub { font-size: 12px; color: var(--muted); font-weight: 700; }
+
+      .nav-links { display: flex; align-items: center; gap: 4px; }
+      .nav-btn {
+        background: transparent;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--muted);
+        cursor: pointer;
+        transition: all 0.16s;
+      }
+      .nav-btn:hover, .nav-btn.active { background: var(--pink-soft); color: var(--pink); }
+
+      .header-actions { display: flex; align-items: center; gap: 10px; }
+      .btn-admin-toggle {
+        border: 1.5px solid var(--indigo);
+        background: var(--indigo-soft);
+        color: var(--indigo);
+        padding: 8px 16px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 900;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.18s;
+      }
+      .btn-admin-toggle:hover, .btn-admin-toggle.active { background: var(--indigo); color: #fff; }
+      .btn-cart {
+        border: none;
+        background: var(--pink);
+        color: #fff;
+        padding: 9px 18px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 900;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 8px 20px rgba(255, 30, 142, 0.28);
+        transition: transform 0.15s, background 0.15s;
+      }
+      .btn-cart:hover { background: var(--pink-dark); transform: translateY(-1px); }
+      .cart-count {
+        background: #fff;
+        color: var(--pink);
+        min-width: 22px;
+        height: 22px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-num);
+        font-size: 12px;
+        font-weight: 900;
+        padding: 0 6px;
+      }
+
+      .container { max-width: 1260px; margin: 0 auto; padding: 0 24px; }
+
+      /* ================= HERO WITH FLOATING PRODUCT MOSAIC ================= */
+      .hero { padding: 30px 0 18px; }
+      .hero-card {
+        position: relative;
+        border-radius: 32px;
+        background: radial-gradient(circle at 82% 20%, rgba(255, 30, 142, 0.22) 0%, rgba(255, 255, 255, 0) 52%),
+                    radial-gradient(circle at 10% 90%, rgba(55, 38, 181, 0.14) 0%, rgba(255, 255, 255, 0) 48%),
+                    linear-gradient(135deg, #ffffff 0%, #fff4fa 60%, #f3f1ff 100%);
+        border: 1.5px solid var(--pink-border);
+        padding: 44px 48px;
+        display: grid;
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 36px;
+        align-items: center;
+        overflow: hidden;
+      }
+      .hero-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 16px;
+        border-radius: 999px;
+        background: var(--pink);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 900;
+        margin-bottom: 16px;
+      }
+      .hero h1 {
+        font-size: clamp(32px, 4vw, 50px);
+        font-weight: 900;
+        line-height: 1.18;
+        letter-spacing: -0.5px;
+      }
+      .hero h1 span { color: var(--pink); }
+      .hero-desc { margin-top: 14px; font-size: 15.5px; color: var(--muted); max-width: 560px; }
+      .hero-cta-row { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
+      .btn-primary {
+        border: none;
+        background: var(--pink);
+        color: #fff;
+        padding: 13px 26px;
+        border-radius: 999px;
+        font-size: 15px;
+        font-weight: 900;
+        cursor: pointer;
+        box-shadow: 0 10px 24px rgba(255, 30, 142, 0.28);
+        transition: all 0.18s;
+      }
+      .btn-primary:hover { background: var(--pink-dark); transform: translateY(-1px); }
+      .btn-outline {
+        border: 1.5px solid var(--ink);
+        background: #fff;
+        color: var(--ink);
+        padding: 13px 22px;
+        border-radius: 999px;
+        font-size: 15px;
+        font-weight: 900;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.18s;
+      }
+      .btn-outline:hover { background: var(--ink); color: #fff; }
+      .hero-stats {
+        margin-top: 28px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(21, 19, 38, 0.1);
+        display: flex;
+        gap: 32px;
+        flex-wrap: wrap;
+      }
+      .stat-v { font-family: var(--font-num); font-size: 24px; font-weight: 900; color: var(--indigo); line-height: 1.1; }
+      .stat-l { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+
+      /* Hero Real Product Collage + Mascot */
+      .hero-collage {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .hc-tile {
+        border-radius: 22px;
+        overflow: hidden;
+        background: #fff;
+        border: 3px solid #fff;
+        box-shadow: 0 18px 38px rgba(21, 19, 38, 0.12);
+        aspect-ratio: 1 / 1;
+        position: relative;
+      }
+      .hc-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s; }
+      .hc-tile:hover img { transform: scale(1.06); }
+      .hc-tile.offset { transform: translateY(16px); }
+      .hc-center-badge {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 104px;
+        height: 104px;
+        border-radius: 50%;
+        border: 5px solid #fff;
+        overflow: hidden;
+        box-shadow: 0 18px 38px rgba(255, 30, 142, 0.38);
+        z-index: 4;
+      }
+      .hc-center-badge img { width: 100%; height: 100%; object-fit: cover; }
+
+      /* ================= KINETIC BRAND MARQUEE ================= */
+      .marquee-wrap {
+        margin: 18px 0 24px;
+        border-radius: 16px;
+        background: linear-gradient(90deg, #151326 0%, var(--indigo) 50%, var(--pink) 100%);
+        color: #fff;
+        overflow: hidden;
+        padding: 13px 0;
+        box-shadow: 0 12px 28px rgba(55, 38, 181, 0.16);
+      }
+      .marquee-track {
+        display: flex;
+        gap: 32px;
+        white-space: nowrap;
+        font-size: 14px;
+        font-weight: 900;
+        letter-spacing: 0.5px;
+        animation: marquee 26s linear infinite;
+      }
+      @keyframes marquee {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+      }
+
+      /* ================= MYTHOS 3-STEP HOW TO ORDER ================= */
+      .steps-strip {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-bottom: 34px;
+      }
+      .step-card {
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(8px);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 20px 22px;
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      }
+      .step-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--pink-border);
+        box-shadow: 0 16px 32px rgba(21, 19, 38, 0.06);
+      }
+      .step-num {
+        width: 40px;
+        height: 40px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, var(--pink), var(--indigo));
+        color: #fff;
+        font-family: var(--font-num);
+        font-size: 15px;
+        font-weight: 900;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 8px 18px rgba(255, 30, 142, 0.25);
+      }
+      .step-title { font-size: 15px; font-weight: 900; color: var(--ink); }
+      .step-desc { font-size: 12.5px; color: var(--muted); font-weight: 700; margin-top: 3px; line-height: 1.45; }
+
+      /* ================= FLOATING BOTTOM CART DOCK ================= */
+      .float-cart-bar {
+        position: fixed;
+        bottom: 22px;
+        left: 50%;
+        transform: translateX(-50%) translateY(120px);
+        z-index: 65;
+        background: rgba(21, 19, 38, 0.96);
+        backdrop-filter: blur(14px);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 999px;
+        padding: 10px 12px 10px 22px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        box-shadow: 0 22px 48px rgba(15, 13, 36, 0.38);
+        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        max-width: calc(100vw - 28px);
+      }
+      .float-cart-bar.visible { transform: translateX(-50%) translateY(0); }
+      .fcb-info { display: flex; flex-direction: column; line-height: 1.2; }
+      .fcb-top { font-size: 12px; color: rgba(255, 255, 255, 0.72); font-weight: 700; }
+      .fcb-price { font-family: var(--font-num); font-size: 17px; font-weight: 900; color: #ff80c3; }
+      .fcb-btn {
+        border: none;
+        background: linear-gradient(135deg, var(--pink), #ff4aa6);
+        color: #fff;
+        padding: 11px 20px;
+        border-radius: 999px;
+        font-size: 13.5px;
+        font-weight: 900;
+        cursor: pointer;
+        white-space: nowrap;
+        box-shadow: 0 8px 20px rgba(255, 30, 142, 0.35);
+      }
+      .fcb-btn:hover { filter: brightness(1.06); }
+
+      /* Product Quick Hover Pill */
+      .p-quick-hover {
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        padding: 7px 12px;
+        border-radius: 12px;
+        background: rgba(21, 19, 38, 0.82);
+        backdrop-filter: blur(8px);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 900;
+        text-align: center;
+        opacity: 0;
+        transform: translateY(8px);
+        transition: all 0.22s ease;
+      }
+      .p-card:hover .p-quick-hover { opacity: 1; transform: translateY(0); }
+      .stock-dot {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--green);
+        margin-right: 5px;
+      }
+      .stock-dot.low { background: var(--amber); }
+
+      /* ================= CATALOG + WHOLESALE SWITCHER ================= */
+      .section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+        flex-wrap: wrap;
+      }
+      .section-title { font-size: 28px; font-weight: 900; color: var(--ink); }
+      .section-title span { color: var(--pink); }
+      .section-sub { font-size: 14px; color: var(--muted); font-weight: 700; }
+
+      /* Creative Retail vs Reseller Price Toggle */
+      .price-mode-switch {
+        display: inline-flex;
+        background: #fff;
+        border: 1.5px solid var(--pink-border);
+        border-radius: 999px;
+        padding: 4px;
+        gap: 4px;
+        box-shadow: 0 6px 18px rgba(255, 30, 142, 0.1);
+      }
+      .pm-btn {
+        border: none;
+        background: transparent;
+        padding: 8px 16px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 900;
+        color: var(--muted);
+        cursor: pointer;
+        transition: all 0.18s;
+      }
+      .pm-btn.active { background: var(--pink); color: #fff; }
+      .pm-btn.active.wholesale { background: var(--indigo); color: #ffd400; }
+
+      .controls-bar {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 16px 18px;
+        margin-bottom: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .search-row { display: flex; gap: 12px; flex-wrap: wrap; }
+      .search-wrap { flex: 1; min-width: 240px; position: relative; }
+      .search-wrap input {
+        width: 100%;
+        padding: 12px 16px 12px 44px;
+        border-radius: 14px;
+        border: 1.5px solid var(--line);
+        background: var(--bg);
+        font-size: 15px;
+        font-weight: 700;
+        outline: none;
+      }
+      .search-wrap input:focus { border-color: var(--pink); background: #fff; }
+      .search-ico { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 16px; color: var(--muted); }
+      .sort-select {
+        padding: 12px 16px;
+        border-radius: 14px;
+        border: 1.5px solid var(--line);
+        background: #fff;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .cat-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+      .cat-pill {
+        border: 1.5px solid var(--line);
+        background: #fff;
+        color: var(--ink);
+        padding: 8px 16px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.16s;
+      }
+      .cat-pill:hover { border-color: var(--pink); color: var(--pink); }
+      .cat-pill.active { background: var(--pink); border-color: var(--pink); color: #fff; }
+
+      /* ================= PRODUCT GRID ================= */
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+        margin-bottom: 48px;
+      }
+      .p-card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      }
+      .p-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 38px rgba(21, 19, 38, 0.09);
+        border-color: var(--pink-border);
+      }
+      .p-thumb {
+        position: relative;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        cursor: pointer;
+        background: #f6f4f9;
+      }
+      .p-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.35s ease;
+      }
+      .p-card:hover .p-thumb img { transform: scale(1.06); }
+      .p-badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--pink);
+        color: #fff;
+        font-family: var(--font-num);
+        font-size: 11px;
+        font-weight: 900;
+      }
+      .p-wholesale-tag {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.94);
+        color: var(--indigo);
+        font-size: 11px;
+        font-weight: 900;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      }
+      .p-wholesale-tag.ws-active { background: var(--indigo); color: #ffd400; }
+      .p-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+      .p-cat { font-size: 11px; font-weight: 900; color: var(--indigo); margin-bottom: 4px; }
+      .p-name {
+        font-size: 15.5px;
+        font-weight: 900;
+        color: var(--ink);
+        line-height: 1.34;
+        cursor: pointer;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .p-name:hover { color: var(--pink); }
+      .p-price-row { margin-top: 10px; display: flex; align-items: baseline; gap: 8px; }
+      .p-price { font-family: var(--font-num); font-size: 19px; font-weight: 900; color: var(--pink); }
+      .p-price.ws { color: var(--indigo); }
+      .p-old { font-family: var(--font-num); font-size: 13px; color: var(--muted); text-decoration: line-through; }
+      .p-meta { margin-top: 5px; font-size: 12px; color: var(--muted); font-weight: 700; display: flex; justify-content: space-between; }
+      .p-actions { margin-top: auto; padding-top: 14px; display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+      .btn-add {
+        border: none;
+        background: var(--ink);
+        color: #fff;
+        padding: 10px 12px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 900;
+        cursor: pointer;
+        transition: background 0.16s;
+      }
+      .btn-add:hover { background: var(--pink); }
+      .btn-view {
+        border: 1.5px solid var(--line);
+        background: #fff;
+        color: var(--ink);
+        padding: 10px 12px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 900;
+        cursor: pointer;
+      }
+      .btn-view:hover { border-color: var(--ink); }
+
+      /* ================= CREATIVE CUSTOM SOURCING REQUEST BOX ================= */
+      .sourcing-banner {
+        margin-bottom: 52px;
+        border-radius: 28px;
+        background: linear-gradient(135deg, #151326 0%, var(--indigo-dark) 56%, var(--pink-dark) 100%);
+        color: #fff;
+        padding: 36px 40px;
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 32px;
+        align-items: center;
+      }
+      .sourcing-banner h2 { font-size: 28px; font-weight: 900; line-height: 1.25; }
+      .sourcing-banner h2 span { color: #ffd400; }
+      .sourcing-banner p { margin-top: 10px; font-size: 15px; opacity: 0.9; }
+      .sourcing-form {
+        background: rgba(255, 255, 255, 0.11);
+        border: 1.5px solid rgba(255, 255, 255, 0.22);
+        border-radius: 20px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .sourcing-form input {
+        width: 100%;
+        padding: 11px 14px;
+        border-radius: 12px;
+        border: none;
+        font-size: 14px;
+        font-weight: 700;
+        outline: none;
+      }
+
+      /* ================= ABOUT & CONTACT ================= */
+      .about-section { margin-bottom: 52px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+      .about-card { background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 34px; }
+      .about-card.pink-card { background: linear-gradient(145deg, var(--indigo) 0%, #5b21b6 65%, var(--pink) 100%); color: #fff; border: none; }
+      .about-card h2 { font-size: 25px; font-weight: 900; margin-bottom: 10px; }
+      .about-card p { font-size: 15px; line-height: 1.65; color: var(--muted); }
+      .about-card.pink-card p { color: rgba(255, 255, 255, 0.9); }
+      .about-list { list-style: none; margin-top: 16px; display: flex; flex-direction: column; gap: 9px; font-size: 14.5px; font-weight: 700; }
+
+      .contact-section {
+        margin-bottom: 64px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        padding: 38px;
+        display: grid;
+        grid-template-columns: 1fr 1.1fr;
+        gap: 34px;
+      }
+      .c-row { display: flex; align-items: center; gap: 14px; padding: 13px 16px; border-radius: 15px; background: var(--bg); margin-bottom: 10px; font-weight: 700; font-size: 14.5px; }
+      .c-form { display: flex; flex-direction: column; gap: 11px; }
+      .c-form input, .c-form textarea { width: 100%; padding: 12px 15px; border-radius: 13px; border: 1.5px solid var(--line); font-size: 14px; font-weight: 700; outline: none; }
+      .c-form input:focus, .c-form textarea:focus { border-color: var(--pink); }
+
+      .footer {
+        background: #100e23;
+        color: rgba(255, 255, 255, 0.85);
+        padding: 46px 24px 32px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .footer-inner {
+        max-width: 1260px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1.3fr 1fr auto;
+        gap: 28px;
+        align-items: center;
+      }
+      .footer strong { color: #ff80c3; }
+      .mythos-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 18px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, rgba(55, 38, 181, 0.35), rgba(255, 30, 142, 0.22));
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        text-decoration: none;
+        color: #fff;
+        transition: transform 0.2s, border-color 0.2s;
+      }
+      .mythos-badge:hover { transform: translateY(-2px); border-color: rgba(255, 128, 195, 0.65); }
+      .mythos-m {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+        background: linear-gradient(135deg, #4f46e5, #a855f7, #ff1e8e);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-num);
+        font-size: 18px;
+        font-weight: 900;
+        color: #fff;
+        box-shadow: 0 6px 18px rgba(168, 85, 247, 0.4);
+      }
+
+      /* ================= MODAL & DRAWER ================= */
+      .overlay {
+        position: fixed; inset: 0; background: rgba(16, 14, 34, 0.58); backdrop-filter: blur(4px);
+        z-index: 80; display: none; align-items: center; justify-content: center; padding: 20px;
+      }
+      .overlay.open { display: flex; }
+      .modal-card {
+        background: #fff; border-radius: 26px; max-width: 860px; width: 100%; max-height: 92vh;
+        overflow-y: auto; display: grid; grid-template-columns: 1fr 1.15fr; position: relative;
+        box-shadow: 0 32px 72px rgba(0, 0, 0, 0.35);
+      }
+      .modal-close {
+        position: absolute; top: 16px; right: 16px; width: 38px; height: 38px; border-radius: 50%;
+        border: none; background: rgba(21, 19, 38, 0.08); font-size: 18px; font-weight: 900; cursor: pointer; z-index: 5;
+      }
+      .modal-img-col { background: var(--bg); display: flex; align-items: center; justify-content: center; padding: 24px; }
+      .modal-img-box { width: 100%; aspect-ratio: 1 / 1; border-radius: 20px; overflow: hidden; }
+      .modal-img-box img { width: 100%; height: 100%; object-fit: cover; }
+      .modal-info-col { padding: 30px; display: flex; flex-direction: column; gap: 13px; }
+      .variant-row { display: flex; gap: 8px; flex-wrap: wrap; }
+      .var-btn { padding: 7px 14px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; font-size: 13px; font-weight: 700; cursor: pointer; }
+      .var-btn.active { border-color: var(--pink); background: var(--pink-soft); color: var(--pink); }
+      .qty-row { display: flex; align-items: center; gap: 12px; }
+      .qty-box { display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: 12px; overflow: hidden; }
+      .qty-box button { width: 36px; height: 36px; border: none; background: var(--bg); font-size: 17px; font-weight: 900; cursor: pointer; }
+      .qty-box span { min-width: 40px; text-align: center; font-family: var(--font-num); font-weight: 900; }
+      .btn-wa {
+        border: none; background: var(--green); color: #fff; padding: 13px 18px; border-radius: 14px;
+        font-size: 15px; font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      }
+      .btn-wa:hover { background: var(--green-dark); }
+
+      /* CART DRAWER */
+      .drawer-overlay {
+        position: fixed; inset: 0; background: rgba(16, 14, 34, 0.58); backdrop-filter: blur(6px);
+        z-index: 90; display: none; justify-content: flex-end;
+      }
+      .drawer-overlay.open { display: flex; }
+      .drawer { width: 100%; max-width: 540px; height: 100%; background: #fff; display: flex; flex-direction: column; box-shadow: -24px 0 64px rgba(0, 0, 0, 0.28); }
+      .drawer-head { padding: 18px 24px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; background: linear-gradient(90deg, #fff, #fff5fa); }
+      .drawer-body { flex: 1; overflow-y: auto; padding: 18px 24px; display: flex; flex-direction: column; gap: 16px; }
+      .free-ship-bar {
+        background: var(--pink-soft);
+        border: 1px solid var(--pink-border);
+        border-radius: 14px;
+        padding: 12px 14px;
+        font-size: 12.5px;
+        font-weight: 900;
+        color: var(--ink);
+      }
+      .fs-track { margin-top: 8px; height: 8px; border-radius: 999px; background: rgba(255, 30, 142, 0.16); overflow: hidden; }
+      .fs-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--pink), var(--indigo)); transition: width 0.3s ease; }
+      .cart-item { display: flex; gap: 12px; align-items: center; padding: 11px; border-radius: 16px; background: var(--bg); border: 1px solid var(--line); }
+      .ci-thumb { width: 58px; height: 58px; border-radius: 12px; overflow: hidden; flex-shrink: 0; }
+      .ci-thumb img { width: 100%; height: 100%; object-fit: cover; }
+      .ci-info { flex: 1; min-width: 0; }
+      .ci-name { font-size: 14px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .ci-sub { font-size: 12px; color: var(--muted); font-weight: 700; }
+      .ci-price { font-family: var(--font-num); font-size: 14px; font-weight: 900; color: var(--pink); }
+
+      .ship-section-title { font-size: 14.5px; font-weight: 900; color: var(--ink); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; }
+      .ship-grid { display: flex; flex-direction: column; gap: 8px; }
+      .ship-opt {
+        border: 1.5px solid var(--line); border-radius: 14px; padding: 11px 14px; cursor: pointer;
+        display: flex; align-items: center; justify-content: space-between; gap: 10px; transition: all 0.16s;
+      }
+      .ship-opt:hover { border-color: var(--pink); }
+      .ship-opt.active { border-color: var(--pink); background: var(--pink-soft); box-shadow: 0 6px 16px rgba(255, 30, 142, 0.1); }
+      .ship-tag {
+        display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 10px; font-weight: 900; color: #fff; margin-right: 6px;
+      }
+      .branch-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+      .b-chip {
+        border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 5px 11px;
+        border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all 0.15s;
+      }
+      .b-chip:hover, .b-chip.active { border-color: var(--pink); color: var(--pink); background: var(--pink-soft); }
+
+      .cust-form { display: flex; flex-direction: column; gap: 10px; }
+      .addr-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+      .field-wrap { display: flex; flex-direction: column; gap: 4px; }
+      .field-lbl { font-size: 11.5px; font-weight: 900; color: var(--muted); padding-left: 2px; }
+      .field-lbl .req { color: var(--pink); }
+      .cust-form input, .cust-form select, .cust-form textarea {
+        width: 100%; padding: 10px 13px; border-radius: 12px; border: 1.5px solid var(--line);
+        background: #fff; font-size: 13.5px; font-weight: 700; color: var(--ink); outline: none; transition: border-color 0.16s, box-shadow 0.16s;
+      }
+      .cust-form input:focus, .cust-form select:focus, .cust-form textarea:focus {
+        border-color: var(--pink); box-shadow: 0 0 0 3px rgba(255, 30, 142, 0.12);
+      }
+      .cust-form input.err, .cust-form select.err { border-color: var(--red); background: #fff1f2; }
+
+      /* LIVE WAYBILL SHIPPING STICKER PREVIEW */
+      .waybill-card {
+        border: 2px solid var(--ink);
+        border-radius: 16px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 10px 24px rgba(21, 19, 38, 0.08);
+      }
+      .wb-top {
+        padding: 9px 14px;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 12px;
+        font-weight: 900;
+      }
+      .wb-body { padding: 12px 14px; font-size: 12.5px; line-height: 1.55; }
+      .wb-row { display: flex; justify-content: space-between; gap: 10px; }
+      .wb-addr-box {
+        margin-top: 8px;
+        padding: 9px 11px;
+        border-radius: 10px;
+        background: var(--bg);
+        border: 1px dashed rgba(21, 19, 38, 0.22);
+        font-weight: 700;
+      }
+      .wb-barcode {
+        margin-top: 10px;
+        padding-top: 8px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: var(--font-num);
+        font-size: 11px;
+        color: var(--muted);
+        font-weight: 900;
+      }
+      .wb-bars {
+        height: 18px;
+        width: 110px;
+        background: repeating-linear-gradient(90deg, #151326 0 2px, transparent 2px 4px, #151326 4px 5px, transparent 5px 8px, #151326 8px 11px, transparent 11px 13px);
+        opacity: 0.78;
+      }
+
+      .wa-preview { background: #f0fdf4; border: 1.5px dashed #86efac; border-radius: 14px; padding: 11px 13px; font-size: 11.5px; color: #14532d; white-space: pre-wrap; line-height: 1.5; max-height: 150px; overflow-y: auto; }
+      .drawer-foot { padding: 14px 24px 18px; border-top: 1px solid var(--line); background: #fff; }
+      .sum-row { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 700; margin-bottom: 5px; color: var(--muted); }
+      .sum-row.total { font-size: 18px; font-weight: 900; color: var(--ink); margin: 8px 0 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+      .sum-row.total span:last-child { color: var(--pink); font-family: var(--font-num); }
+
+      /* ================= ADMIN DASHBOARD PRO ================= */
+      #admin-view { display: none; padding: 26px 0 70px; }
+      .admin-shell { display: grid; grid-template-columns: 245px 1fr; gap: 22px; align-items: start; }
+      .admin-sidebar {
+        background: var(--ink);
+        color: #fff;
+        border-radius: 24px;
+        padding: 22px 16px;
+        position: sticky;
+        top: 90px;
+      }
+      .as-head { padding: 4px 10px 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); margin-bottom: 14px; }
+      .as-tab {
+        width: 100%;
+        text-align: left;
+        background: transparent;
+        border: none;
+        color: rgba(255, 255, 255, 0.78);
+        padding: 12px 14px;
+        border-radius: 14px;
+        font-size: 14px;
+        font-weight: 900;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 6px;
+        transition: all 0.16s;
+      }
+      .as-tab:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+      .as-tab.active { background: var(--pink); color: #fff; }
+      .as-pill { background: rgba(255, 255, 255, 0.2); padding: 2px 8px; border-radius: 999px; font-family: var(--font-num); font-size: 11px; }
+
+      .admin-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+      .akpi { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+      .akpi-l { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+      .akpi-v { font-family: var(--font-num); font-size: 24px; font-weight: 900; color: var(--indigo); margin-top: 4px; }
+
+      .admin-panel { display: none; }
+      .admin-panel.active { display: block; }
+      .admin-card { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 22px; margin-bottom: 20px; }
+      .admin-card h3 { font-size: 17px; font-weight: 900; margin-bottom: 14px; }
+      .crud-grid { display: grid; grid-template-columns: 340px 1fr; gap: 20px; align-items: start; }
+      .form-group { margin-bottom: 11px; }
+      .form-group label { display: block; font-size: 12.5px; font-weight: 900; color: var(--ink); margin-bottom: 4px; }
+      .form-group input, .form-group select, .form-group textarea {
+        width: 100%; padding: 9px 12px; border-radius: 10px; border: 1.5px solid var(--line); font-size: 13.5px; font-weight: 700;
+      }
+      .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .upload-preview {
+        width: 100%; height: 130px; border-radius: 14px; border: 2px dashed var(--pink-border);
+        background: var(--pink-soft); display: flex; align-items: center; justify-content: center;
+        overflow: hidden; margin-top: 8px; font-size: 12.5px; color: var(--pink); font-weight: 900;
+      }
+      .upload-preview img { width: 100%; height: 100%; object-fit: cover; }
+
+      table.admin-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+      table.admin-table th { text-align: left; padding: 10px 10px; border-bottom: 2px solid var(--line); color: var(--muted); font-size: 12px; }
+      table.admin-table td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+      .t-btn { border: none; padding: 5px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 900; cursor: pointer; }
+      .t-edit { background: var(--indigo-soft); color: var(--indigo); }
+      .t-del { background: #ffe4e6; color: var(--red); }
+      .t-vis { background: #dcfce7; color: #15803d; }
+      .t-vis.off { background: #f1f5f9; color: var(--muted); }
+      .stk-btn { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); font-weight: 900; cursor: pointer; }
+
+      /* Overview Chart & Orders */
+      .cat-bar-row { display: grid; grid-template-columns: 160px 1fr 70px; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 13px; font-weight: 900; }
+      .cb-track { height: 12px; border-radius: 999px; background: var(--bg); overflow: hidden; }
+      .cb-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--pink), var(--indigo)); }
+      .order-card {
+        border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 12px;
+        display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+      }
+      .status-sel {
+        padding: 7px 12px; border-radius: 999px; border: 1.5px solid var(--line);
+        font-size: 12.5px; font-weight: 900; cursor: pointer;
+      }
+
+      .toast {
+        position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(90px);
+        background: var(--ink); color: #fff; padding: 12px 22px; border-radius: 999px;
+        font-size: 14px; font-weight: 900; box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25); z-index: 120; transition: transform 0.25s ease;
+      }
+      .toast.show { transform: translateX(-50%) translateY(0); }
+
+      .mobile-nav-strip {
+        display: none;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px;
+        padding: 8px 14px;
+        border-top: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.96);
+      }
+      .mobile-nav-strip::-webkit-scrollbar { display: none; }
+      .mobile-nav-strip .nav-btn { white-space: nowrap; flex-shrink: 0; padding: 6px 13px; font-size: 13px; background: var(--bg); }
+      .mobile-nav-strip .nav-btn.active { background: var(--pink-soft); color: var(--pink); }
+
+      @media (max-width: 1060px) {
+        .product-grid { grid-template-columns: repeat(3, 1fr); }
+        .admin-shell, .crud-grid { grid-template-columns: 1fr; }
+        .admin-sidebar { position: static; }
+      }
+      @media (max-width: 768px) {
+        html, body { max-width: 100%; overflow-x: hidden; }
+        body { padding-bottom: 84px; }
+        .container, .hero-card, .hero-card > div, .step-card, .step-card > div, .controls-bar, .sourcing-banner, .sourcing-banner > div, .about-card, .contact-section, .contact-section > div {
+          min-width: 0;
+          max-width: 100%;
+        }
+        .promo-bar { font-size: 11px; padding: 7px 10px; gap: 6px; line-height: 1.35; }
+        .header-inner { padding: 9px 12px; gap: 6px; }
+        .brand-lockup { gap: 8px; min-width: 0; }
+        .brand-logo { width: 34px; height: 34px; border-width: 2px; flex-shrink: 0; }
+        .brand-title { font-size: 13.5px; white-space: nowrap; }
+        .brand-sub { display: none; }
+        .nav-links { display: none; }
+        .mobile-nav-strip { display: flex; }
+        .header-actions { gap: 6px; flex-shrink: 0; }
+        .btn-admin-toggle { padding: 6px 10px; font-size: 11px; gap: 4px; white-space: nowrap; }
+        .btn-cart { padding: 6px 10px; font-size: 12px; gap: 5px; white-space: nowrap; }
+        .btn-cart > span:first-of-type { display: none; }
+        .container { padding: 0 12px; }
+
+        .hero { padding: 14px 0 12px; }
+        .hero-card {
+          grid-template-columns: 1fr;
+          padding: 22px 18px;
+          gap: 22px;
+          border-radius: 24px;
+        }
+        .hero-kicker { font-size: 11.5px; padding: 5px 12px; margin-bottom: 10px; }
+        .hero h1 { font-size: 27px; line-height: 1.2; }
+        .hero-desc { font-size: 13.5px; margin-top: 10px; }
+        .hero-cta-row { margin-top: 16px; gap: 8px; }
+        .btn-primary, .btn-outline { padding: 11px 16px; font-size: 13.5px; width: 100%; justify-content: center; }
+        .hero-stats { margin-top: 18px; padding-top: 14px; gap: 0; display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
+        .stat-v { font-size: 19px; }
+        .stat-l { font-size: 11px; }
+        .hero-collage { gap: 10px; padding-bottom: 10px; }
+        .hc-tile { border-radius: 16px; border-width: 2.5px; }
+        .hc-tile.offset { transform: translateY(10px); }
+        .hc-center-badge { width: 76px; height: 76px; border-width: 4px; }
+
+        .marquee-wrap { margin: 14px 0 16px; padding: 10px 0; border-radius: 12px; }
+        .marquee-track { font-size: 12.5px; gap: 22px; }
+
+        .steps-strip { grid-template-columns: 1fr; gap: 10px; margin-bottom: 24px; }
+        .step-card { padding: 14px 16px; border-radius: 18px; }
+        .step-num { width: 34px; height: 34px; border-radius: 11px; font-size: 13px; }
+        .step-title { font-size: 14px; }
+        .step-desc { font-size: 12px; }
+
+        .section-head { gap: 12px; margin-bottom: 14px; }
+        .section-title { font-size: 22px; }
+        .section-sub { font-size: 12.5px; }
+        .price-mode-switch { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+        .pm-btn { padding: 8px 10px; font-size: 12px; text-align: center; }
+
+        .controls-bar { padding: 12px; border-radius: 16px; gap: 10px; margin-bottom: 16px; }
+        .search-row { flex-direction: column; gap: 8px; }
+        .search-wrap { min-width: 0; }
+        .search-wrap input, .sort-select { font-size: 16px; padding: 10px 14px; }
+        .search-wrap input { padding-left: 40px; }
+        .cat-pills { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+        .cat-pills::-webkit-scrollbar { display: none; }
+        .cat-pill { white-space: nowrap; flex-shrink: 0; padding: 7px 13px; font-size: 12.5px; }
+
+        .product-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 34px; }
+        .p-card { border-radius: 16px; }
+        .p-badge, .p-wholesale-tag { top: 8px; font-size: 10px; padding: 3px 7px; }
+        .p-badge { left: 8px; }
+        .p-wholesale-tag { right: 8px; }
+        .p-quick-hover { display: none; }
+        .p-body { padding: 10px; }
+        .p-cat { font-size: 10px; }
+        .p-name { font-size: 13px; line-height: 1.3; min-height: 34px; }
+        .p-price-row { margin-top: 6px; gap: 5px; flex-wrap: wrap; }
+        .p-price { font-size: 15.5px; }
+        .p-old { font-size: 11px; }
+        .p-meta { font-size: 10.5px; margin-top: 4px; }
+        .p-actions { padding-top: 9px; gap: 6px; grid-template-columns: 1fr auto; }
+        .btn-add { padding: 8px 8px; font-size: 11.5px; border-radius: 10px; }
+        .btn-view { padding: 8px 9px; font-size: 11.5px; border-radius: 10px; }
+
+        .sourcing-banner, .about-section, .contact-section, .footer-inner { grid-template-columns: 1fr; }
+        .sourcing-banner, .about-card, .contact-section { padding: 22px 18px; border-radius: 22px; gap: 18px; }
+        .sourcing-banner h2 { font-size: 22px; }
+        .sourcing-form input, .c-form input, .c-form textarea, .cust-form input, .cust-form select, .cust-form textarea { font-size: 16px; }
+
+        /* Mobile Product Modal */
+        .overlay { padding: 10px; align-items: flex-end; }
+        .modal-card {
+          grid-template-columns: 1fr;
+          border-radius: 24px 24px 16px 16px;
+          max-height: 92dvh;
+          padding: 0;
+        }
+        .modal-img-col { padding: 16px 16px 0; background: #fff; }
+        .modal-img-box { max-height: 250px; aspect-ratio: auto; height: 240px; }
+        .modal-info-col { padding: 18px 18px 22px; gap: 10px; }
+        .modal-info-col h2 { font-size: 19px !important; }
+
+        /* Mobile Fullscreen Checkout Drawer */
+        .drawer { max-width: 100%; height: 100dvh; }
+        .drawer-head { padding: 14px 16px; }
+        .drawer-body { padding: 14px 16px; }
+        .drawer-foot { padding: 12px 16px calc(14px + env(safe-area-inset-bottom)); }
+        .addr-2col { grid-template-columns: 1fr; }
+
+        /* Mobile Floating Cart Bar */
+        .float-cart-bar {
+          bottom: calc(12px + env(safe-area-inset-bottom));
+          width: calc(100vw - 24px);
+          justify-content: space-between;
+          padding: 9px 10px 9px 16px;
+          gap: 10px;
+        }
+        .fcb-top { font-size: 11px; }
+        .fcb-price { font-size: 15px; }
+        .fcb-btn { padding: 10px 14px; font-size: 12.5px; }
+
+        /* Mobile Admin Dashboard */
+        #admin-view { padding: 14px 0 50px; }
+        .admin-sidebar { padding: 14px; border-radius: 18px; }
+        .admin-kpis { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .akpi { padding: 14px; }
+        .akpi-v { font-size: 19px; }
+        .admin-card { padding: 16px; border-radius: 18px; }
+        #panel-overview > div, #panel-settings > div { grid-template-columns: 1fr !important; }
+        .cat-bar-row { grid-template-columns: 115px 1fr 56px; font-size: 11.5px; gap: 8px; }
+        .footer { padding: 32px 16px 26px; }
+        .mythos-badge { width: 100%; justify-content: flex-start; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="promo-bar">
+      <span class="badge-mini">FACTORY PRICE · -20%</span>
+      <span>ຮ້ານ Tarmchaii shopping · <span class="hl">ສິນຄ້າລາຄາໂຮງງານ · ຮັບສັ່ງເຄື່ອງທົ່ວໄປ · ຮັບຕົວແທນທົ່ວປະເທດ</span> · 020 5423 2626</span>
+    </div>
+
+    <header class="header">
+      <div class="header-inner">
+        <div class="brand-lockup" onclick="switchView('store')">
+          <img class="brand-logo" src="assets/tarmchaii-logo.jpg" alt="Tarmchaii Shopping" />
+          <div>
+            <div class="brand-title">TARMCHAII <span>SHOPPING</span></div>
+            <div class="brand-sub">ສິນຄ້າລາຄາໂຮງງານ · ເລືອກຂົນສົ່ງເອງໄດ້</div>
+          </div>
+        </div>
+
+        <nav class="nav-links" id="store-nav">
+          <button class="nav-btn active" onclick="scrollToSec('hero')">ໜ້າຫຼັກ</button>
+          <button class="nav-btn" onclick="scrollToSec('catalog')">ສິນຄ້າ (20)</button>
+          <button class="nav-btn" onclick="scrollToSec('sourcing')">ຝາກສັ່ງເຄື່ອງ</button>
+          <button class="nav-btn" onclick="scrollToSec('about')">ຕົວແທນ</button>
+          <button class="nav-btn" onclick="scrollToSec('contact')">ຕິດຕໍ່</button>
+        </nav>
+
+        <div class="header-actions">
+          <button id="admin-toggle-btn" class="btn-admin-toggle" onclick="toggleAdmin()">
+            ⚙️ <span>ຫຼັງບ້ານ Pro</span>
+          </button>
+          <button class="btn-cart" onclick="openCart()">
+            🛒 <span>ກະຕ່າ</span> <span class="cart-count" id="cart-badge">0</span>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-nav-strip" id="mobile-nav">
+        <button class="nav-btn active" onclick="scrollToSec('hero')">🏠 ໜ້າຫຼັກ</button>
+        <button class="nav-btn" onclick="scrollToSec('catalog')">🛍️ ສິນຄ້າ (20)</button>
+        <button class="nav-btn" onclick="scrollToSec('sourcing')">✨ ຝາກສັ່ງເຄື່ອງ</button>
+        <button class="nav-btn" onclick="scrollToSec('about')">🤝 ຕົວແທນ (-20%)</button>
+        <button class="nav-btn" onclick="scrollToSec('contact')">📞 ຕິດຕໍ່</button>
+      </div>
+    </header>
+
+    <!-- ===================== STOREFRONT VIEW ===================== -->
+    <main id="store-view" class="container">
+      <!-- HERO WITH REAL PRODUCT PHOTO MOSAIC -->
+      <section id="hero" class="hero">
+        <div class="hero-card">
+          <div>
+            <div class="hero-kicker">🔥 ສິນຄ້າລາຄາໂຮງງານ · ຊື້ປີກ-ຊື້ສົ່ງ</div>
+            <h1>ຊື້ເຄື່ອງ <span>“ຕາມໃຈ”</span><br />ເລືອກສິນຄ້າ &amp; ຂົນສົ່ງເອງໄດ້!</h1>
+            <p class="hero-desc">
+              ຄັດສັນສິນຄ້າຄຸນນະພາບລາຄາໂຮງງານ ຄົບທັງເຄື່ອງໃຊ້ໃນບ້ານ, ແຟຊັ່ນ, ສະກິນແຄຣ໌, ໄອທີ ແລະ ແມ່ &amp; ເດັກ.
+              ກົດສະຫຼັບເບິ່ງ<strong>ລາຄາຕົວແທນ (-20%)</strong>, ເລືອກຂົນສົ່ງທີ່ສະດວກ ແລ້ວສັ່ງເຂົ້າ WhatsApp ໄດ້ໃນ 1 ຄລິກ!
+            </p>
+            <div class="hero-cta-row">
+              <button class="btn-primary" onclick="scrollToSec('catalog')">🛍️ ເລືອກຊື້ສິນຄ້າເລີຍ</button>
+              <button class="btn-outline" onclick="setPriceMode('wholesale'); scrollToSec('catalog');">🤝 ເບິ່ງລາຄາຕົວແທນ (-20%)</button>
+            </div>
+            <div class="hero-stats">
+              <div><div class="stat-v" id="stat-products">20</div><div class="stat-l">ລາຍການພ້ອມສົ່ງ</div></div>
+              <div><div class="stat-v" id="stat-discount">-20%</div><div class="stat-l">ສ່ວນຫຼຸດຕົວແທນ</div></div>
+              <div><div class="stat-v">18 ແຂວງ</div><div class="stat-l">ອານຸສິດ · HAL · ມີໄຊ</div></div>
+            </div>
+          </div>
+
+          <div class="hero-collage">
+            <div class="hc-tile"><img src="assets/products/p_tumbler.jpg" alt="Tumblers" /></div>
+            <div class="hc-tile offset"><img src="assets/products/p_fashion.jpg" alt="Fashion Bag" /></div>
+            <div class="hc-tile"><img src="assets/products/p_skincare.jpg" alt="Skincare" /></div>
+            <div class="hc-tile offset"><img src="assets/products/p_gadget.jpg" alt="Gadgets" /></div>
+            <div class="hc-center-badge"><img src="assets/tarmchaii-logo.jpg" alt="Tarmchaii" /></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KINETIC MARQUEE -->
+      <div class="marquee-wrap">
+        <div class="marquee-track">
+          <span>★ TARMCHAII SHOPPING</span>
+          <span>🔥 ສິນຄ້າລາຄາໂຮງງານ</span>
+          <span>🚚 ເລືອກຂົນສົ່ງເອງໄດ້: ອານຸສິດ · ຮຸ່ງອາລຸນ · ມີໄຊ · Rider</span>
+          <span>🤝 ຮັບຕົວແທນຈຳໜ່າຍທົ່ວປະເທດ (ຫຼຸດ 20%)</span>
+          <span>📦 ຮັບສັ່ງເຄື່ອງທົ່ວໄປຕາມອໍເດີ້</span>
+          <span>💬 WhatsApp 020 5423 2626</span>
+          <span>★ TARMCHAII SHOPPING</span>
+          <span>🔥 ສິນຄ້າລາຄາໂຮງງານ</span>
+          <span>🚚 ເລືອກຂົນສົ່ງເອງໄດ້: ອານຸສິດ · ຮຸ່ງອາລຸນ · ມີໄຊ · Rider</span>
+          <span>🤝 ຮັບຕົວແທນຈຳໜ່າຍທົ່ວປະເທດ (ຫຼຸດ 20%)</span>
+          <span>📦 ຮັບສັ່ງເຄື່ອງທົ່ວໄປຕາມອໍເດີ້</span>
+          <span>💬 WhatsApp 020 5423 2626</span>
+        </div>
+      </div>
+
+      <!-- MYTHOS 3-STEP ORDER FLOW -->
+      <section class="steps-strip">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div>
+            <div class="step-title">ເລືອກສິນຄ້າ &amp; ໂໝດລາຄາ</div>
+            <div class="step-desc">ກົດເບິ່ງຮູບແທ້, ເລືອກສີ/ຂະໜາດ ຫຼື ສະຫຼັບເບິ່ງລາຄາຕົວແທນ -20% ໄດ້ທັນທີ</div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div>
+            <div class="step-title">ເລືອກຂົນສົ່ງ &amp; ກອກທີ່ຢູ່ເອງ</div>
+            <div class="step-desc">ເລືອກ ອານຸສິດ · ຮຸ່ງອາລຸນ · ມີໄຊ · Rider ພ້ອມກອກ ບ້ານ–ເມືອງ–ແຂວງ &amp; ເບີໂທ</div>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div>
+            <div class="step-title">ອອກໃບປະໜ້າກ່ອງ &amp; ສົ່ງ WhatsApp</div>
+            <div class="step-desc">ລະບົບສ້າງບິນ &amp; ໃບປະໜ້າກ່ອງອັດຕະໂນມັດ ກົດສົ່ງເຂົ້າ WhatsApp ຮ້ານໃນ 1 ຄລິກ</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATALOG -->
+      <section id="catalog">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">ສິນຄ້າທັງໝົດ <span>Tarmchaii</span></h2>
+            <div class="section-sub" id="catalog-count-label">ສະແດງ 20 ລາຍການ · ກົດເບິ່ງລາຍລະອຽດ ຫຼື ໃສ່ກະຕ່າເພື່ອເລືອກຂົນສົ່ງ</div>
+          </div>
+          <!-- CREATIVE RETAIL VS WHOLESALE TOGGLE -->
+          <div class="price-mode-switch">
+            <button id="pm-retail" class="pm-btn active" onclick="setPriceMode('retail')">🛍️ ລາຄາຊື້ປີກ</button>
+            <button id="pm-wholesale" class="pm-btn" onclick="setPriceMode('wholesale')">🤝 ລາຄາຕົວແທນ (<span id="ws-pct-lbl">-20%</span>)</button>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <div class="search-row">
+            <div class="search-wrap">
+              <span class="search-ico">🔍</span>
+              <input id="search-input" type="text" placeholder="ຄົ້ນຫາສິນຄ້າ... ເຊັ່ນ: ແກ້ວເກັບຄວາມເຢັນ, ກະເປົາ, ພັດລົມ, ສະກິນແຄຣ໌" oninput="renderCatalog()" />
+            </div>
+            <select id="sort-select" class="sort-select" onchange="renderCatalog()">
+              <option value="featured">ແນະນຳ / ຂາຍດີ</option>
+              <option value="price-asc">ລາຄາ: ຕ່ຳ → ສູງ</option>
+              <option value="price-desc">ລາຄາ: ສູງ → ຕ່ຳ</option>
+              <option value="newest">ສິນຄ້າມາໃໝ່</option>
+            </select>
+          </div>
+          <div class="cat-pills" id="category-pills"></div>
+        </div>
+
+        <div class="product-grid" id="product-grid"></div>
+      </section>
+
+      <!-- CREATIVE CUSTOM SOURCING FINDER -->
+      <section id="sourcing" class="sourcing-banner">
+        <div>
+          <div style="font-size:13px;font-weight:900;letter-spacing:2px;color:#ffd400;margin-bottom:8px;">CUSTOM SOURCING · ຮັບສັ່ງເຄື່ອງທົ່ວໄປ</div>
+          <h2>ຫາສິນຄ້າທີ່ຢາກໄດ້ບໍ່ເຈີ?<br /><span>ຝາກ Tarmchaii ຫາໃຫ້ໄດ້ຕາມໃຈ!</span></h2>
+          <p>ບໍ່ວ່າຈະເປັນສິນຄ້າຕາມກະແສ, ຂອງໃຊ້ໃນບ້ານ ຫຼື ສັ່ງເຄື່ອງຈຳນວນຫຼາຍລາຄາໂຮງງານ — ພິມຊື່ສິນຄ້າ ຫຼື ງົບປະມານສົ່ງມາໃຫ້ເຮົາເຊັກລາຄາຟຣີໄດ້ເລີຍ!</p>
+        </div>
+        <form class="sourcing-form" onsubmit="sendSourcingWA(event)">
+          <input id="src-item" type="text" placeholder="ສິນຄ້າທີ່ຢາກຝາກສັ່ງ * (ເຊັ່ນ: ຊັ້ນວາງເກີບ 5 ຊັ້ນ)" required />
+          <input id="src-qty" type="text" placeholder="ຈຳນວນ / ງົບປະມານ (ເຊັ່ນ: 10 ອັນ · ລາຄາສົ່ງ)" />
+          <input id="src-phone" type="tel" placeholder="ເບີໂທ / WhatsApp ຂອງທ່ານ *" required />
+          <button type="submit" class="btn-primary" style="width:100%;background:#ffd400;color:var(--ink);box-shadow:none;">✨ ສົ່ງຄຳຂໍຝາກສັ່ງເຄື່ອງຜ່ານ WhatsApp →</button>
+        </form>
+      </section>
+
+      <!-- ABOUT & RESELLER -->
+      <section id="about" class="about-section">
+        <div class="about-card">
+          <h2>ກ່ຽວກັບຮ້ານ <span style="color:var(--pink);">Tarmchaii shopping</span></h2>
+          <p>
+            ຮ້ານ Tarmchaii shopping ຄັດສັນສິນຄ້າຄຸນນະພາບ<strong>ລາຄາໂຮງງານ</strong> ພ້ອມບໍລິການຮັບສັ່ງເຄື່ອງທົ່ວໄປ ແລະ ຈັດສົ່ງທົ່ວ 18 ແຂວງ ໂດຍລູກຄ້າສາມາດເລືອກສິນຄ້າ ແລະ ບໍລິສັດຂົນສົ່ງເອງໄດ້ຕາມຄວາມສະດວກ.
+          </p>
+          <ul class="about-list">
+            <li>✅ ກວດເຊັກຄຸນນະພາບສິນຄ້າກ່ອນແພັກສົ່ງທຸກອໍເດີ້</li>
+            <li>✅ ເລືອກຝາກໄດ້ທັງ ອານຸສິດ, ຮຸ່ງອາລຸນ, ມີໄຊ ແລະ Rider ນະຄອນຫຼວງ</li>
+            <li>✅ ຕອບໄວ ເປັນກັນເອງ ສັ່ງງ່າຍຜ່ານ WhatsApp</li>
+          </ul>
+        </div>
+        <div class="about-card pink-card">
+          <h2>🤝 ຮັບຕົວແທນຈຳໜ່າຍທົ່ວປະເທດ!</h2>
+          <p>ຢາກມີລາຍໄດ້ເສີມ ຫຼື ຮັບສິນຄ້າລາຄາໂຮງງານໄປຂາຍຕໍ່? Tarmchaii shopping ໃຫ້ສ່ວນຫຼຸດຕົວແທນ 20% ພ້ອມຮູບພາບສິນຄ້າ ແລະ ຈັດສົ່ງໃຫ້ໃນນາມຕົວແທນ!</p>
+          <ul class="about-list">
+            <li>★ ບໍ່ຕ້ອງສະຕັອກເຄື່ອງຫຼາຍ ກໍເລີ່ມຂາຍໄດ້ທັນທີ</li>
+            <li>★ ມີໜ້າເວັບກົດສະຫຼັບເບິ່ງລາຄາຕົວແທນໄດ້ເລີຍ</li>
+            <li>★ ຈັດສົ່ງໄວທົ່ວ 18 ແຂວງ</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="contact-section">
+        <div>
+          <h2 style="font-size:28px;font-weight:900;margin-bottom:8px;">ຕິດຕໍ່ <span style="color:var(--pink);">Tarmchaii shopping</span></h2>
+          <p style="color:var(--muted);font-size:15px;margin-bottom:20px;">ສົນໃຈສິນຄ້າໂຕໃດ ຫຼື ຢາກສອບຖາມລາຄາສົ່ງ ທັກຫາພວກເຮົາໄດ້ຕະຫຼອດເຈົ້າ!</p>
+          <div class="c-row">📞 <span>ໂທ / WhatsApp: <strong id="contact-phone-display">020 5423 2626</strong></span></div>
+          <div class="c-row">📘 <span>Facebook Page: <strong>Tarmchaii shopping</strong></span></div>
+          <div class="c-row">🚚 <span>ຂົນສົ່ງ: <strong>ອານຸສິດ · ຮຸ່ງອາລຸນ · ມີໄຊ · Rider</strong></span></div>
+          <div class="c-row">📍 <span>ນະຄອນຫຼວງວຽງຈັນ, ສປປ ລາວ (ຈັດສົ່ງທົ່ວປະເທດ)</span></div>
+        </div>
+        <form class="c-form" onsubmit="sendContactWA(event)">
+          <h3 style="font-size:17px;font-weight:900;">📩 ຝາກຂໍ້ຄວາມສອບຖາມ (ສົ່ງຕົງເຂົ້າ WhatsApp)</h3>
+          <input id="cf-name" type="text" placeholder="ຊື່ຂອງທ່ານ *" required />
+          <input id="cf-phone" type="tel" placeholder="ເບີໂທຕິດຕໍ່ *" required />
+          <textarea id="cf-msg" rows="4" placeholder="ສິນຄ້າທີ່ສົນໃຈ ຫຼື ຄຳຖາມ..." required></textarea>
+          <button type="submit" class="btn-wa">💬 ສົ່ງຂໍ້ຄວາມໄປ WhatsApp ຮ້ານ</button>
+        </form>
+      </section>
+    </main>
+
+    <!-- ===================== ADMIN DASHBOARD PRO ===================== -->
+    <section id="admin-view" class="container">
+      <div class="admin-shell">
+        <aside class="admin-sidebar">
+          <div class="as-head">
+            <div style="font-size:11px;font-weight:900;letter-spacing:2px;color:#ffd400;">MYTHOS ADMIN PRO</div>
+            <div style="font-size:17px;font-weight:900;margin-top:3px;">Tarmchaii Backend</div>
+          </div>
+          <button class="as-tab active" data-tab="overview" onclick="switchAdminTab('overview')"><span>📊 ພາບລວມ &amp; ສະຖິຕິ</span></button>
+          <button class="as-tab" data-tab="products" onclick="switchAdminTab('products')"><span>📦 ຈັດການສິນຄ້າ</span><span class="as-pill" id="tab-cnt-prod">20</span></button>
+          <button class="as-tab" data-tab="orders" onclick="switchAdminTab('orders')"><span>🧾 ລາຍການອໍເດີ້</span><span class="as-pill" id="tab-cnt-ord">3</span></button>
+          <button class="as-tab" data-tab="settings" onclick="switchAdminTab('settings')"><span>🚚 ຂົນສົ່ງ &amp; ຕັ້ງຄ່າ</span></button>
+
+          <div style="margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.12);display:flex;flex-direction:column;gap:8px;">
+            <button class="btn-primary" style="width:100%;padding:10px;font-size:13px;" onclick="switchView('store')">👀 ກັບເບິ່ງໜ້າຮ້ານ</button>
+            <button class="t-btn" style="width:100%;padding:9px;background:rgba(255,255,255,0.1);color:#fff;" onclick="resetDemoData()">🔄 ຣີເຊັດຂໍ້ມູນຕົວຢ່າງ</button>
+          </div>
+        </aside>
+
+        <div>
+          <!-- KPI BAR -->
+          <div class="admin-kpis">
+            <div class="akpi"><div class="akpi-l">ສິນຄ້າທັງໝົດ</div><div class="akpi-v" id="kpi-total">20</div></div>
+            <div class="akpi"><div class="akpi-l">ມູນຄ່າສະຕັອກລວມ</div><div class="akpi-v" style="color:var(--pink);font-size:20px;" id="kpi-val">0 ₭</div></div>
+            <div class="akpi"><div class="akpi-l">ອໍເດີ້ທັງໝົດ</div><div class="akpi-v" style="color:var(--green);" id="kpi-orders">3</div></div>
+            <div class="akpi"><div class="akpi-l">ສະຕັອກໃກ້ໝົດ (&lt; 10)</div><div class="akpi-v" style="color:var(--amber);" id="kpi-low">2</div></div>
+          </div>
+
+          <!-- TAB 1: OVERVIEW -->
+          <div id="panel-overview" class="admin-panel active">
+            <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:20px;">
+              <div class="admin-card">
+                <h3>📊 ຈຳນວນສິນຄ້າແຍກຕາມໝວດໝູ່</h3>
+                <div id="cat-chart"></div>
+              </div>
+              <div class="admin-card">
+                <h3>⚠️ ແຈ້ງເຕືອນສະຕັອກໃກ້ໝົດ (ກົດເຕີມໄວ)</h3>
+                <div id="low-stock-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: PRODUCTS CRUD -->
+          <div id="panel-products" class="admin-panel">
+            <div class="crud-grid">
+              <div class="admin-card">
+                <h3 id="form-heading">➕ ເພີ່ມສິນຄ້າໃໝ່</h3>
+                <form id="product-form" onsubmit="saveProduct(event)">
+                  <input type="hidden" id="f-id" />
+                  <div class="form-group">
+                    <label>ຊື່ສິນຄ້າ *</label>
+                    <input id="f-name" type="text" placeholder="ເຊັ່ນ: ແກ້ວເກັບຄວາມເຢັນ 900ml" required />
+                  </div>
+                  <div class="form-2col">
+                    <div class="form-group">
+                      <label>ໝວດໝູ່ *</label>
+                      <select id="f-cat" required>
+                        <option value="ເຄື່ອງໃຊ້ໃນບ້ານ">ເຄື່ອງໃຊ້ໃນບ້ານ</option>
+                        <option value="ແຟຊັ່ນ & ກະເປົາ">ແຟຊັ່ນ &amp; ກະເປົາ</option>
+                        <option value="ຄວາມງາມ & ສະກິນແຄຣ໌">ຄວາມງາມ &amp; ສະກິນແຄຣ໌</option>
+                        <option value="ອຸປະກອນມືຖື & ໄອທີ">ອຸປະກອນມືຖື &amp; ໄອທີ</option>
+                        <option value="ແມ່ & ເດັກ">ແມ່ &amp; ເດັກ</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label>ສະຕັອກ *</label>
+                      <input id="f-stock" type="number" min="0" value="30" required />
+                    </div>
+                  </div>
+                  <div class="form-2col">
+                    <div class="form-group">
+                      <label>ລາຄາຂາຍ (ກີບ) *</label>
+                      <input id="f-price" type="number" min="1000" step="1000" placeholder="75000" required />
+                    </div>
+                    <div class="form-group">
+                      <label>ລາຄາເຕັມ (ກີບ)</label>
+                      <input id="f-old" type="number" min="0" step="1000" placeholder="95000" />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>ຕົວເລືອກສີ/ຂະໜາດ (ຂັ້ນດ້ວຍ , )</label>
+                    <input id="f-variants" type="text" value="ສີບົວ, ສີຂາວ, ສີດຳ" />
+                  </div>
+                  <div class="form-group">
+                    <label>ຮູບສິນຄ້າ (ອັບໂຫຼດຈາກເຄື່ອງໄດ້ເລີຍ)</label>
+                    <input id="f-img-file" type="file" accept="image/*" onchange="handleImageUpload(event)" />
+                    <input type="hidden" id="f-img-data" />
+                    <div class="upload-preview" id="upload-preview">📷 ຕົວຢ່າງຮູບສິນຄ້າຈະຂຶ້ນບ່ອນນີ້</div>
+                  </div>
+                  <div class="form-group">
+                    <label>ລາຍລະອຽດ *</label>
+                    <textarea id="f-desc" rows="3" placeholder="ລາຍລະອຽດສິນຄ້າ..." required></textarea>
+                  </div>
+                  <div style="display:flex;gap:8px;">
+                    <button type="submit" class="btn-primary" style="flex:1;padding:10px;">💾 ບັນທຶກ</button>
+                    <button type="button" class="btn-view" onclick="resetForm()">ຍົກເລີກ</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="admin-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
+                  <h3 style="margin:0;">📦 ລາຍການສິນຄ້າ (ປັບສະຕັອກ &amp; ເຊື່ອງ/ສະແດງໄດ້)</h3>
+                  <input id="admin-search" type="text" placeholder="ຄົ້ນຫາສິນຄ້າ..." oninput="renderAdminTable()" style="padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);font-size:13px;font-weight:700;" />
+                </div>
+                <div style="overflow-x:auto;">
+                  <table class="admin-table">
+                    <thead><tr><th>ສິນຄ້າ</th><th>ລາຄາ</th><th>ສະຕັອກ</th><th>ສະຖານະ</th><th>ຈັດການ</th></tr></thead>
+                    <tbody id="admin-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: LIVE ORDER TRACKER -->
+          <div id="panel-orders" class="admin-panel">
+            <div class="admin-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+                <h3 style="margin:0;">🧾 ລາຍການອໍເດີ້ຈາກໜ້າຮ້ານ (ອັບເດດສະຖານະຂົນສົ່ງໄດ້)</h3>
+                <span style="font-size:12.5px;color:var(--muted);font-weight:700;">💡 ລອງກົດສັ່ງຊື້ຢູ່ໜ້າຮ້ານ ແລ້ວອໍເດີ້ໃໝ່ຈະເດັ້ງມາໜ້ານີ້ທັນທີ!</span>
+              </div>
+              <div id="admin-orders-list"></div>
+            </div>
+          </div>
+
+          <!-- TAB 4: SHIPPING & STORE SETTINGS -->
+          <div id="panel-settings" class="admin-panel">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+              <div class="admin-card">
+                <h3>🚚 ເປີດ/ປິດ ບໍລິສັດຂົນສົ່ງໜ້າຮ້ານ</h3>
+                <div id="admin-ship-list"></div>
+              </div>
+              <div class="admin-card">
+                <h3>⚙️ ຕັ້ງຄ່າສ່ວນຫຼຸດ &amp; ຄ່າສົ່ງຟຣີ</h3>
+                <div class="form-group">
+                  <label>ສ່ວນຫຼຸດຕົວແທນ / ລາຄາສົ່ງ (%)</label>
+                  <input id="set-ws-pct" type="number" min="0" max="60" value="20" />
+                </div>
+                <div class="form-group">
+                  <label>ຍອດຊື້ຂັ້ນຕ່ຳຮັບສົ່ງຟຣີ Rider (ກີບ)</label>
+                  <input id="set-free-ship" type="number" min="0" step="10000" value="300000" />
+                </div>
+                <div class="form-group">
+                  <label>ຄ່າສົ່ງ Rider ນະຄອນຫຼວງ (ກີບ)</label>
+                  <input id="set-rider-fee" type="number" min="0" step="5000" value="20000" />
+                </div>
+                <button class="btn-primary" style="width:100%;padding:11px;margin-top:6px;" onclick="saveStoreSettings()">💾 ບັນທຶກການຕັ້ງຄ່າ</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PRODUCT DETAIL MODAL ===================== -->
+    <div id="detail-overlay" class="overlay" onclick="if(event.target===this) closeDetail()">
+      <div class="modal-card">
+        <button class="modal-close" onclick="closeDetail()">✕</button>
+        <div class="modal-img-col"><div class="modal-img-box" id="m-img"></div></div>
+        <div class="modal-info-col">
+          <div>
+            <div class="p-cat" id="m-cat" style="font-size:13px;"></div>
+            <h2 id="m-name" style="font-size:23px;font-weight:900;line-height:1.25;"></h2>
+            <div style="font-size:12px;color:var(--muted);font-weight:700;margin-top:4px;" id="m-sku"></div>
+          </div>
+          <div class="p-price-row">
+            <div class="p-price" id="m-price" style="font-size:28px;"></div>
+            <div class="p-old" id="m-old" style="font-size:16px;"></div>
+          </div>
+          <p id="m-desc" style="font-size:14px;color:var(--muted);line-height:1.6;"></p>
+          <div>
+            <div style="font-size:13px;font-weight:900;margin-bottom:8px;">ເລືອກແບບ / ສີ:</div>
+            <div class="variant-row" id="m-variants"></div>
+          </div>
+          <div class="qty-row">
+            <div style="font-size:13px;font-weight:900;">ຈຳນວນ:</div>
+            <div class="qty-box">
+              <button onclick="changeModalQty(-1)">−</button>
+              <span id="m-qty">1</span>
+              <button onclick="changeModalQty(1)">+</button>
+            </div>
+            <span id="m-stock" style="font-size:12px;color:var(--green);font-weight:900;"></span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:6px;">
+            <button class="btn-primary" onclick="addCurrentModalToCart()">🛒 ເພີ່ມລົງກະຕ່າ (ເພື່ອເລືອກຂົນສົ່ງ)</button>
+            <button class="btn-wa" onclick="buyNowWhatsApp()">💬 ສັ່ງຊື້ລາຍການນີ້ທັນທີຜ່ານ WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== CART & SHIPPING DRAWER ===================== -->
+    <div id="cart-overlay" class="drawer-overlay" onclick="if(event.target===this) closeCart()">
+      <div class="drawer">
+        <div class="drawer-head">
+          <div>
+            <h3 style="font-size:18px;font-weight:900;">🛒 ກະຕ່າ &amp; ຂໍ້ມູນການຈັດສົ່ງ</h3>
+            <div style="font-size:12px;color:var(--muted);font-weight:700;">ເລືອກຂົນສົ່ງ + ກອກ ບ້ານ · ເມືອງ · ແຂວງ · ເບີໂທ ໄດ້ເລີຍ</div>
+          </div>
+          <button class="modal-close" style="position:static;" onclick="closeCart()">✕</button>
+        </div>
+        <div class="drawer-body">
+          <div class="free-ship-bar" id="free-ship-bar" style="display:none;">
+            <div id="fs-text"></div>
+            <div class="fs-track"><div class="fs-fill" id="fs-fill" style="width:0%;"></div></div>
+          </div>
+
+          <div id="cart-items-wrap" style="display:flex;flex-direction:column;gap:10px;"></div>
+
+          <div id="checkout-fields">
+            <div class="ship-section-title">
+              <span>🚚 1. ເລືອກບໍລິສັດຂົນສົ່ງເອງ</span>
+              <span style="font-size:11.5px;color:var(--pink);">ທົ່ວ 18 ແຂວງ</span>
+            </div>
+            <div class="ship-grid" id="ship-options"></div>
+
+            <div class="ship-section-title" style="margin-top:16px;">
+              <span>📍 2. ຂໍ້ມູນຜູ້ຮັບ &amp; ສະຖານທີ່ຈັດສົ່ງ</span>
+              <span style="font-size:11px;color:var(--muted);">* ຈຳເປັນ</span>
+            </div>
+
+            <div class="cust-form">
+              <div class="addr-2col">
+                <div class="field-wrap">
+                  <label class="field-lbl">👤 ຊື່ຜູ້ຮັບ <span class="req">*</span></label>
+                  <input id="co-name" type="text" placeholder="ເຊັ່ນ: ນາງ ມະນີວອນ" oninput="clearErr(this); updateWaPreview()" />
+                </div>
+                <div class="field-wrap">
+                  <label class="field-lbl">📞 ເບີໂທຕິດຕໍ່ <span class="req">*</span></label>
+                  <input id="co-phone" type="tel" placeholder="020 XXXX XXXX" oninput="clearErr(this); updateWaPreview()" />
+                </div>
+              </div>
+
+              <div class="addr-2col">
+                <div class="field-wrap">
+                  <label class="field-lbl">🗺️ ແຂວງ <span class="req">*</span></label>
+                  <select id="co-province" onchange="onProvinceChange()"></select>
+                </div>
+                <div class="field-wrap">
+                  <label class="field-lbl">🏙️ ເມືອງ <span class="req">*</span></label>
+                  <select id="co-district" onchange="onDistrictChange()"></select>
+                </div>
+              </div>
+
+              <div class="field-wrap" id="co-district-custom-wrap" style="display:none;">
+                <label class="field-lbl">ພິມຊື່ເມືອງເອງ <span class="req">*</span></label>
+                <input id="co-district-custom" type="text" placeholder="ພິມຊື່ເມືອງຂອງທ່ານ..." oninput="clearErr(this); updateWaPreview()" />
+              </div>
+
+              <div class="field-wrap">
+                <label class="field-lbl">🏡 ບ້ານ / ຮ່ອມ / ເຮືອນເລກທີ <span class="req">*</span></label>
+                <input id="co-village" type="text" placeholder="ເຊັ່ນ: ບ້ານ ໂພນຕ້ອງ, ຮ່ອມ 4, ໜ່ວຍ 12" oninput="clearErr(this); updateWaPreview()" />
+              </div>
+
+              <div class="field-wrap">
+                <label class="field-lbl" id="branch-field-label">📦 ສາຂາຂົນສົ່ງ / ສະຖານທີ່ຮັບເຄື່ອງ <span class="req">*</span></label>
+                <div class="branch-chips" id="dynamic-branch-chips"></div>
+                <input id="co-branch" type="text" placeholder="ເລືອກສາຂາຂ້າງເທິງ ຫຼື ພິມຊື່ສາຂາ / ຈຸດສົ່ງ..." oninput="clearErr(this); updateWaPreview()" />
+              </div>
+
+              <div class="field-wrap">
+                <label class="field-lbl">📝 ໝາຍເຫດເພີ່ມເຕີມ (ຖ້າມີ)</label>
+                <textarea id="co-note" rows="2" placeholder="ເຊັ່ນ: ໂທກ່ອນສົ່ງ, ຝາກໄວ້ໜ້າປ້ອມຍາມ..." oninput="updateWaPreview()"></textarea>
+              </div>
+            </div>
+
+            <div class="ship-section-title" style="margin-top:16px;">
+              <span>🏷️ 3. ຕົວຢ່າງໃບປະໜ້າກ່ອງ (ອັບເດດສົດ)</span>
+              <span style="font-size:11px;color:var(--green);">AUTO LABEL</span>
+            </div>
+            <div class="waybill-card" id="waybill-preview"></div>
+
+            <details style="margin-top:10px;">
+              <summary style="font-size:12px;font-weight:900;color:var(--muted);cursor:pointer;user-select:none;">📋 ເບິ່ງຂໍ້ຄວາມບິນທີ່ຈະສົ່ງເຂົ້າ WhatsApp</summary>
+              <div class="wa-preview" id="wa-preview" style="margin-top:8px;"></div>
+            </details>
+          </div>
+        </div>
+
+        <div class="drawer-foot">
+          <div class="sum-row"><span>ລາຄາສິນຄ້າລວມ</span><span id="sum-sub">0 ₭</span></div>
+          <div class="sum-row"><span>ຄ່າຂົນສົ່ງ (<span id="sum-ship-name">-</span>)</span><span id="sum-ship-fee">0 ₭</span></div>
+          <div class="sum-row total"><span>ຍອດລວມໂດຍປະມານ</span><span id="sum-total">0 ₭</span></div>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:8px;">
+            <button class="btn-wa" style="width:100%;" onclick="submitWhatsAppOrder()">💬 ຢືນຢັນສັ່ງຊື້ຜ່ານ WhatsApp</button>
+            <button class="btn-view" onclick="copyOrderText()" title="ກັອບປີ້ຂໍ້ຄວາມບິນ">📋</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FLOATING BOTTOM CART DOCK -->
+    <div id="float-cart-bar" class="float-cart-bar">
+      <div class="fcb-info">
+        <span class="fcb-top" id="fcb-count">🛒 0 ລາຍການໃນກະຕ່າ</span>
+        <span class="fcb-price" id="fcb-total">0 ₭</span>
+      </div>
+      <button class="fcb-btn" onclick="openCart()">🚚 ເລືອກຂົນສົ່ງ &amp; ກອກທີ່ຢູ່ →</button>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>
+          <div style="font-family:var(--font-num);font-size:20px;font-weight:900;color:#fff;">TARMCHAII <span style="color:#ff80c3;">SHOPPING</span></div>
+          <div style="font-size:13.5px;margin-top:5px;color:rgba(255,255,255,0.72);">ສິນຄ້າລາຄາໂຮງງານ · ຮັບສັ່ງເຄື່ອງທົ່ວໄປ · ຮັບຕົວແທນຈຳໜ່າຍທົ່ວ 18 ແຂວງ</div>
+          <div style="font-size:13px;margin-top:6px;color:rgba(255,255,255,0.88);font-weight:700;">📞 ໂທ / WhatsApp: 020 5423 2626 · ນະຄອນຫຼວງວຽງຈັນ</div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <span class="ship-tag" style="background:#dc2626;padding:4px 10px;font-size:11px;">ANOUSITH</span>
+          <span class="ship-tag" style="background:#2563eb;padding:4px 10px;font-size:11px;">HAL LOGISTICS</span>
+          <span class="ship-tag" style="background:#ea580c;padding:4px 10px;font-size:11px;">MIXAY</span>
+          <span class="ship-tag" style="background:#16a34a;padding:4px 10px;font-size:11px;">RIDER VTE</span>
+        </div>
+        <div class="mythos-badge">
+          <div class="mythos-m">M</div>
+          <div>
+            <div style="font-size:10px;letter-spacing:1.8px;color:#ffd400;font-weight:900;">CRAFTED BY</div>
+            <div style="font-family:var(--font-num);font-size:14px;font-weight:900;">MYTHOS Creative Design</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.72);">Web · E-Commerce · Admin Studio</div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+      const WA_NUMBER = "8562054232626";
+      const STORAGE_KEY = "tarmchaii_products_v3";
+      const SHIP_KEY = "tarmchaii_shipping_v3";
+      const ORD_KEY = "tarmchaii_orders_v3";
+      const SET_KEY = "tarmchaii_settings_v3";
+
+      // ຄົບທັງ 18 ແຂວງຂອງ ສປປ ລາວ ພ້ອມເມືອງ ແລະ ສາຂາຂົນສົ່ງຍອດນິຍົມ
+      const LAO_GEO = {
+        "ນະຄອນຫຼວງວຽງຈັນ": {
+          districts: ["ຈັນທະບູລີ", "ສີໂຄດຕະບອງ", "ໄຊເສດຖາ", "ສີສັດຕະນາກ", "ໄຊທານີ", "ຫາດຊາຍຟອງ", "ນາຊາຍທອງ", "ສັງທອງ", "ປາກງື່ມ"],
+          branches: ["ສາຂາ ດົງໂດກ", "ສາຂາ ໂພນຕ້ອງ", "ສາຂາ ຕະຫຼາດເຊົ້າ", "ສາຂາ ສີໄຄ", "ສາຂາ ດອນໜູນ", "ສາຂາ ທ່າເດື່ອ"]
+        },
+        "ຫຼວງພະບາງ": {
+          districts: ["ຫຼວງພະບາງ", "ຊຽງເງິນ", "ນານ", "ປາກອູ", "ນ້ຳບາກ", "ງອຍ", "ປາກແຊງ", "ໂພນໄຊ", "ຈອມເພັດ", "ວຽງຄຳ", "ພູຄູນ", "ໂພນທອງ"],
+          branches: ["ສາຂາ ຫຼວງພະບາງ (ໃຈກາງເມືອງ)", "ສາຂາ ຄິວລົດສາຍໃຕ້", "ສາຂາ ນ້ຳບາກ", "ສາຂາ ຊຽງເງິນ"]
+        },
+        "ສະຫວັນນະເຂດ": {
+          districts: ["ໄກສອນ ພົມວິຫານ", "ອຸທຸມພອນ", "ອາດສະພັງທອງ", "ພີນ", "ເຊໂປນ", "ນອງ", "ທ່າປາງທອງ", "ສອງຄອນ", "ຈຳພອນ", "ໄຊບູລີ", "ວິລະບູລີ", "ອາດສະພອນ", "ໄຊພູທອງ", "ພະລານໄຊ"],
+          branches: ["ສາຂາ ໄກສອນ ພົມວິຫານ", "ສາຂາ ເຊໂນ (ອຸທຸມພອນ)", "ສາຂາ ສອງຄອນ", "ສາຂາ ເຊໂປນ"]
+        },
+        "ຈຳປາສັກ": {
+          districts: ["ປາກເຊ", "ຊະນະສົມບູນ", "ບາຈຽງຈະເລີນສຸກ", "ປາກຊ່ອງ", "ປະທຸມພອນ", "ໂພນທອງ", "ຈຳປາສັກ", "ສຸຂຸມາ", "ມູນລະປະໂມກ", "ໂຂງ"],
+          branches: ["ສາຂາ ປາກເຊ (ໃຈກາງເມືອງ)", "ສາຂາ ຫຼັກ 8 ປາກເຊ", "ສາຂາ ປາກຊ່ອງ", "ສາຂາ ໂພນທອງ"]
+        },
+        "ວຽງຈັນ": {
+          districts: ["ໂພນໂຮງ", "ທຸລະຄົມ", "ແກ້ວອຸດົມ", "ກາສີ", "ວັງວຽງ", "ເຟືອງ", "ຊະນະຄາມ", "ແມດ", "ວຽງຄຳ", "ຫີນເຫີບ", "ໝື່ນ"],
+          branches: ["ສາຂາ ໂພນໂຮງ", "ສາຂາ ວັງວຽງ", "ສາຂາ ທ່າລາດ / ທຸລະຄົມ", "ສາຂາ ກາສີ"]
+        },
+        "ບໍລິຄຳໄຊ": {
+          districts: ["ປາກຊັນ", "ທ່າພະບາດ", "ປາກກະດິງ", "ບໍລິຄັນ", "ຄຳເກີດ", "ວຽງທອງ", "ໄຊຈຳພອນ"],
+          branches: ["ສາຂາ ປາກຊັນ", "ສາຂາ ຫຼັກຊາວ (ຄຳເກີດ)", "ສາຂາ ປາກກະດິງ", "ສາຂາ ທ່າພະບາດ"]
+        },
+        "ຄຳມ່ວນ": {
+          districts: ["ທ່າແຂກ", "ມະຫາໄຊ", "ໜອງບົກ", "ຫີນບູນ", "ຍົມມະລາດ", "ບົວລະພາ", "ນາກາຍ", "ເຊບັ້ງໄຟ", "ໄຊບົວທອງ", "ຄູນຄຳ"],
+          branches: ["ສາຂາ ທ່າແຂກ", "ສາຂາ ຄູນຄຳ", "ສາຂາ ຫີນບູນ", "ສາຂາ ໜອງບົກ"]
+        },
+        "ຊຽງຂວາງ": {
+          districts: ["ແປກ (ໂພນສະຫວັນ)", "ຄຳ", "ໜອງແຮດ", "ຄູນ", "ໝອກໃໝ່", "ພູກູດ", "ຜາໄຊ"],
+          branches: ["ສາຂາ ໂພນສະຫວັນ", "ສາຂາ ເມືອງຄຳ", "ສາຂາ ພູກູດ"]
+        },
+        "ໄຊຍະບູລີ": {
+          districts: ["ໄຊຍະບູລີ", "ຄອບ", "ຫົງສາ", "ເງິນ", "ຊຽງຮ່ອນ", "ພຽງ", "ປາກລາຍ", "ແກ່ນທ້າວ", "ບໍ່ແຕນ", "ທົ່ງມີໄຊ", "ໄຊສະຖານ"],
+          branches: ["ສາຂາ ໄຊຍະບູລີ", "ສາຂາ ຫົງສາ", "ສາຂາ ປາກລາຍ", "ສາຂາ ແກ່ນທ້າວ"]
+        },
+        "ອຸດົມໄຊ": {
+          districts: ["ໄຊ", "ຫຼາ", "ນາໝໍ້", "ງາ", "ແບ່ງ", "ຮຸນ", "ປາກແບ່ງ"],
+          branches: ["ສາຂາ ເມືອງໄຊ", "ສາຂາ ເມືອງຮຸນ", "ສາຂາ ປາກແບ່ງ"]
+        },
+        "ຫຼວງນ້ຳທາ": {
+          districts: ["ນ້ຳທາ", "ສິງ", "ລອງ", "ວຽງພູຄາ", "ນາແລ"],
+          branches: ["ສາຂາ ຫຼວງນ້ຳທາ", "ສາຂາ ບໍ່ເຕັນ", "ສາຂາ ເມືອງສິງ"]
+        },
+        "ບໍ່ແກ້ວ": {
+          districts: ["ຫ້ວຍຊາຍ", "ຕົ້ນເຜິ້ງ", "ເມິງ", "ຜາອຸດົມ", "ປາກທາ"],
+          branches: ["ສາຂາ ຫ້ວຍຊາຍ", "ສາຂາ ຕົ້ນເຜິ້ງ (ສາມຫຼ່ຽມຄຳ)"]
+        },
+        "ຫົວພັນ": {
+          districts: ["ຊຳເໜືອ", "ຊຽງຄໍ້", "ວຽງທອງ", "ວຽງໄຊ", "ຫົວເມືອງ", "ຊຳໃຕ້", "ສົບເບົາ", "ແອດ", "ກວັນ", "ຊ່ອນ"],
+          branches: ["ສາຂາ ຊຳເໜືອ", "ສາຂາ ວຽງໄຊ"]
+        },
+        "ຜົ້ງສາລີ": {
+          districts: ["ຜົ້ງສາລີ", "ໃໝ່", "ຂວາ", "ສຳພັນ", "ບຸນເໜືອ", "ຍອດອູ", "ບຸນໃຕ້"],
+          branches: ["ສາຂາ ບຸນເໜືອ", "ສາຂາ ຜົ້ງສາລີ", "ສາຂາ ເມືອງຂວາ"]
+        },
+        "ສາລະວັນ": {
+          districts: ["ສາລະວັນ", "ຕະໂອ້ຍ", "ຕຸ້ມລານ", "ລະຄອນເພັງ", "ວາປີ", "ຄົງເຊໂດນ", "ເລົ່າງາມ", "ສະມ້ວຍ"],
+          branches: ["ສາຂາ ສາລະວັນ", "ສາຂາ ຄົງເຊໂດນ", "ສາຂາ ລະຄອນເພັງ"]
+        },
+        "ເຊກອງ": {
+          districts: ["ລະມາມ", "ກະລຶມ", "ດາກຈຶງ", "ທ່າແຕງ"],
+          branches: ["ສາຂາ ລະມາມ", "ສາຂາ ທ່າແຕງ"]
+        },
+        "ອັດຕະປື": {
+          districts: ["ສາມັກຄີໄຊ", "ໄຊເສດຖາ", "ສະໜາມໄຊ", "ຊານໄຊ", "ພູວົງ"],
+          branches: ["ສາຂາ ສາມັກຄີໄຊ (ອັດຕະປື)", "ສາຂາ ສະໜາມໄຊ"]
+        },
+        "ໄຊສົມບູນ": {
+          districts: ["ອະນຸວົງ", "ລ້ອງແຈ້ງ", "ລ້ອງຊານ", "ຮົ່ມ", "ທ່າໂທມ"],
+          branches: ["ສາຂາ ອະນຸວົງ", "ສາຂາ ທ່າໂທມ"]
+        }
+      };
+
+      const DEFAULT_SETTINGS = { wholesalePct: 20, freeShipMin: 300000, riderFee: 20000 };
+
+      const DEFAULT_SHIPPING = [
+        { id: "anousith", name: "ອານຸສິດ (Anousith Express)", tag: "ANOUSITH", color: "#dc2626", desc: "ຝາກຂົນສົ່ງທົ່ວ 18 ແຂວງ · ຄ່າສົ່ງປາຍທາງ", fee: 0, feeLabel: "ປາຍທາງ", active: true },
+        { id: "hal", name: "ຮຸ່ງອາລຸນ (HAL Logistics)", tag: "HAL", color: "#2563eb", desc: "ຝາກຂົນສົ່ງດ່ວນທົ່ວປະເທດ · ຄ່າສົ່ງປາຍທາງ", fee: 0, feeLabel: "ປາຍທາງ", active: true },
+        { id: "mixay", name: "ມີໄຊ (Mixay Express)", tag: "MIXAY", color: "#ea580c", desc: "ຝາກຂົນສົ່ງສາຂາໃກ້ບ້ານ · ຄ່າສົ່ງປາຍທາງ", fee: 0, feeLabel: "ປາຍທາງ", active: true },
+        { id: "rider", name: "ສົ່ງດ່ວນ Rider (ນະຄອນຫຼວງ)", tag: "RIDER", color: "#16a34a", desc: "ສົ່ງພາຍໃນມື້ · ຟຣີເມື່ອຊື້ຄົບຍອດກຳນົດ", fee: 20000, feeLabel: "20,000 ₭", active: true },
+      ];
+
+      // 20 Real Studio Photo Products!
+      const DEFAULT_PRODUCTS = [
+        { id: 1, sku: "TC-001", name: "ແກ້ວເກັບຄວາມເຢັນ Stainless 900ml ພ້ອມຫຼອດ", cat: "ເຄື່ອງໃຊ້ໃນບ້ານ", price: 89000, old: 115000, stock: 45, img: "assets/products/p_tumbler.jpg", visible: true, variants: ["ສີບົວພາສເທລ", "ສີຂາວຄຣີມ", "ສີຟ້າອ່ອນ"], desc: "ແກ້ວເກັບຄວາມເຢັນໄດ້ຍາວນານ 12–18 ຊົ່ວໂມງ, ບໍ່ມີອາຍນ້ຳເກາະຂ້າງແກ້ວ, ລາຄາໂຮງງານ!" },
+        { id: 2, sku: "TC-002", name: "ກະເປົາສະພາຍຂ້າງ Minimal ໜັງ PU ນຸ້ມ", cat: "ແຟຊັ່ນ & ກະເປົາ", price: 129000, old: 165000, stock: 30, img: "assets/products/p_fashion.jpg", visible: true, variants: ["ສີຄຣີມ-ບົວ", "ສີດຳ", "ສີຂາວ"], desc: "ຊົງສວຍທັນສະໄໝ ໃສ່ມືຖື-ກະເປົາເງິນ-ເຄື່ອງສຳອາງໄດ້ຄົບ ສາຍປັບລະດັບໄດ້ ແມັດຊ໌ໄດ້ທຸກຊຸດ." },
+        { id: 3, sku: "TC-003", name: "ເຊຣັ່ມບຳລຸງຜິວໜ້າ Vitamin C & Hya 30ml", cat: "ຄວາມງາມ & ສະກິນແຄຣ໌", price: 95000, old: 120000, stock: 34, img: "assets/products/p_serum.jpg", visible: true, variants: ["ຂວດ 30ml", "ແພັກຄູ່ 2 ຂວດ"], desc: "ຊຶມໄວບໍ່ໜຽວໜ້າ ຊ່ວຍໃຫ້ຜິວຊຸ່ມຊື່ນ ກະຈ່າງໃສ ເໝາະກັບທຸກສະພາບຜິວ." },
+        { id: 4, sku: "TC-004", name: "ພັດລົມມິນິພົກພາ ຄວາມແຮງ 100 ລະດັບ", cat: "ອຸປະກອນມືຖື & ໄອທີ", price: 99000, old: 129000, stock: 40, img: "assets/products/p_fan.jpg", visible: true, variants: ["ສີຂາວ", "ສີບົວ", "ສີມ່ວງອ່ອນ"], desc: "ລົມແຮງເຢັນສະໃຈ ແບັດທົນ 3600mAh ສາກໄວ Type-C ພົກພາສະດວກທຸກທີ່." },
+        { id: 5, sku: "TC-005", name: "ກະຕິກນ້ຳຮ້ອນໄຟຟ້າ Minimal ພ້ອມດາມໄມ້ 1.5L", cat: "ເຄື່ອງໃຊ້ໃນບ້ານ", price: 135000, old: 169000, stock: 22, img: "assets/products/p_kettle.jpg", visible: true, variants: ["ສີຂາວຄຣີມ", "ສີຂຽວມິ້ນ"], desc: "ຕົ້ມນ້ຳເດືອດໄວພາຍໃນ 3 ນາທີ ຕັດໄຟອັດຕະໂນມັດ ປອດໄພ ດີໄຊນ໌ມິນິມໍລ." },
+        { id: 6, sku: "TC-006", name: "ຊຸດແປງແຕ່ງໜ້າຂົນນຸ້ມ 12 ຊິ້ນ ດາມ Rose Gold", cat: "ຄວາມງາມ & ສະກິນແຄຣ໌", price: 79000, old: 105000, stock: 25, img: "assets/products/p_brushes.jpg", visible: true, variants: ["ສີບົວພາສເທລ", "ສີຄຣີມ"], desc: "ຂົນແປງນຸ້ມລະອຽດບໍ່ບາດໜ້າ ຄົບທັງແປງແປ້ງ, ແປງບລັຊ, ແປງຕາ." },
+        { id: 7, sku: "TC-007", name: "ແບັດສຳຮອງ Power Bank 20,000mAh ສາກໄວ 22.5W", cat: "ອຸປະກອນມືຖື & ໄອທີ", price: 175000, old: 220000, stock: 19, img: "assets/products/p_powerbank.jpg", visible: true, variants: ["ສີຂາວ", "ສີດຳ"], desc: "ບາງເບົາ ສາກໄວ ພົກຂຶ້ນເຄື່ອງບິນໄດ້ ຮອງຮັບທັງ iPhone & Android." },
+        { id: 8, sku: "TC-008", name: "ຊຸດເຄື່ອງນຸ່ງເດັກນ້ອຍຜ້າ Cotton 100% ນຸ້ມສະບາຍ", cat: "ແມ່ & ເດັກ", price: 79000, old: 99000, stock: 26, img: "assets/products/p_baby_cloth.jpg", visible: true, variants: ["Size 90 (1-2ປີ)", "Size 100 (2-3ປີ)", "Size 110 (3-4ປີ)"], desc: "ຜ້າຄັອດຕອນແທ້ 100% ລະບາຍອາກາດດີ ບໍ່ລະຄາຍເຄືອງຜິວເດັກ." },
+        { id: 9, sku: "TC-009", name: "ແວ່ນຕາກັນແດດແຟຊັ່ນ UV400 ຊົງເກົາຫຼີ", cat: "ແຟຊັ່ນ & ກະເປົາ", price: 55000, old: 75000, stock: 60, img: "assets/products/p_sunglass.jpg", visible: true, variants: ["ຂອບດຳ", "ຂອບຂາວ", "ຂອບນ້ຳຕານ"], desc: "ເລນກັນແດດ UV400 ແທ້ ນ້ຳໜັກເບົາ ໃສ່ສະບາຍບໍ່ໜີບດັງ." },
+        { id: 10, sku: "TC-010", name: "ກັນແດດເນື້ອເຊຣັ່ມ SPF50+ PA++++ ບໍ່ວອກ", cat: "ຄວາມງາມ & ສະກິນແຄຣ໌", price: 85000, old: 110000, stock: 28, img: "assets/products/p_sunscreen.jpg", visible: true, variants: ["ຫຼອດ 50ml"], desc: "ປົກປ້ອງຜິວຈາກແສງແດດ UVA/UVB ບາງເບົາ ກັນນ້ຳ-ກັນເຫື່ອ ແຕ່ງໜ້າຕໍ່ໄດ້ທັນທີ." },
+        { id: 11, sku: "TC-011", name: "ກະຈົກແຕ່ງໜ້າຕັ້ງໂຕະ ມີໄຟ LED ສຳຜັດ", cat: "ຄວາມງາມ & ສະກິນແຄຣ໌", price: 115000, old: 145000, stock: 15, img: "assets/products/p_mirror.jpg", visible: true, variants: ["ສີຂາວ", "ສີບົວ"], desc: "ປັບແສງໄຟໄດ້ 3 ລະດັບ ສາກແບັດຜ່ານ USB ໄດ້ ຊ່ວຍໃຫ້ແຕ່ງໜ້າຄົມຊັດທຸກມຸມ." },
+        { id: 12, sku: "TC-012", name: "ຫູຟັງ Bluetooth ໄຮ້ສາຍ 5.3 ສຽງເບສແໜ້ນ", cat: "ອຸປະກອນມືຖື & ໄອທີ", price: 119000, old: 155000, stock: 27, img: "assets/products/p_earbuds.jpg", visible: true, variants: ["ສີຂາວ", "ສີດຳ"], desc: "ເຊື່ອມຕໍ່ງ່າຍທັງ iPhone & Android ໃຊ້ງານຕໍ່ເນື່ອງ 6 ຊມ. ພ້ອມເຄສສາກ." },
+        { id: 13, sku: "TC-013", name: "ຊຸດກ່ອງເຂົ້າອາຫານ Bento 3 ຊ່ອງ ພ້ອມຝາລັອກ", cat: "ເຄື່ອງໃຊ້ໃນບ້ານ", price: 65000, old: 85000, stock: 48, img: "assets/products/p_bento.jpg", visible: true, variants: ["ສີຂຽວ-ບົວ", "ສີຄຣີມ"], desc: "ພລາສຕິກ Food Grade ເຂົ້າໄມໂຄຣເວັບໄດ້ ຝາລັອກແໜ້ນບໍ່ຮົ່ວຊຶມ." },
+        { id: 14, sku: "TC-014", name: "ຂາຕັ້ງມືຖື & ໄມ້ເຊວຟີ້ Bluetooth ຍືດໄດ້ 1.5m", cat: "ອຸປະກອນມືຖື & ໄອທີ", price: 85000, old: 110000, stock: 33, img: "assets/products/p_tripod.jpg", visible: true, variants: ["ສີຂາວ-ອະລູມິນຽມ", "ສີດຳ"], desc: "ແຂງແຮງບໍ່ສັ່ນ ໝຸນໄດ້ 360° ພ້ອມຣີໂໝດກົດຖ່າຍໄລຍະໄກ." },
+        { id: 15, sku: "TC-015", name: "ກະເປົາສຳພາລະແມ່ລູກອ່ອນ ກັນນ້ຳ ມີຊ່ອງເກັບອຸ່ນ", cat: "ແມ່ & ເດັກ", price: 159000, old: 199000, stock: 8, img: "assets/products/p_diaperbag.jpg", visible: true, variants: ["ສີຄຣີມ", "ສີເທົາ", "ສີບົວ"], desc: "ຊ່ອງໃສ່ຂວດນົມບຸຟອຍເກັບຄວາມອຸ່ນ 3 ຊ່ອງ ແຍກຂອງໃຊ້ເດັກເປັນລະບຽບ." },
+        { id: 16, sku: "TC-016", name: "ຊຸດເຄື່ອງຄົວມິນິມໍລ (ກະຕິກ + ກ່ອງເຂົ້າ ຄົບເຊັດ)", cat: "ເຄື່ອງໃຊ້ໃນບ້ານ", price: 189000, old: 245000, stock: 16, img: "assets/products/p_home.jpg", visible: true, variants: ["ເຊັດຄຣີມ-ພາສເທລ"], desc: "ຊຸດຄຸ້ມລາຄາໂຮງງານ ໄດ້ທັງກະຕິກນ້ຳຮ້ອນໄຟຟ້າ ແລະ ກ່ອງເຂົ້າ Bento ຄູ່ກັນ." },
+        { id: 17, sku: "TC-017", name: "ເຊັດສະກິນແຄຣ໌ໜ້າໃສ (ເຊຣັ່ມ + ກັນແດດ ຄົບຄູ່)", cat: "ຄວາມງາມ & ສະກິນແຄຣ໌", price: 165000, old: 220000, stock: 21, img: "assets/products/p_skincare.jpg", visible: true, variants: ["ເຊັດຄູ່ສຸດຄຸ້ມ"], desc: "ບຳລຸງ ແລະ ປົກປ້ອງຜິວຄົບຈົບໃນເຊັດດຽວ ປະຢັດກວ່າຊື້ແຍກ!" },
+        { id: 18, sku: "TC-018", name: "ເຊັດແຟຊັ່ນອອກທ່ຽວ (ກະເປົາ Minimal + ແວ່ນຕາ)", cat: "ແຟຊັ່ນ & ກະເປົາ", price: 169000, old: 225000, stock: 14, img: "assets/products/p_fashion.jpg", visible: true, variants: ["ເຊັດສີຄຣີມ-ບົວ"], desc: "ຈັບຄູ່ກະເປົາໜັງ PU ນຸ້ມ ກັບແວ່ນຕາກັນແດດ UV400 ພ້ອມຖ່າຍຮູບຄາເຟ່." },
+        { id: 19, sku: "TC-019", name: "ເຊັດສາຍໄອທີ (Power Bank + ຂາຕັ້ງມືຖື)", cat: "ອຸປະກອນມືຖື & ໄອທີ", price: 239000, old: 310000, stock: 9, img: "assets/products/p_power.jpg", visible: true, variants: ["ເຊັດສີຂາວ"], desc: "ຄົບຄູ່ສຳລັບຄົນມັກຖ່າຍຄລິບ ແລະ ເດີນທາງ ແບັດບໍ່ໝົດລະຫວ່າງມື້." },
+        { id: 20, sku: "TC-020", name: "ເຊັດຂອງຂວັນແມ່ & ເດັກ (ເສື້ອຜ້າ + ກະເປົາສຳພາລະ)", cat: "ແມ່ & ເດັກ", price: 219000, old: 285000, stock: 6, img: "assets/products/p_baby.jpg", visible: true, variants: ["ເຊັດຄຣີມ-ຂຽວ"], desc: "ເໝາະຊື້ໃຊ້ເອງ ຫຼື ເປັນຂອງຂວັນຢ້ຽມຄອດ ຜ້າຄັອດຕອນນຸ້ມພິເສດ 100%." },
+      ];
+
+      const DEFAULT_ORDERS = [
+        {
+          id: "ORD-1042", time: "ມື້ນີ້ 14:20", customer: "ນາງ ແພງ ວົງສະຫວັດ", phone: "020 5541 8899",
+          ship: "ອານຸສິດ (Anousith Express)", shipTag: "ANOUSITH", shipColor: "#dc2626",
+          province: "ຫຼວງພະບາງ", district: "ຫຼວງພະບາງ", village: "ບ້ານ ນາຫຼວງ", branch: "ສາຂາ ຫຼວງພະບາງ (ໃຈກາງເມືອງ)",
+          items: "ແກ້ວເກັບຄວາມເຢັນ ×2, ກະເປົາ Minimal ×1", total: 307000, status: "🔵 ກຳລັງແພັກ"
+        },
+        {
+          id: "ORD-1041", time: "ມື້ນີ້ 12:05", customer: "ທ້າວ ບຸນມີ ພົມມະຈັນ", phone: "020 9912 3344",
+          ship: "ສົ່ງດ່ວນ Rider (ນະຄອນຫຼວງ)", shipTag: "RIDER", shipColor: "#16a34a",
+          province: "ນະຄອນຫຼວງວຽງຈັນ", district: "ຈັນທະບູລີ", village: "ບ້ານ ໂພນຕ້ອງ, ຮ່ອມ 4", branch: "ໜ້າປ້ອມຍາມ ຮ່ອມ 4 (ໂທກ່ອນສົ່ງ)",
+          items: "Power Bank 20,000mAh ×2", total: 350000, status: "🟢 ຝາກຂົນສົ່ງແລ້ວ"
+        },
+        {
+          id: "ORD-1040", time: "ມື້ນີ້ 10:48", customer: "ນາງ ຕິກ (ຕົວແທນ)", phone: "020 7788 1122",
+          ship: "ຮຸ່ງອາລຸນ (HAL Logistics)", shipTag: "HAL", shipColor: "#2563eb",
+          province: "ຈຳປາສັກ", district: "ປາກເຊ", village: "ບ້ານ ໂພນໄຊ", branch: "ສາຂາ ປາກເຊ (ໃຈກາງເມືອງ)",
+          items: "ເຊຣັ່ມ Vitamin C ×5 (ລາຄາສົ່ງ)", total: 380000, status: "🟡 ລໍຖ້າໂອນ"
+        },
+      ];
+
+      let products = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || structuredClone(DEFAULT_PRODUCTS);
+      let shippingOptions = JSON.parse(localStorage.getItem(SHIP_KEY) || "null") || structuredClone(DEFAULT_SHIPPING);
+      let orders = JSON.parse(localStorage.getItem(ORD_KEY) || "null") || structuredClone(DEFAULT_ORDERS);
+      let settings = JSON.parse(localStorage.getItem(SET_KEY) || "null") || structuredClone(DEFAULT_SETTINGS);
+
+      let activeCategory = "ທັງໝົດ";
+      let priceMode = "retail"; // 'retail' | 'wholesale'
+      let cart = [];
+      let selectedShipId = shippingOptions.find(s => s.active)?.id || "anousith";
+      let modalProduct = null, modalVariant = "", modalQty = 1;
+
+      function fmtLAK(n) { return Number(n || 0).toLocaleString("en-US") + " ₭"; }
+      function getEffectivePrice(p) {
+        if (priceMode === "wholesale") {
+          return Math.round((p.price * (100 - settings.wholesalePct)) / 100 / 1000) * 1000;
+        }
+        return p.price;
+      }
+      function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+        localStorage.setItem(SHIP_KEY, JSON.stringify(shippingOptions));
+        localStorage.setItem(ORD_KEY, JSON.stringify(orders));
+        localStorage.setItem(SET_KEY, JSON.stringify(settings));
+      }
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2500);
+      }
+
+      function setPriceMode(mode) {
+        priceMode = mode;
+        document.getElementById("pm-retail").className = "pm-btn" + (mode === "retail" ? " active" : "");
+        document.getElementById("pm-wholesale").className = "pm-btn" + (mode === "wholesale" ? " active wholesale" : "");
+        renderCatalog();
+        updateCartBadge();
+        if (cart.length) renderCartDrawer();
+        showToast(mode === "wholesale" ? `🤝 ສະຫຼັບເປັນລາຄາຕົວແທນ (-${settings.wholesalePct}%) ແລ້ວ!` : "🛍️ ສະຫຼັບເປັນລາຄາຊື້ປີກແລ້ວ");
+      }
+
+      function renderCategories() {
+        const visible = products.filter(p => p.visible !== false);
+        const cats = ["ທັງໝົດ", ...Array.from(new Set(visible.map(p => p.cat)))];
+        document.getElementById("category-pills").innerHTML = cats.map(c => {
+          const cnt = c === "ທັງໝົດ" ? visible.length : visible.filter(p => p.cat === c).length;
+          return `<button class="cat-pill ${activeCategory === c ? "active" : ""}" onclick="setCategory('${c.replace(/'/g, "\\'")}')">${c} (${cnt})</button>`;
+        }).join("");
+        document.getElementById("stat-products").textContent = visible.length;
+        document.getElementById("stat-discount").textContent = "-" + settings.wholesalePct + "%";
+        document.getElementById("ws-pct-lbl").textContent = "-" + settings.wholesalePct + "%";
+      }
+
+      function setCategory(c) { activeCategory = c; renderCategories(); renderCatalog(); }
+
+      function renderCatalog() {
+        const q = (document.getElementById("search-input").value || "").trim().toLowerCase();
+        const sort = document.getElementById("sort-select").value;
+        let list = products.filter(p => {
+          if (p.visible === false) return false;
+          const matchCat = activeCategory === "ທັງໝົດ" || p.cat === activeCategory;
+          const matchQ = !q || [p.name, p.cat, p.sku, p.desc].join(" ").toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+
+        if (sort === "price-asc") list.sort((a, b) => getEffectivePrice(a) - getEffectivePrice(b));
+        if (sort === "price-desc") list.sort((a, b) => getEffectivePrice(b) - getEffectivePrice(a));
+        if (sort === "newest") list.sort((a, b) => b.id - a.id);
+
+        document.getElementById("catalog-count-label").textContent =
+          `ສະແດງ ${list.length} ລາຍການ · ${priceMode === "wholesale" ? `ກຳລັງສະແດງລາຄາຕົວແທນ (-${settings.wholesalePct}%)` : "ກົດເບິ່ງລາຍລະອຽດ ຫຼື ໃສ່ກະຕ່າເພື່ອເລືອກຂົນສົ່ງ"}`;
+
+        const grid = document.getElementById("product-grid");
+        if (!list.length) {
+          grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:52px 20px;background:#fff;border-radius:20px;border:1px solid var(--line);"><div style="font-size:38px;">🔎</div><div style="font-size:18px;font-weight:900;margin-top:8px;">ບໍ່ພົບສິນຄ້າທີ່ຄົ້ນຫາ</div><div style="color:var(--muted);margin-top:4px;">ລອງປ່ຽນຄຳຄົ້ນຫາ ຫຼື ຝາກຮ້ານສັ່ງໃຫ້ດ້ານລຸ່ມໄດ້ເລີຍ!</div></div>`;
+          return;
+        }
+
+        grid.innerHTML = list.map(p => {
+          const effPrice = getEffectivePrice(p);
+          const comparePrice = priceMode === "wholesale" ? p.price : p.old;
+          const pct = comparePrice && comparePrice > effPrice ? Math.round(((comparePrice - effPrice) / comparePrice) * 100) : 0;
+          const imgSrc = p.imgData || p.img || "assets/products/p_tumbler.jpg";
+          return `
+            <article class="p-card">
+              <div class="p-thumb" onclick="openDetail(${p.id})">
+                <img src="${imgSrc}" alt="${p.name}" loading="lazy" />
+                ${pct ? `<span class="p-badge">-${pct}%</span>` : ""}
+                <span class="p-wholesale-tag ${priceMode === "wholesale" ? "ws-active" : ""}">
+                  ${priceMode === "wholesale" ? "ລາຄາຕົວແທນ" : "ລາຄາໂຮງງານ"}
+                </span>
+                <div class="p-quick-hover">👁️ ເບິ່ງລາຍລະອຽດ &amp; ເລືອກສີ</div>
+              </div>
+              <div class="p-body">
+                <div class="p-cat">${p.cat}</div>
+                <div class="p-name" onclick="openDetail(${p.id})">${p.name}</div>
+                <div class="p-price-row">
+                  <div class="p-price ${priceMode === "wholesale" ? "ws" : ""}">${fmtLAK(effPrice)}</div>
+                  ${comparePrice && comparePrice > effPrice ? `<div class="p-old">${fmtLAK(comparePrice)}</div>` : ""}
+                </div>
+                <div class="p-meta"><span><span class="stock-dot ${p.stock < 10 ? "low" : ""}"></span>ພ້ອມສົ່ງ ${p.stock} ຊິ້ນ</span><span>${p.sku}</span></div>
+                <div class="p-actions">
+                  <button class="btn-add" onclick="quickAdd(${p.id})">+ ໃສ່ກະຕ່າ</button>
+                  <button class="btn-view" onclick="openDetail(${p.id})">ເບິ່ງ</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      /* ================= PRODUCT MODAL ================= */
+      function openDetail(id) {
+        const p = products.find(x => x.id === id);
+        if (!p) return;
+        modalProduct = p;
+        modalVariant = (p.variants && p.variants[0]) || "ມາດຕະຖານ";
+        modalQty = 1;
+        const imgSrc = p.imgData || p.img || "assets/products/p_tumbler.jpg";
+        const effPrice = getEffectivePrice(p);
+        const comparePrice = priceMode === "wholesale" ? p.price : p.old;
+
+        document.getElementById("m-img").innerHTML = `<img src="${imgSrc}" alt="${p.name}" />`;
+        document.getElementById("m-cat").textContent = p.cat;
+        document.getElementById("m-name").textContent = p.name;
+        document.getElementById("m-sku").textContent = `ລະຫັດ: ${p.sku} · ${priceMode === "wholesale" ? "ລາຄາຕົວແທນ (-" + settings.wholesalePct + "%)" : "ລາຄາໂຮງງານ"}`;
+        document.getElementById("m-price").textContent = fmtLAK(effPrice);
+        document.getElementById("m-old").textContent = comparePrice && comparePrice > effPrice ? fmtLAK(comparePrice) : "";
+        document.getElementById("m-desc").textContent = p.desc;
+        document.getElementById("m-qty").textContent = modalQty;
+        document.getElementById("m-stock").textContent = `✓ ພ້ອມສົ່ງ (${p.stock} ຊິ້ນ)`;
+        renderModalVariants();
+        document.getElementById("detail-overlay").classList.add("open");
+      }
+      function renderModalVariants() {
+        const vars = (modalProduct.variants && modalProduct.variants.length) ? modalProduct.variants : ["ມາດຕະຖານ"];
+        document.getElementById("m-variants").innerHTML = vars.map(v =>
+          `<button class="var-btn ${modalVariant === v ? "active" : ""}" onclick="modalVariant='${v.replace(/'/g, "\\'")}';renderModalVariants()">${v}</button>`
+        ).join("");
+      }
+      function changeModalQty(d) {
+        modalQty = Math.max(1, Math.min(modalProduct.stock || 99, modalQty + d));
+        document.getElementById("m-qty").textContent = modalQty;
+      }
+      function closeDetail() { document.getElementById("detail-overlay").classList.remove("open"); }
+      function quickAdd(id) {
+        const p = products.find(x => x.id === id);
+        if (!p) return;
+        addToCart(p, (p.variants && p.variants[0]) || "ມາດຕະຖານ", 1);
+        showToast(`✓ ເພີ່ມ “${p.name.slice(0, 22)}...” ລົງກະຕ່າແລ້ວ!`);
+      }
+      function addCurrentModalToCart() {
+        if (!modalProduct) return;
+        addToCart(modalProduct, modalVariant, modalQty);
+        closeDetail();
+        openCart();
+      }
+      function buyNowWhatsApp() {
+        if (!modalProduct) return;
+        const unit = getEffectivePrice(modalProduct);
+        const text = `ສະບາຍດີ ຮ້ານ Tarmchaii shopping 🛍️\nຂໍສັ່ງຊື້ສິນຄ້າ (${priceMode === "wholesale" ? "ລາຄາຕົວແທນ" : "ລາຄາປີກ"}):\n• ${modalProduct.name}\n• ແບບ/ສີ: ${modalVariant}\n• ຈຳນວນ: ${modalQty}\n• ລາຄາລວມ: ${fmtLAK(unit * modalQty)}\n\nລົບກວນແຈ້ງຍອດໂອນ ແລະ ຊ່ອງທາງຂົນສົ່ງແດ່ເດີ້!`;
+        window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`, "_blank");
+      }
+
+      /* ================= CART & SHIPPING DRAWER ================= */
+      function clearErr(el) { if (el) el.classList.remove("err"); }
+
+      function initGeoSelectors() {
+        const provSel = document.getElementById("co-province");
+        if (!provSel) return;
+        provSel.innerHTML = Object.keys(LAO_GEO).map(p => `<option value="${p}">${p}</option>`).join("");
+        onProvinceChange();
+      }
+
+      function onProvinceChange() {
+        const prov = document.getElementById("co-province").value || "ນະຄອນຫຼວງວຽງຈັນ";
+        const geo = LAO_GEO[prov] || { districts: [], branches: [] };
+        const distSel = document.getElementById("co-district");
+        distSel.innerHTML = geo.districts.map(d => `<option value="${d}">${d}</option>`).join("")
+          + `<option value="__custom__">✏️ ອື່ນໆ (ພິມຊື່ເມືອງເອງ)</option>`;
+        document.getElementById("co-district-custom-wrap").style.display = "none";
+        renderBranchChips();
+        updateWaPreview();
+      }
+
+      function onDistrictChange() {
+        const val = document.getElementById("co-district").value;
+        document.getElementById("co-district-custom-wrap").style.display = val === "__custom__" ? "flex" : "none";
+        updateWaPreview();
+      }
+
+      function getSelectedDistrict() {
+        const val = document.getElementById("co-district").value;
+        if (val === "__custom__") return (document.getElementById("co-district-custom").value || "").trim();
+        return val || "";
+      }
+
+      function renderBranchChips() {
+        const prov = document.getElementById("co-province").value || "ນະຄອນຫຼວງວຽງຈັນ";
+        const isRider = selectedShipId === "rider";
+        const lbl = document.getElementById("branch-field-label");
+        const inp = document.getElementById("co-branch");
+        const chipsWrap = document.getElementById("dynamic-branch-chips");
+
+        if (isRider) {
+          lbl.innerHTML = `🛵 ຈຸດສົ່ງ Rider / ຈຸດສັງເກດ / ລິ້ງ Google Maps <span class="req">*</span>`;
+          inp.placeholder = "ເຊັ່ນ: ໜ້າໂຮງຮຽນ, ປ້ອມຍາມ, ຫຼື ວາງລິ້ງ Google Maps...";
+          const riderChips = ["ສົ່ງຮອດໜ້າບ້ານ (ໂທກ່ອນສົ່ງ)", "ຝາກໄວ້ໜ້າປ້ອມຍາມ / ໂຕະຕ້ອນຮັບ", "ສົ່ງຢູ່ຫ້ອງການ (ໂມງລັດຖະການ)"];
+          chipsWrap.innerHTML = riderChips.map(c => `<button type="button" class="b-chip" onclick="pickBranch('${c.replace(/'/g, "\\'")}')">${c}</button>`).join("");
+        } else {
+          lbl.innerHTML = `📦 ສາຂາຂົນສົ່ງທີ່ສະດວກໄປຮັບ (${prov}) <span class="req">*</span>`;
+          inp.placeholder = "ເລືອກສາຂາຂ້າງເທິງ ຫຼື ພິມຊື່ສາຂາຂົນສົ່ງໃກ້ບ້ານ...";
+          const branches = (LAO_GEO[prov] && LAO_GEO[prov].branches) || [];
+          chipsWrap.innerHTML = branches.map(b => `<button type="button" class="b-chip" onclick="pickBranch('${b.replace(/'/g, "\\'")}')">${b}</button>`).join("");
+        }
+      }
+
+      function addToCart(product, variant, qty) {
+        const key = `${product.id}__${variant}`;
+        const existing = cart.find(i => i.key === key);
+        if (existing) existing.qty += qty;
+        else cart.push({ key, id: product.id, name: product.name, variant, qty });
+        updateCartBadge();
+      }
+      function updateCartBadge() {
+        const count = cart.reduce((s, i) => s + i.qty, 0);
+        const sub = cart.reduce((s, i) => {
+          const p = products.find(x => x.id === i.id) || { price: 0 };
+          return s + getEffectivePrice(p) * i.qty;
+        }, 0);
+        document.getElementById("cart-badge").textContent = count;
+        const bar = document.getElementById("float-cart-bar");
+        const isAdmin = document.getElementById("admin-view").style.display === "block";
+        document.getElementById("fcb-count").textContent = `🛒 ${count} ລາຍການໃນກະຕ່າ (${priceMode === "wholesale" ? "ລາຄາຕົວແທນ" : "ລາຄາປີກ"})`;
+        document.getElementById("fcb-total").textContent = fmtLAK(sub);
+        bar.classList.toggle("visible", count > 0 && !isAdmin);
+      }
+      function openCart() { renderCartDrawer(); document.getElementById("cart-overlay").classList.add("open"); }
+      function closeCart() { document.getElementById("cart-overlay").classList.remove("open"); }
+      function changeCartQty(key, delta) {
+        const idx = cart.findIndex(i => i.key === key);
+        if (idx === -1) return;
+        cart[idx].qty += delta;
+        if (cart[idx].qty <= 0) cart.splice(idx, 1);
+        updateCartBadge();
+        renderCartDrawer();
+      }
+      function selectShipping(id) {
+        selectedShipId = id;
+        if (id === "rider") {
+          document.getElementById("co-province").value = "ນະຄອນຫຼວງວຽງຈັນ";
+          onProvinceChange();
+        }
+        renderCartDrawer();
+      }
+      function pickBranch(txt) {
+        const el = document.getElementById("co-branch");
+        el.value = txt;
+        clearErr(el);
+        updateWaPreview();
+      }
+
+      function renderCartDrawer() {
+        const wrap = document.getElementById("cart-items-wrap");
+        const fields = document.getElementById("checkout-fields");
+        const fsBar = document.getElementById("free-ship-bar");
+
+        if (!cart.length) {
+          wrap.innerHTML = `<div style="text-align:center;padding:42px 16px;color:var(--muted);"><div style="font-size:44px;">🛒</div><div style="font-size:16px;font-weight:900;color:var(--ink);margin-top:8px;">ກະຕ່າຍັງວ່າງຢູ່</div><div style="font-size:13px;margin-top:4px;">ກົດເລືອກສິນຄ້າໜ້າຮ້ານ ແລ້ວມາເລືອກຂົນສົ່ງ &amp; ກອກທີ່ຢູ່ທີ່ນີ້ໄດ້ເລີຍ!</div></div>`;
+          fields.style.display = "none";
+          fsBar.style.display = "none";
+          document.getElementById("sum-sub").textContent = "0 ₭";
+          document.getElementById("sum-ship-name").textContent = "-";
+          document.getElementById("sum-ship-fee").textContent = "0 ₭";
+          document.getElementById("sum-total").textContent = "0 ₭";
+          return;
+        }
+
+        fields.style.display = "block";
+        fsBar.style.display = "block";
+
+        wrap.innerHTML = cart.map(item => {
+          const p = products.find(x => x.id === item.id) || { price: 0, img: "assets/products/p_tumbler.jpg" };
+          const unit = getEffectivePrice(p);
+          const imgSrc = p.imgData || p.img || "assets/products/p_tumbler.jpg";
+          return `
+            <div class="cart-item">
+              <div class="ci-thumb"><img src="${imgSrc}" alt="${item.name}" /></div>
+              <div class="ci-info">
+                <div class="ci-name">${item.name}</div>
+                <div class="ci-sub">ແບບ: ${item.variant}</div>
+                <div class="ci-price">${fmtLAK(unit * item.qty)}</div>
+              </div>
+              <div class="qty-box" style="transform:scale(0.84);">
+                <button onclick="changeCartQty('${item.key.replace(/'/g, "\\'")}', -1)">−</button>
+                <span>${item.qty}</span>
+                <button onclick="changeCartQty('${item.key.replace(/'/g, "\\'")}', 1)">+</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const activeShips = shippingOptions.filter(s => s.active);
+        if (!activeShips.some(s => s.id === selectedShipId) && activeShips.length) selectedShipId = activeShips[0].id;
+
+        document.getElementById("ship-options").innerHTML = activeShips.map(s => `
+          <div class="ship-opt ${selectedShipId === s.id ? "active" : ""}" onclick="selectShipping('${s.id}')">
+            <div>
+              <div style="font-size:13.5px;font-weight:900;">
+                <span class="ship-tag" style="background:${s.color || "#3726b5"}">${s.tag || "SHIP"}</span>${s.name}
+              </div>
+              <div style="font-size:11.5px;color:var(--muted);font-weight:700;margin-top:2px;">${s.desc}</div>
+            </div>
+            <div style="font-family:var(--font-num);font-size:13px;font-weight:900;color:var(--indigo);white-space:nowrap;">${s.id === "rider" ? fmtLAK(settings.riderFee) : s.feeLabel}</div>
+          </div>
+        `).join("");
+
+        renderBranchChips();
+        updateWaPreview();
+      }
+
+      function buildOrderData() {
+        let sub = 0;
+        const lines = cart.map((i, idx) => {
+          const p = products.find(x => x.id === i.id) || { price: 0 };
+          const unit = getEffectivePrice(p);
+          sub += unit * i.qty;
+          return `${idx + 1}. ${i.name} [${i.variant}] × ${i.qty} = ${fmtLAK(unit * i.qty)}`;
+        });
+
+        // Free shipping progress bar
+        const pct = Math.min(100, Math.round((sub / Math.max(1, settings.freeShipMin)) * 100));
+        const rem = Math.max(0, settings.freeShipMin - sub);
+        document.getElementById("fs-fill").style.width = pct + "%";
+        document.getElementById("fs-text").textContent = rem > 0
+          ? `🚚 ຊື້ເພີ່ມອີກ ${fmtLAK(rem)} ເພື່ອຮັບສົ່ງຟຣີ Rider ນະຄອນຫຼວງ!`
+          : "🎉 ຍິນດີດ້ວຍ! ອໍເດີ້ນີ້ໄດ້ຮັບສິດສົ່ງຟຣີ Rider ນະຄອນຫຼວງ!";
+
+        const ship = shippingOptions.find(s => s.id === selectedShipId) || shippingOptions[0];
+        const isFreeRider = ship.id === "rider" && sub >= settings.freeShipMin;
+        const shipFee = ship.id === "rider" ? (isFreeRider ? 0 : settings.riderFee) : 0;
+        const shipFeeText = isFreeRider ? "ຟຣີ!" : (ship.id === "rider" ? fmtLAK(settings.riderFee) : ship.feeLabel);
+        const total = sub + shipFee;
+
+        document.getElementById("sum-sub").textContent = fmtLAK(sub);
+        document.getElementById("sum-ship-name").textContent = ship.name.split(" ")[0];
+        document.getElementById("sum-ship-fee").textContent = shipFeeText;
+        document.getElementById("sum-total").textContent = fmtLAK(total) + (ship.id !== "rider" ? " (+ຄ່າຝາກ)" : "");
+
+        const cname = document.getElementById("co-name").value.trim();
+        const cphone = document.getElementById("co-phone").value.trim();
+        const cprov = document.getElementById("co-province").value || "ນະຄອນຫຼວງວຽງຈັນ";
+        const cdist = getSelectedDistrict();
+        const cvill = document.getElementById("co-village").value.trim();
+        const cbranch = document.getElementById("co-branch").value.trim();
+        const cnote = document.getElementById("co-note").value.trim();
+
+        const fullAddress = `ບ້ານ ${cvill || "..."} · ເມືອງ ${cdist || "..."} · ແຂວງ ${cprov}`;
+
+        // Render Live Courier Waybill Preview
+        const wb = document.getElementById("waybill-preview");
+        if (wb) {
+          wb.innerHTML = `
+            <div class="wb-top" style="background:${ship.color || "#3726b5"}">
+              <span>🚚 ${ship.tag || "SHIP"} · ${ship.name}</span>
+              <span>${shipFeeText}</span>
+            </div>
+            <div class="wb-body">
+              <div class="wb-row">
+                <div><strong>ຜູ້ຮັບ:</strong> ${cname || '<span style="color:#94a3b8;">(ກະລຸນາກອກຊື່)</span>'}</div>
+                <div style="font-family:var(--font-num);font-weight:900;color:var(--indigo);">📞 ${cphone || "020 .... ...."}</div>
+              </div>
+              <div class="wb-addr-box">
+                <div>📍 ${fullAddress}</div>
+                <div style="color:var(--pink);margin-top:3px;">📦 ${ship.id === "rider" ? "ຈຸດສົ່ງ:" : "ສາຂາຮັບເຄື່ອງ:"} ${cbranch || "(ຍັງບໍ່ໄດ້ເລືອກສາຂາ / ສະຖານທີ່)"}</div>
+                ${cnote ? `<div style="font-size:11.5px;color:var(--muted);margin-top:2px;">📝 ໝາຍເຫດ: ${cnote}</div>` : ""}
+              </div>
+              <div class="wb-barcode">
+                <span>FROM: TARMCHAII (020 5423 2626) · ${fmtLAK(total)}</span>
+                <div class="wb-bars"></div>
+              </div>
+            </div>
+          `;
+        }
+
+        const msg = `🛍️ ອໍເດີ້ໃໝ່ — TARMCHAII SHOPPING (${priceMode === "wholesale" ? "ລາຄາຕົວແທນ" : "ລາຄາປີກ"})\n────────────────────\n${lines.join("\n")}\n────────────────────\n💰 ລາຄາສິນຄ້າລວມ: ${fmtLAK(sub)}\n🚚 ຂົນສົ່ງທີ່ເລືອກ: ${ship.name}\n💵 ຄ່າຂົນສົ່ງ: ${shipFeeText}\n🧾 ຍອດລວມ: ${fmtLAK(total)}\n────────────────────\n📦 ຂໍ້ມູນຜູ້ຮັບ & ທີ່ຢູ່ຈັດສົ່ງ:\n👤 ຊື່ຜູ້ຮັບ: ${cname || "(ຍັງບໍ່ໄດ້ໃສ່)"}\n📞 ເບີໂທ: ${cphone || "(ຍັງບໍ່ໄດ້ໃສ່)"}\n🏡 ບ້ານ: ${cvill || "(ຍັງບໍ່ໄດ້ໃສ່)"}\n🏙️ ເມືອງ: ${cdist || "(ຍັງບໍ່ໄດ້ໃສ່)"}\n🗺️ ແຂວງ: ${cprov}\n📍 ສາຂາ/ສະຖານທີ່ສົ່ງ: ${cbranch || "(ຍັງບໍ່ໄດ້ໃສ່)"}${cnote ? `\n📝 ໝາຍເຫດ: ${cnote}` : ""}`;
+
+        return {
+          msg, sub, total, ship: ship.name, shipTag: ship.tag, shipColor: ship.color,
+          cname, cphone, cprov, cdist, cvill, cbranch, cnote, fullAddress,
+          itemsSummary: cart.map(i => `${i.name} ×${i.qty}`).join(", ")
+        };
+      }
+
+      function updateWaPreview() {
+        if (!cart.length) return;
+        document.getElementById("wa-preview").textContent = buildOrderData().msg;
+      }
+
+      function submitWhatsAppOrder() {
+        if (!cart.length) return showToast("ກະລຸນາເລືອກສິນຄ້າໃສ່ກະຕ່າກ່ອນ!");
+        const data = buildOrderData();
+
+        // Friendly validation for required shipping fields
+        const checks = [
+          { el: document.getElementById("co-name"), ok: !!data.cname, msg: "ກະລຸນາກອກ ຊື່ຜູ້ຮັບ ກ່ອນເດີ້!" },
+          { el: document.getElementById("co-phone"), ok: data.cphone.replace(/\D/g, "").length >= 8, msg: "ກະລຸນາກອກ ເບີໂທຕິດຕໍ່ ໃຫ້ຄົບຖ້ວນ!" },
+          { el: document.getElementById("co-village"), ok: !!data.cvill, msg: "ກະລຸນາກອກ ຊື່ບ້ານ ຂອງຜູ້ຮັບ!" },
+          { el: document.getElementById("co-branch"), ok: !!data.cbranch, msg: "ກະລຸນາເລືອກ ຫຼື ພິມ ສາຂາຂົນສົ່ງ / ສະຖານທີ່ສົ່ງ!" },
+        ];
+        for (const c of checks) {
+          if (!c.ok) {
+            c.el.classList.add("err");
+            c.el.focus();
+            showToast("⚠️ " + c.msg);
+            return;
+          }
+        }
+
+        // Also log order into Admin Dashboard live!
+        const nextNum = 1043 + orders.length;
+        orders.unshift({
+          id: "ORD-" + nextNum,
+          time: "ຫາກໍ່ສັ່ງ",
+          customer: data.cname,
+          phone: data.cphone,
+          ship: data.ship,
+          shipTag: data.shipTag,
+          shipColor: data.shipColor,
+          province: data.cprov,
+          district: data.cdist,
+          village: data.cvill,
+          branch: data.cbranch,
+          items: data.itemsSummary,
+          total: data.total,
+          status: "🟡 ລໍຖ້າໂອນ",
+        });
+        saveState();
+        showToast("✓ ບັນທຶກອໍເດີ້ & ໃບປະໜ້າກ່ອງເຂົ້າຫຼັງບ້ານແລ້ວ!");
+        window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(data.msg)}`, "_blank");
+      }
+
+      function copyOrderText() {
+        if (!cart.length) return;
+        navigator.clipboard.writeText(buildOrderData().msg).then(() => showToast("✓ ກັອບປີ້ບິນສັ່ງຊື້ແລ້ວ!"));
+      }
+
+      function sendSourcingWA(e) {
+        e.preventDefault();
+        const item = document.getElementById("src-item").value.trim();
+        const qty = document.getElementById("src-qty").value.trim() || "-";
+        const phone = document.getElementById("src-phone").value.trim();
+        const text = `✨ ຝາກສັ່ງເຄື່ອງຕາມໃຈ — Tarmchaii shopping\n• ສິນຄ້າທີ່ຕ້ອງການ: ${item}\n• ຈຳນວນ/ງົບ: ${qty}\n• ເບີຕິດຕໍ່: ${phone}\n\nລົບກວນເຊັກລາຄາໂຮງງານໃຫ້ແດ່ເດີ້!`;
+        window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`, "_blank");
+      }
+
+      function sendContactWA(e) {
+        e.preventDefault();
+        const n = document.getElementById("cf-name").value.trim();
+        const p = document.getElementById("cf-phone").value.trim();
+        const m = document.getElementById("cf-msg").value.trim();
+        window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`ສະບາຍດີ Tarmchaii shopping 💬\nຊື່: ${n}\nເບີໂທ: ${p}\nຂໍ້ຄວາມ: ${m}`)}`, "_blank");
+      }
+
+      /* ================= ADMIN DASHBOARD PRO ================= */
+      function switchView(mode) {
+        const isAdmin = mode === "admin";
+        document.getElementById("store-view").style.display = isAdmin ? "none" : "block";
+        document.getElementById("admin-view").style.display = isAdmin ? "block" : "none";
+        document.getElementById("store-nav").style.visibility = isAdmin ? "hidden" : "visible";
+        const mNav = document.getElementById("mobile-nav");
+        if (mNav) mNav.style.display = isAdmin ? "none" : "";
+        const btn = document.getElementById("admin-toggle-btn");
+        btn.classList.toggle("active", isAdmin);
+        btn.innerHTML = isAdmin ? "🛍️ <span>ໜ້າຮ້ານ</span>" : "⚙️ <span>ຫຼັງບ້ານ Pro</span>";
+        updateCartBadge();
+        if (isAdmin) renderAdminAll();
+        else { renderCategories(); renderCatalog(); }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      function toggleAdmin() {
+        switchView(document.getElementById("admin-view").style.display === "block" ? "store" : "admin");
+      }
+      function scrollToSec(id) {
+        switchView("store");
+        setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }), 40);
+      }
+      function switchAdminTab(tab) {
+        document.querySelectorAll(".as-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+        document.querySelectorAll(".admin-panel").forEach(p => p.classList.remove("active"));
+        document.getElementById("panel-" + tab).classList.add("active");
+        renderAdminAll();
+      }
+
+      function renderAdminAll() {
+        const stockValue = products.reduce((s, p) => s + p.price * p.stock, 0);
+        const lowItems = products.filter(p => p.stock < 10);
+        document.getElementById("kpi-total").textContent = products.length;
+        document.getElementById("kpi-val").textContent = fmtLAK(stockValue);
+        document.getElementById("kpi-orders").textContent = orders.length;
+        document.getElementById("kpi-low").textContent = lowItems.length;
+        document.getElementById("tab-cnt-prod").textContent = products.length;
+        document.getElementById("tab-cnt-ord").textContent = orders.length;
+
+        // Category bar chart
+        const catCounts = {};
+        products.forEach(p => catCounts[p.cat] = (catCounts[p.cat] || 0) + 1);
+        const maxC = Math.max(1, ...Object.values(catCounts));
+        document.getElementById("cat-chart").innerHTML = Object.entries(catCounts).map(([c, n]) => `
+          <div class="cat-bar-row">
+            <div>${c}</div>
+            <div class="cb-track"><div class="cb-fill" style="width:${Math.round((n / maxC) * 100)}%;"></div></div>
+            <div style="text-align:right;font-family:var(--font-num);color:var(--indigo);">${n} ລາຍການ</div>
+          </div>
+        `).join("");
+
+        // Low stock list
+        document.getElementById("low-stock-list").innerHTML = lowItems.length ? lowItems.map(p => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:#fff1f2;margin-bottom:8px;">
+            <div>
+              <div style="font-size:13px;font-weight:900;">${p.name}</div>
+              <div style="font-size:11.5px;color:var(--red);font-weight:900;">ເຫຼືອພຽງ ${p.stock} ຊິ້ນ</div>
+            </div>
+            <button class="t-btn" style="background:var(--green);color:#fff;" onclick="quickRestock(${p.id}, 10)">+10 ສະຕັອກ</button>
+          </div>
+        `).join("") : `<div style="color:var(--green);font-weight:900;padding:16px 0;">✓ ສິນຄ້າທຸກລາຍການມີສະຕັອກພຽງພໍ!</div>`;
+
+        renderAdminTable();
+        renderAdminOrders();
+        renderAdminShipping();
+      }
+
+      function quickRestock(id, add) {
+        const p = products.find(x => x.id === id);
+        if (!p) return;
+        p.stock = Math.max(0, p.stock + add);
+        saveState();
+        renderAdminAll();
+        showToast(`✓ ປັບສະຕັອກ “${p.sku}” ເປັນ ${p.stock} ຊິ້ນແລ້ວ`);
+      }
+
+      function toggleVisible(id) {
+        const p = products.find(x => x.id === id);
+        if (!p) return;
+        p.visible = p.visible === false ? true : false;
+        saveState();
+        renderAdminAll();
+        showToast(p.visible ? "✓ ເປີດສະແດງສິນຄ້າໜ້າຮ້ານແລ້ວ" : "👁️ ເຊື່ອງສິນຄ້າຊົ່ວຄາວແລ້ວ");
+      }
+
+      function renderAdminTable() {
+        const q = (document.getElementById("admin-search").value || "").trim().toLowerCase();
+        const rows = products.filter(p => !q || (p.name + p.cat + p.sku).toLowerCase().includes(q));
+        document.getElementById("admin-tbody").innerHTML = rows.map(p => {
+          const imgSrc = p.imgData || p.img || "assets/products/p_tumbler.jpg";
+          const vis = p.visible !== false;
+          return `
+            <tr>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <img src="${imgSrc}" style="width:42px;height:42px;border-radius:10px;object-fit:cover;flex-shrink:0;" />
+                  <div>
+                    <div style="font-weight:900;font-size:13px;">${p.name}</div>
+                    <div style="font-size:11px;color:var(--muted);">${p.sku} · ${p.cat}</div>
+                  </div>
+                </div>
+              </td>
+              <td style="font-family:var(--font-num);font-weight:900;color:var(--pink);white-space:nowrap;">${fmtLAK(p.price)}</td>
+              <td style="white-space:nowrap;">
+                <button class="stk-btn" onclick="quickRestock(${p.id}, -1)">−</button>
+                <span style="display:inline-block;min-width:28px;text-align:center;font-family:var(--font-num);font-weight:900;color:${p.stock < 10 ? "var(--red)" : "var(--ink)"};">${p.stock}</span>
+                <button class="stk-btn" onclick="quickRestock(${p.id}, 1)">+</button>
+              </td>
+              <td><button class="t-btn t-vis ${vis ? "" : "off"}" onclick="toggleVisible(${p.id})">${vis ? "ສະແດງ" : "ເຊື່ອງ"}</button></td>
+              <td style="white-space:nowrap;">
+                <button class="t-btn t-edit" onclick="editProduct(${p.id})">ແກ້ໄຂ</button>
+                <button class="t-btn t-del" onclick="deleteProduct(${p.id})">ລຶບ</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      function renderAdminOrders() {
+        document.getElementById("admin-orders-list").innerHTML = orders.map((o, idx) => {
+          const addrParts = [o.village && `${o.village}`, o.district && `ເມືອງ ${o.district}`, o.province && `ແຂວງ ${o.province}`].filter(Boolean).join(" · ");
+          return `
+          <div class="order-card">
+            <div style="flex:1;min-width:260px;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong style="font-family:var(--font-num);color:var(--indigo);font-size:15px;">${o.id}</strong>
+                <span style="font-size:12px;color:var(--muted);font-weight:700;">${o.time}</span>
+                <span class="ship-tag" style="background:${o.shipColor || "#3726b5"};margin:0;">${o.shipTag || "SHIP"}</span>
+                <span style="font-size:12px;font-weight:900;color:var(--ink);">${o.ship}</span>
+              </div>
+              <div style="font-size:14px;font-weight:900;margin-top:7px;">👤 ${o.customer} · 📞 <span style="color:var(--indigo);font-family:var(--font-num);">${o.phone}</span></div>
+              ${addrParts ? `<div style="font-size:13px;font-weight:700;color:var(--ink);margin-top:3px;">🗺️ ${addrParts}</div>` : ""}
+              <div style="font-size:12.5px;font-weight:900;color:var(--pink);margin-top:2px;">📦 ສາຂາ/ຈຸດສົ່ງ: ${o.branch}</div>
+              <div style="font-size:12.5px;color:var(--muted);margin-top:4px;">🛍️ ${o.items}</div>
+            </div>
+            <div style="text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:7px;">
+              <div style="font-family:var(--font-num);font-size:18px;font-weight:900;color:var(--pink);">${fmtLAK(o.total)}</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+                <button class="t-btn t-edit" onclick="copyOrderWaybill(${idx})">🏷️ ກັອບປີ້ໃບປະໜ້າກ່ອງ</button>
+                <select class="status-sel" onchange="updateOrderStatus(${idx}, this.value)">
+                  <option value="🟡 ລໍຖ້າໂອນ" ${o.status === "🟡 ລໍຖ້າໂອນ" ? "selected" : ""}>🟡 ລໍຖ້າໂອນ</option>
+                  <option value="🔵 ກຳລັງແພັກ" ${o.status === "🔵 ກຳລັງແພັກ" ? "selected" : ""}>🔵 ກຳລັງແພັກ</option>
+                  <option value="🟢 ຝາກຂົນສົ່ງແລ້ວ" ${o.status === "🟢 ຝາກຂົນສົ່ງແລ້ວ" ? "selected" : ""}>🟢 ຝາກຂົນສົ່ງແລ້ວ</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        `;
+        }).join("");
+      }
+
+      function copyOrderWaybill(idx) {
+        const o = orders[idx];
+        if (!o) return;
+        const label = `📦 ໃບປະໜ້າກ່ອງ (${o.id})\n🚚 ຂົນສົ່ງ: ${o.ship}\n──────────────────\n👤 ຜູ້ຮັບ: ${o.customer}\n📞 ເບີໂທ: ${o.phone}\n🏡 ບ້ານ: ${o.village || "-"}\n🏙️ ເມືອງ: ${o.district || "-"}\n🗺️ ແຂວງ: ${o.province || "-"}\n📍 ສາຂາ/ຈຸດສົ່ງ: ${o.branch}\n──────────────────\n🛍️ ສິນຄ້າ: ${o.items}\n💰 ຍອດລວມ: ${fmtLAK(o.total)}\n📤 ຜູ້ສົ່ງ: TARMCHAII SHOPPING (020 5423 2626)`;
+        navigator.clipboard.writeText(label).then(() => showToast(`🏷️ ກັອບປີ້ໃບປະໜ້າກ່ອງ ${o.id} ແລ້ວ!`));
+      }
+
+      function updateOrderStatus(idx, val) {
+        orders[idx].status = val;
+        saveState();
+        showToast(`✓ ອັບເດດສະຖານະ ${orders[idx].id} ເປັນ ${val}`);
+      }
+
+      function renderAdminShipping() {
+        document.getElementById("admin-ship-list").innerHTML = shippingOptions.map(s => `
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:12px;background:var(--bg);margin-bottom:10px;font-size:13.5px;font-weight:700;">
+            <div>
+              <div><span class="ship-tag" style="background:${s.color}">${s.tag}</span>${s.name}</div>
+              <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">${s.desc}</div>
+            </div>
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+              <input type="checkbox" ${s.active ? "checked" : ""} onchange="toggleShip('${s.id}', this.checked)" />
+              <span>${s.active ? "ເປີດ" : "ປິດ"}</span>
+            </label>
+          </div>
+        `).join("");
+        document.getElementById("set-ws-pct").value = settings.wholesalePct;
+        document.getElementById("set-free-ship").value = settings.freeShipMin;
+        document.getElementById("set-rider-fee").value = settings.riderFee;
+      }
+
+      function toggleShip(id, checked) {
+        const s = shippingOptions.find(x => x.id === id);
+        if (s) s.active = checked;
+        saveState();
+        renderAdminShipping();
+        showToast("✓ ອັບເດດຂົນສົ່ງໜ້າບ້ານແລ້ວ!");
+      }
+
+      function saveStoreSettings() {
+        settings.wholesalePct = Math.max(0, Math.min(60, Number(document.getElementById("set-ws-pct").value || 20)));
+        settings.freeShipMin = Math.max(0, Number(document.getElementById("set-free-ship").value || 300000));
+        settings.riderFee = Math.max(0, Number(document.getElementById("set-rider-fee").value || 20000));
+        saveState();
+        showToast("✓ ບັນທຶກການຕັ້ງຄ່າສ່ວນຫຼຸດ & ຄ່າສົ່ງແລ້ວ!");
+      }
+
+      function handleImageUpload(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          document.getElementById("f-img-data").value = ev.target.result;
+          document.getElementById("upload-preview").innerHTML = `<img src="${ev.target.result}" />`;
+          showToast("✓ ໂຫຼດຮູບສິນຄ້າພ້ອມບັນທຶກແລ້ວ!");
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function saveProduct(e) {
+        e.preventDefault();
+        const idVal = document.getElementById("f-id").value;
+        const name = document.getElementById("f-name").value.trim();
+        const cat = document.getElementById("f-cat").value;
+        const price = Number(document.getElementById("f-price").value);
+        const old = Number(document.getElementById("f-old").value || 0);
+        const stock = Number(document.getElementById("f-stock").value || 0);
+        const variants = document.getElementById("f-variants").value.split(",").map(s => s.trim()).filter(Boolean);
+        const desc = document.getElementById("f-desc").value.trim();
+        const imgData = document.getElementById("f-img-data").value || "";
+
+        if (idVal) {
+          const idx = products.findIndex(p => p.id === Number(idVal));
+          if (idx !== -1) {
+            products[idx] = { ...products[idx], name, cat, price, old, stock, variants, desc, ...(imgData ? { imgData } : {}) };
+            showToast("✓ ແກ້ໄຂສິນຄ້າສຳເລັດ!");
+          }
+        } else {
+          const nextId = Math.max(0, ...products.map(p => p.id)) + 1;
+          products.unshift({
+            id: nextId, sku: "TC-" + String(nextId).padStart(3, "0"),
+            name, cat, price, old, stock, visible: true,
+            img: "assets/products/p_tumbler.jpg",
+            variants: variants.length ? variants : ["ມາດຕະຖານ"],
+            desc, imgData
+          });
+          showToast("✓ ເພີ່ມສິນຄ້າໃໝ່ຂຶ້ນໜ້າຮ້ານແລ້ວ!");
+        }
+        saveState();
+        resetForm();
+        renderAdminAll();
+      }
+
+      function editProduct(id) {
+        const p = products.find(x => x.id === id);
+        if (!p) return;
+        document.getElementById("form-heading").textContent = `✏️ ແກ້ໄຂສິນຄ້າ (${p.sku})`;
+        document.getElementById("f-id").value = p.id;
+        document.getElementById("f-name").value = p.name;
+        document.getElementById("f-cat").value = p.cat;
+        document.getElementById("f-price").value = p.price;
+        document.getElementById("f-old").value = p.old || "";
+        document.getElementById("f-stock").value = p.stock;
+        document.getElementById("f-variants").value = (p.variants || []).join(", ");
+        document.getElementById("f-desc").value = p.desc;
+        document.getElementById("f-img-data").value = p.imgData || "";
+        document.getElementById("upload-preview").innerHTML = `<img src="${p.imgData || p.img}" />`;
+        window.scrollTo({ top: 140, behavior: "smooth" });
+      }
+
+      function deleteProduct(id) {
+        const p = products.find(x => x.id === id);
+        if (!p || !confirm(`ຢືນຢັນລຶບສິນຄ້າ “${p.name}” ?`)) return;
+        products = products.filter(x => x.id !== id);
+        saveState();
+        renderAdminAll();
+        showToast("🗑️ ລຶບສິນຄ້າອອກແລ້ວ!");
+      }
+
+      function resetForm() {
+        document.getElementById("form-heading").textContent = "➕ ເພີ່ມສິນຄ້າໃໝ່";
+        document.getElementById("product-form").reset();
+        document.getElementById("f-id").value = "";
+        document.getElementById("f-img-data").value = "";
+        document.getElementById("upload-preview").innerHTML = "📷 ຕົວຢ່າງຮູບສິນຄ້າຈະຂຶ້ນບ່ອນນີ້";
+      }
+
+      function resetDemoData() {
+        products = structuredClone(DEFAULT_PRODUCTS);
+        shippingOptions = structuredClone(DEFAULT_SHIPPING);
+        orders = structuredClone(DEFAULT_ORDERS);
+        settings = structuredClone(DEFAULT_SETTINGS);
+        saveState();
+        renderAdminAll();
+        showToast("🔄 ຣີເຊັດ 20 ສິນຄ້າ & ຂໍ້ມູນຕົວຢ່າງແລ້ວ!");
+      }
+
+      // INIT
+      initGeoSelectors();
+      renderCategories();
+      renderCatalog();
+    </script>
+  </body>
+</html>
