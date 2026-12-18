@@ -145,29 +145,29 @@
         border: 3px solid var(--surface);
         box-shadow: 0 18px 42px rgba(22, 21, 29, 0.14);
         overflow: hidden;
-        animation: introLogoSpin 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        animation: introLogoSpin 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
       .intro-logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
       @keyframes introLogoSpin {
-        0% { opacity: 0; transform: scale(0.55) rotate(-180deg); }
-        70% { opacity: 1; transform: scale(1.04) rotate(8deg); }
+        0% { opacity: 0; transform: scale(0.5) rotate(-360deg); }
+        78% { opacity: 1; transform: scale(1.04) rotate(6deg); }
         100% { opacity: 1; transform: scale(1) rotate(0deg); }
       }
       .intro-orbit-item {
         position: absolute;
-        width: 66px;
-        height: 66px;
-        border-radius: 50%;
+        width: 72px;
+        height: 82px;
+        border-radius: 10px;
         overflow: hidden;
-        border: 2.5px solid var(--surface);
-        box-shadow: 0 10px 26px rgba(22, 21, 29, 0.12);
+        border: 3px solid var(--surface);
+        box-shadow: 0 14px 32px rgba(22, 21, 29, 0.12);
         opacity: 0;
-        transform: scale(0.65);
-        animation: popOrbit 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        transform: translateY(14px) scale(0.86);
+        animation: popOrbit 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
       .intro-orbit-item img { width: 100%; height: 100%; object-fit: cover; }
       @keyframes popOrbit {
-        to { opacity: 1; transform: scale(1); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
       }
       .intro-caption {
         position: absolute;
@@ -241,7 +241,7 @@
         border: 1.5px solid var(--ink);
         transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
       }
-      .brand-lockup:hover .brand-logo { transform: rotate(180deg); }
+      .brand-lockup:hover .brand-logo { transform: scale(1.06); border-color: var(--pink); }
       .brand-title { font-family: var(--font-num); font-size: 17px; font-weight: 900; letter-spacing: 0.6px; line-height: 1.1; }
       .brand-title span { color: var(--pink); }
       .brand-sub { font-size: 11.5px; color: var(--muted); font-weight: 700; }
@@ -415,146 +415,167 @@
       .hm-val span { color: var(--pink); }
       .hm-lbl { font-size: 12px; color: var(--muted); font-weight: 700; margin-top: 4px; }
 
-      /* RIGHT COLUMN: INTERACTIVE ORBITAL LINE + SPINNING LOGO + SURROUNDING PRODUCTS */
-      .orbit-stage {
+      /* RIGHT COLUMN: GROUNDED ASYMMETRIC EDITORIAL STAGE + SWEEPING LINE ART + SPINNING SEAL */
+      .editorial-stage {
         position: relative;
         width: 100%;
-        max-width: 520px;
-        aspect-ratio: 1 / 1;
+        max-width: 560px;
+        aspect-ratio: 1 / 0.96;
         margin: 0 auto;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        border-radius: 18px;
+        background: #efece6;
+        border: 1px solid var(--line-strong);
+        overflow: hidden;
+        padding: 22px;
       }
-      .orbit-svg {
+      .stage-lines {
         position: absolute;
         inset: 0;
         width: 100%;
         height: 100%;
         pointer-events: none;
+        z-index: 1;
       }
-      .orbit-ring-outer {
+      .sweep-path {
         fill: none;
-        stroke: var(--line-strong);
-        stroke-width: 1;
-        stroke-dasharray: 4 6;
-        transform-origin: 260px 260px;
-        animation: spinSlow 46s linear infinite;
+        stroke: rgba(22, 21, 29, 0.14);
+        stroke-width: 1.1;
+        stroke-dasharray: 1400;
+        stroke-dashoffset: 1400;
+        transition: stroke-dashoffset 1.3s cubic-bezier(0.22, 1, 0.36, 1);
       }
-      .orbit-ring-mid {
-        fill: none;
-        stroke: var(--line);
-        stroke-width: 1;
-      }
-      .orbit-arc-pink {
-        fill: none;
+      .sweep-path.pink {
         stroke: var(--pink);
-        stroke-width: 1.8;
-        stroke-dasharray: 120 1200;
-        transform-origin: 260px 260px;
-        animation: spinSlow 11s linear infinite;
+        stroke-width: 1.5;
+        opacity: 0.72;
+        transition-delay: 0.2s;
       }
-      .orbit-arc-ink {
-        fill: none;
-        stroke: var(--ink);
-        stroke-width: 1.3;
-        stroke-dasharray: 70 1000;
-        transform-origin: 260px 260px;
-        animation: spinReverse 16s linear infinite;
-      }
-      .orbit-spoke {
-        stroke: var(--line);
-        stroke-width: 1;
-        stroke-dasharray: 180;
-        stroke-dashoffset: 180;
-        transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      .orbit-stage.ready .orbit-spoke { stroke-dashoffset: 0; }
+      .editorial-stage.ready .sweep-path { stroke-dashoffset: 0; }
 
-      /* Center Spinning Ring + Tarmchaii Logo */
-      .orbit-hub {
-        position: relative;
-        z-index: 5;
-        width: 164px;
-        height: 164px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .hub-text-ring {
+      /* Varied-Scale Editorial Lookbook Frames (Asymmetric, human-curated composition) */
+      .ed-frame {
         position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        animation: spinSlow 22s linear infinite;
-      }
-      .hub-text-ring text {
-        font-family: var(--font-num);
-        font-size: 9.2px;
-        font-weight: 900;
-        letter-spacing: 3.1px;
-        fill: var(--ink);
-      }
-      .hub-logo-core {
-        width: 102px;
-        height: 102px;
-        border-radius: 50%;
-        overflow: hidden;
-        border: 3px solid var(--surface);
-        box-shadow: 0 14px 34px rgba(22, 21, 29, 0.16);
-        cursor: pointer;
-        position: relative;
-        z-index: 2;
-        animation: subtleSpinFloat 18s linear infinite;
-      }
-      .hub-logo-core:hover { animation-play-state: paused; transform: scale(1.06); }
-      .hub-logo-core img { width: 100%; height: 100%; object-fit: cover; }
-      @keyframes subtleSpinFloat {
-        0% { transform: rotate(0deg); }
-        100% { transform: rotate(360deg); }
-      }
-
-      /* 6 Surrounding Product Nodes that emerge softly */
-      .orbit-node {
-        position: absolute;
-        z-index: 4;
-        width: 96px;
+        z-index: 3;
         background: var(--surface);
         border: 1px solid var(--line-strong);
-        border-radius: var(--radius);
-        padding: 5px;
+        border-radius: 12px;
+        padding: 6px;
         cursor: pointer;
-        box-shadow: 0 12px 28px rgba(22, 21, 29, 0.08);
+        box-shadow: 0 14px 32px rgba(22, 21, 29, 0.08);
         opacity: 0;
-        transform: translate(-50%, -50%) scale(0.75);
-        transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s, box-shadow 0.2s;
+        transform: translateY(22px) scale(0.94);
+        transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s, box-shadow 0.2s;
       }
-      .orbit-stage.ready .orbit-node {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1);
+      .editorial-stage.ready .ed-frame { opacity: 1; transform: translateY(0) scale(1); }
+      .ed-frame:hover {
+        border-color: var(--ink);
+        box-shadow: 0 22px 44px rgba(22, 21, 29, 0.15);
+        transform: translateY(-4px) scale(1.02) !important;
+        z-index: 8;
       }
-      .orbit-node:hover {
-        border-color: var(--pink);
-        box-shadow: 0 18px 36px rgba(240, 24, 127, 0.16);
-        z-index: 10;
-        transform: translate(-50%, -54%) scale(1.06) !important;
-      }
-      .orbit-node img {
+      .ed-frame img {
         width: 100%;
-        aspect-ratio: 1 / 1;
+        height: 100%;
         object-fit: cover;
         border-radius: 7px;
       }
-      .orbit-node-meta {
-        margin-top: 4px;
+      .ed-frame-img { overflow: hidden; border-radius: 7px; width: 100%; }
+      .ed-frame-cap {
+        margin-top: 6px;
+        padding: 0 3px;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        font-size: 10px;
+        font-size: 11px;
         font-weight: 900;
-        padding: 0 2px;
+        color: var(--ink);
       }
-      .orbit-node-price { font-family: var(--font-num); color: var(--pink); }
+      .ed-frame-cap .pr { font-family: var(--font-num); color: var(--pink); }
+
+      /* Asymmetric placement & varied sizes — zero text overlap with center seal */
+      .ef-1 { left: 20px; top: 20px; width: 45%; transition-delay: 0.1s; }
+      .ef-1 .ed-frame-img { aspect-ratio: 4 / 3.3; }
+      .ef-2 { right: 20px; top: 20px; width: 43%; transition-delay: 0.26s; }
+      .ef-2 .ed-frame-img { aspect-ratio: 4 / 3.1; }
+      .ef-3 { right: 20px; bottom: 20px; width: 45%; transition-delay: 0.42s; }
+      .ef-3 .ed-frame-img { aspect-ratio: 4 / 3.2; }
+      .ef-4 { left: 20px; bottom: 20px; width: 43%; transition-delay: 0.58s; }
+      .ef-4 .ed-frame-img { aspect-ratio: 4 / 3.0; }
+      .ed-frame-cap.top { margin-top: 0; margin-bottom: 6px; }
+
+      /* Center Spinning Typography Seal + UPRIGHT Tarmchaii Emblem (never upside down!) */
+      .seal-hub {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%) scale(0.82);
+        z-index: 6;
+        width: 138px;
+        height: 138px;
+        border-radius: 50%;
+        background: rgba(248, 247, 244, 0.96);
+        backdrop-filter: blur(8px);
+        border: 1px solid var(--line-strong);
+        box-shadow: 0 18px 40px rgba(22, 21, 29, 0.16);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        opacity: 0;
+        transition: opacity 0.65s ease 0.15s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+      }
+      .editorial-stage.ready .seal-hub { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      .seal-ring-spin {
+        position: absolute;
+        inset: 4px;
+        width: calc(100% - 8px);
+        height: calc(100% - 8px);
+        animation: spinSlow 18s linear infinite;
+      }
+      .seal-ring-spin text {
+        font-family: var(--font-num);
+        font-size: 9px;
+        font-weight: 900;
+        letter-spacing: 3px;
+        fill: var(--ink);
+      }
+      .seal-logo-upright {
+        width: 82px;
+        height: 82px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 2.5px solid var(--surface);
+        box-shadow: 0 8px 20px rgba(240, 24, 127, 0.22);
+        position: relative;
+        z-index: 2;
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .seal-hub:hover .seal-logo-upright { transform: scale(1.07); }
+      .seal-logo-upright img { width: 100%; height: 100%; object-fit: cover; }
+
+      /* VISUAL CATEGORY PHOTO STRIP */
+      .cat-visual-strip {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .cv-item {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 8px 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        transition: border-color 0.18s, transform 0.18s;
+      }
+      .cv-item:hover { border-color: var(--ink); transform: translateY(-2px); }
+      .cv-item.active { border-color: var(--pink); background: var(--pink-tint); }
+      .cv-item img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+      .cv-lbl { font-size: 12.5px; font-weight: 900; color: var(--ink); line-height: 1.25; }
+      .cv-cnt { font-size: 11px; color: var(--muted); font-weight: 700; }
 
       /* ================= EDITORIAL TICKER BAR (FLAT MONOCHROME) ================= */
       .ticker-band {
@@ -1167,12 +1188,20 @@
         .hm-val { font-size: 21px; }
         .hm-lbl { font-size: 11px; }
 
-        /* Mobile Orbital Showcase scaled cleanly */
-        .orbit-stage { max-width: 340px; }
-        .orbit-hub { width: 124px; height: 124px; }
-        .hub-logo-core { width: 76px; height: 76px; }
-        .orbit-node { width: 74px; padding: 4px; border-radius: 9px; }
-        .orbit-node-meta { font-size: 9px; }
+        /* Mobile Editorial Stage scaled cleanly */
+        .editorial-stage { max-width: 100%; aspect-ratio: 1 / 1.04; padding: 14px; border-radius: 14px; }
+        .ef-1 { left: 14px; top: 14px; width: 47%; }
+        .ef-2 { right: 14px; top: 18px; width: 41%; }
+        .ef-3 { right: 14px; bottom: 14px; width: 46%; }
+        .ef-4 { left: 14px; bottom: 16px; width: 41%; }
+        .ed-frame { padding: 4px; border-radius: 9px; }
+        .ed-frame-cap { font-size: 9.5px; margin-top: 4px; }
+        .seal-hub { width: 112px; height: 112px; }
+        .seal-logo-upright { width: 66px; height: 66px; }
+        .cat-visual-strip { display: flex; overflow-x: auto; scrollbar-width: none; gap: 8px; margin-bottom: 16px; }
+        .cat-visual-strip::-webkit-scrollbar { display: none; }
+        .cv-item { flex-shrink: 0; padding: 6px 10px; }
+        .cv-item img { width: 36px; height: 36px; }
 
         .ticker-band { margin-bottom: 28px; padding: 9px 0; }
         .ticker-track { font-size: 12px; }
@@ -1229,12 +1258,10 @@
           <img src="assets/tarmchaii-logo.jpg" alt="Tarmchaii Shopping" />
         </div>
 
-        <div class="intro-orbit-item" style="left:50%;top:11%;margin-left:-33px;margin-top:-33px;animation-delay:0.25s;"><img src="assets/products/p_tumbler.jpg" alt="" /></div>
-        <div class="intro-orbit-item" style="left:84%;top:31%;margin-left:-33px;margin-top:-33px;animation-delay:0.38s;"><img src="assets/products/p_fashion.jpg" alt="" /></div>
-        <div class="intro-orbit-item" style="left:84%;top:69%;margin-left:-33px;margin-top:-33px;animation-delay:0.51s;"><img src="assets/products/p_skincare.jpg" alt="" /></div>
-        <div class="intro-orbit-item" style="left:50%;top:89%;margin-left:-33px;margin-top:-33px;animation-delay:0.64s;"><img src="assets/products/p_gadget.jpg" alt="" /></div>
-        <div class="intro-orbit-item" style="left:16%;top:69%;margin-left:-33px;margin-top:-33px;animation-delay:0.77s;"><img src="assets/products/p_kettle.jpg" alt="" /></div>
-        <div class="intro-orbit-item" style="left:16%;top:31%;margin-left:-33px;margin-top:-33px;animation-delay:0.90s;"><img src="assets/products/p_beauty.jpg" alt="" /></div>
+        <div class="intro-orbit-item" style="left:16%;top:14%;animation-delay:0.28s;"><img src="assets/products/p_fashion.jpg" alt="" /></div>
+        <div class="intro-orbit-item" style="right:14%;top:18%;animation-delay:0.42s;"><img src="assets/products/p_skincare.jpg" alt="" /></div>
+        <div class="intro-orbit-item" style="right:16%;bottom:16%;animation-delay:0.56s;"><img src="assets/products/p_tumbler.jpg" alt="" /></div>
+        <div class="intro-orbit-item" style="left:14%;bottom:18%;animation-delay:0.70s;"><img src="assets/products/p_gadget.jpg" alt="" /></div>
 
         <div class="intro-caption">TARMCHAII SHOPPING · VIENTIANE</div>
       </div>
@@ -1318,63 +1345,45 @@
           </div>
         </div>
 
-        <!-- LIVE ORBITAL LINE SHOWCASE (Logo spinning at center + 6 real products emerging around) -->
-        <div class="orbit-stage" id="hero-orbit">
-          <svg class="orbit-svg" viewBox="0 0 520 520">
-            <!-- Fine architectural crosshairs & spokes -->
-            <line class="orbit-spoke" x1="260" y1="260" x2="260" y2="56" style="transition-delay:0.05s" />
-            <line class="orbit-spoke" x1="260" y1="260" x2="437" y2="158" style="transition-delay:0.15s" />
-            <line class="orbit-spoke" x1="260" y1="260" x2="437" y2="362" style="transition-delay:0.25s" />
-            <line class="orbit-spoke" x1="260" y1="260" x2="260" y2="464" style="transition-delay:0.35s" />
-            <line class="orbit-spoke" x1="260" y1="260" x2="83" y2="362" style="transition-delay:0.45s" />
-            <line class="orbit-spoke" x1="260" y1="260" x2="83" y2="158" style="transition-delay:0.55s" />
-
-            <!-- Concentric orbital hairlines -->
-            <circle class="orbit-ring-outer" cx="260" cy="260" r="204" />
-            <circle class="orbit-ring-mid" cx="260" cy="260" r="142" />
-            <circle class="orbit-arc-pink" cx="260" cy="260" r="204" />
-            <circle class="orbit-arc-ink" cx="260" cy="260" r="142" />
+        <!-- GROUNDED ASYMMETRIC EDITORIAL STAGE (Sweeping lines + Spinning typography seal + Upright logo + 4 staggered lookbook frames) -->
+        <div class="editorial-stage" id="hero-orbit">
+          <svg class="stage-lines" viewBox="0 0 560 540" preserveAspectRatio="none">
+            <path class="sweep-path" d="M -20 440 C 120 410, 170 110, 340 80 C 460 58, 520 150, 580 120" />
+            <path class="sweep-path pink" d="M -10 140 C 140 160, 210 380, 390 420 C 480 440, 530 370, 580 350" />
+            <circle class="sweep-path" cx="280" cy="280" r="195" />
           </svg>
 
-          <!-- Center Spinning Logo + Circular Typography Ring -->
-          <div class="orbit-hub">
-            <svg class="hub-text-ring" viewBox="0 0 180 180">
-              <defs>
-                <path id="hubCirclePath" d="M 90, 90 m -70, 0 a 70,70 0 1,1 140,0 a 70,70 0 1,1 -140,0" />
-              </defs>
-              <text>
-                <textPath href="#hubCirclePath" startOffset="0%">TARMCHAII SHOPPING • FACTORY PRICE • 18 PROVINCES •</textPath>
-              </text>
-            </svg>
-            <div class="hub-logo-core" title="ກົດເພື່ອເບິ່ງ Intro ອີກຄັ້ງ" onclick="replayIntro()">
-              <img src="assets/tarmchaii-logo.jpg" alt="Tarmchaii Shopping" />
-            </div>
+          <!-- 4 Varied-Scale Editorial Lookbook Frames (Top-row captions on top so center seal never touches text!) -->
+          <div class="ed-frame ef-1" onclick="openDetail(2)">
+            <div class="ed-frame-cap top"><span>ກະເປົາ Minimal</span><span class="pr">129,000 ₭</span></div>
+            <div class="ed-frame-img"><img src="assets/products/p_fashion.jpg" alt="Minimal Bag" /></div>
+          </div>
+          <div class="ed-frame ef-2" onclick="openDetail(3)">
+            <div class="ed-frame-cap top"><span>ເຊຣັ່ມ &amp; ກັນແດດ</span><span class="pr">95,000 ₭</span></div>
+            <div class="ed-frame-img"><img src="assets/products/p_skincare.jpg" alt="Skincare" /></div>
+          </div>
+          <div class="ed-frame ef-3" onclick="openDetail(1)">
+            <div class="ed-frame-img"><img src="assets/products/p_tumbler.jpg" alt="Tumbler" /></div>
+            <div class="ed-frame-cap"><span>ແກ້ວເກັບຄວາມເຢັນ</span><span class="pr">89,000 ₭</span></div>
+          </div>
+          <div class="ed-frame ef-4" onclick="openDetail(4)">
+            <div class="ed-frame-img"><img src="assets/products/p_gadget.jpg" alt="Mini Fan" /></div>
+            <div class="ed-frame-cap"><span>ພັດລົມ &amp; ຫູຟັງ</span><span class="pr">99,000 ₭</span></div>
           </div>
 
-          <!-- 6 Surrounding Clickable Studio Products (staggered reveal) -->
-          <div class="orbit-node" style="left:50%;top:11%;transition-delay:0.12s;" onclick="openDetail(1)">
-            <img src="assets/products/p_tumbler.jpg" alt="Tumbler" />
-            <div class="orbit-node-meta"><span>ແກ້ວເຢັນ</span><span class="orbit-node-price">89K</span></div>
-          </div>
-          <div class="orbit-node" style="left:84%;top:30%;transition-delay:0.24s;" onclick="openDetail(2)">
-            <img src="assets/products/p_fashion.jpg" alt="Handbag" />
-            <div class="orbit-node-meta"><span>ກະເປົາ</span><span class="orbit-node-price">129K</span></div>
-          </div>
-          <div class="orbit-node" style="left:84%;top:70%;transition-delay:0.36s;" onclick="openDetail(3)">
-            <img src="assets/products/p_skincare.jpg" alt="Skincare" />
-            <div class="orbit-node-meta"><span>ສະກິນແຄຣ໌</span><span class="orbit-node-price">95K</span></div>
-          </div>
-          <div class="orbit-node" style="left:50%;top:89%;transition-delay:0.48s;" onclick="openDetail(4)">
-            <img src="assets/products/p_gadget.jpg" alt="Mini Fan" />
-            <div class="orbit-node-meta"><span>ພັດລົມ</span><span class="orbit-node-price">99K</span></div>
-          </div>
-          <div class="orbit-node" style="left:16%;top:70%;transition-delay:0.60s;" onclick="openDetail(5)">
-            <img src="assets/products/p_kettle.jpg" alt="Kettle" />
-            <div class="orbit-node-meta"><span>ກະຕິກນ້ຳ</span><span class="orbit-node-price">135K</span></div>
-          </div>
-          <div class="orbit-node" style="left:16%;top:30%;transition-delay:0.72s;" onclick="openDetail(6)">
-            <img src="assets/products/p_beauty.jpg" alt="Beauty" />
-            <div class="orbit-node-meta"><span>ແປງແຕ່ງໜ້າ</span><span class="orbit-node-price">79K</span></div>
+          <!-- Center Rotating Circular Typography Ring + UPRIGHT Logo -->
+          <div class="seal-hub" title="ກົດເພື່ອເບິ່ງ Intro ອີກຄັ້ງ" onclick="replayIntro()">
+            <svg class="seal-ring-spin" viewBox="0 0 160 160">
+              <defs>
+                <path id="sealPath" d="M 80, 80 m -62, 0 a 62,62 0 1,1 124,0 a 62,62 0 1,1 -124,0" />
+              </defs>
+              <text>
+                <textPath href="#sealPath" startOffset="0%">TARMCHAII SHOPPING • FACTORY PRICE • LAOS •</textPath>
+              </text>
+            </svg>
+            <div class="seal-logo-upright">
+              <img src="assets/tarmchaii-logo.jpg" alt="Tarmchaii Shopping" />
+            </div>
           </div>
         </div>
       </section>
@@ -1409,7 +1418,9 @@
           </div>
         </div>
 
-        <div class="controls-bar">
+        <div class="cat-visual-strip" id="cat-visual-strip"></div>
+
+        <div class="controls-bar" style="padding:12px 14px;">
           <div class="search-row">
             <div class="search-wrap">
               <span class="search-ico"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
@@ -1422,7 +1433,7 @@
               <option value="newest">ສິນຄ້າມາໃໝ່</option>
             </select>
           </div>
-          <div class="cat-pills" id="category-pills"></div>
+          <div class="cat-pills" id="category-pills" style="display:none;"></div>
         </div>
 
         <div class="product-grid" id="product-grid"></div>
@@ -2030,6 +2041,32 @@
           const cnt = c === "ທັງໝົດ" ? visible.length : visible.filter(p => p.cat === c).length;
           return `<button class="cat-pill ${activeCategory === c ? "active" : ""}" onclick="setCategory('${c.replace(/'/g, "\\'")}')">${c} (${cnt})</button>`;
         }).join("");
+
+        const catThumbMap = {
+          "ເຄື່ອງໃຊ້ໃນບ້ານ": "assets/products/p_tumbler.jpg",
+          "ແຟຊັ່ນ & ກະເປົາ": "assets/products/p_fashion.jpg",
+          "ຄວາມງາມ & ສະກິນແຄຣ໌": "assets/products/p_skincare.jpg",
+          "ອຸປະກອນມືຖື & ໄອທີ": "assets/products/p_gadget.jpg",
+          "ແມ່ & ເດັກ": "assets/products/p_baby.jpg",
+        };
+        const visWrap = document.getElementById("cat-visual-strip");
+        if (visWrap) {
+          visWrap.innerHTML = cats.map(c => {
+            const cnt = c === "ທັງໝົດ" ? visible.length : visible.filter(p => p.cat === c).length;
+            const firstItem = visible.find(p => p.cat === c);
+            const thumb = c === "ທັງໝົດ" ? "assets/tarmchaii-logo.jpg" : (catThumbMap[c] || (firstItem && (firstItem.imgData || firstItem.img)) || "assets/products/p_tumbler.jpg");
+            return `
+              <div class="cv-item ${activeCategory === c ? "active" : ""}" onclick="setCategory('${c.replace(/'/g, "\\'")}')">
+                <img src="${thumb}" alt="${c}" />
+                <div>
+                  <div class="cv-lbl">${c}</div>
+                  <div class="cv-cnt">${cnt} ລາຍການ</div>
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+
         document.getElementById("stat-products").textContent = visible.length;
         document.getElementById("stat-discount").innerHTML = `-${settings.wholesalePct}<span>%</span>`;
         document.getElementById("ws-pct-lbl").textContent = "-" + settings.wholesalePct + "%";
