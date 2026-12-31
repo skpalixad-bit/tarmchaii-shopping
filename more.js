@@ -47,8 +47,9 @@ const places10=[
 [['ທົ່ງໄຫຫີນ ຈຸດ 2 ແລະ 3','Plain of Jars Site 2','ໄຫເທິງເນີນ ແລະ ຄົນໜ້ອຍກວ່າ','Hilltop jars and fewer people'],['ບ້ານນາເປຍ','Ban Napia','ຫຼໍ່ບ່ວງຈາກເສດອາລູມິນຽມສົງຄາມ','Spoons cast from wartime aluminium'],['ວັດພຽວັດ','Wat Phiawat Muang Khoun','ພະອົງໃຫຍ່ປີ 1564 ທີ່ລອດສົງຄາມ','A Buddha of 1564 that survived the war'],['ຫໍພິພິທະພັນແຂວງ','Xieng Khouang Provincial Museum','ເປີດໃນປີ 2018','Opened in 2018']]]
 const also10={9:[['We Are Lao','https://wearelao.com/oudomxays-top-attractions/']],5:[['We Are Lao','https://wearelao.com/?p=8695']],1:[['Ecotourism Laos','https://www.ecotourismlaos.com/activities/act_handicrafts']],14:[['The Travel Scribes','https://thetravelscribes.com/vang-vieng-viewpoint/'],['Culture Trip','https://theculturetrip.com/asia/laos/vang-vieng/articles/11-must-visit-attractions-in-vang-vieng-laos']],16:[['Discover Laos Today','https://discoverlaos.today/sekong/thing-to-do/shop-for-handcrafted-textiles']],4:[['Wikivoyage','https://en.wikivoyage.org/wiki/Bolaven_Plateau']]}
 function extra10(i){
+ const n11=count11(i)
  const link=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', '+P[i][1]+', Laos')
- return (places10[i].length?`<h3 class="h10">${t('ບ່ອນອື່ນທີ່ຄວນແວ່','More places to see')}</h3><ul class="pl10">${places10[i].map(p=>`<li><a target="_blank" rel="noopener" href="${link(p[1])}">${en?p[1]:p[0]}</a><span>${p[2+(+en)]}</span></li>`).join('')}</ul>`:'')+(page10[i]||also10[i]?src10(...(page10[i]?[['Tourism Laos',TL+page10[i]]]:[]),...(also10[i]||[])):'')
+ return (n11?`<button class="ppl11" onclick="people(${i})"><b>${t('ຫາຄົນຂັບ, ໄກ້ ຫຼື ຮ້ານໃນແຂວງນີ້','Drivers, guides and shops here')}</b><small>${t(n11+' ບ່ອນທີ່ຕິດຕໍ່ໄດ້',n11===1?'1 contact':n11+' contacts')}</small></button>`:'')+(places10[i].length?`<h3 class="h10">${t('ບ່ອນອື່ນທີ່ຄວນແວ່','More places to see')}</h3><ul class="pl10">${places10[i].map(p=>`<li><a target="_blank" rel="noopener" href="${link(p[1])}">${en?p[1]:p[0]}</a><span>${p[2+(+en)]}</span></li>`).join('')}</ul>`:'')+(page10[i]||also10[i]?src10(...(page10[i]?[['Tourism Laos',TL+page10[i]]]:[]),...(also10[i]||[])):'')
 }
 const themes10=[
 [['ວັດ ແລະ ເມືອງເກົ່າ','Temples and old towns'],[[8,'ຫຼວງພະບາງ, ເມືອງມໍລະດົກໂລກ','Luang Prabang, a World Heritage town'],[4,'ວັດພູ, ຈຳປາສັກ','Vat Phou, Champasak'],[12,'ເມືອງເກົ່າສະຫວັນນະເຂດ','Savannakhet old town'],[13,'ວັດສີສະເກດ, ວຽງຈັນ','Wat Si Saket, Vientiane']]],
@@ -57,9 +58,18 @@ const themes10=[
 [['ຜ້າ ແລະ ຫັດຖະກຳ','Weaving and crafts'],[[8,'ບ້ານຜານົມ ແລະ ຊ້າງຄ້ອງ','Ban Phanom and Xang Khong'],[5,'ຜ້າໄໝຊຳໃຕ້','Silk of Xam Tai'],[11,'ຜ້າກະຕູ','Katu cloth'],[7,'ຄາມ ແລະ ເຈ້ຍຂອງລານແຕນ','Lanten indigo and paper']]],
 [['ຊີວິດໃນບ້ານ','Village life'],[[7,'ຍ່າງປ່ານ້ຳຫ້າ','Nam Ha treks'],[10,'ຊາບ້ານກໍແມນ','Tea at Ban Komaen'],[4,'ໂຮມສະເຕດອນໂຄ','Homestay on Don Kho'],[3,'ຫໍເບິ່ງຊ້າງບ້ານນາ','Ban Na elephant tower']]],
 [['ປະຫວັດສົງຄາມ','War history'],[[17,'ທົ່ງໄຫຫີນ ແລະ ບ້ານນາເປຍ','Plain of Jars and Ban Napia'],[5,'ຖ້ຳວຽງໄຊ ມີສຽງບັນຍາຍ 18 ຈຸດ','Vieng Xai, an 18-stop audio tour'],[13,'ສູນ COPE','COPE Visitor Centre']]]]
+// short posts by the site's own team; every fact is also in the guide with its source
+function team10(){return [
+ [8,1,'0.jpg','ໄປຕາດກວາງຊີບໍ່ຕ້ອງເໝົາລົດກໍໄດ້! ມີລົດລວມຈາກສວນທາດຫຼວງ ໄປກັບ 90,000 ₭ (ລາຄາເດືອນຕຸລາ 2025). ໄປຮອບເຊົ້າ ຄົນຈະໜ້ອຍກວ່າ.','You don’t need a private car to Kuang Si. A shared bus from That Luang Park costs 90,000 ₭ return (October 2025 price). Take an early one to beat the crowds.','guide7(4,8)'],
+ [14,1,'2.jpg','ຢາກເຫັນວັງວຽງຈາກເທິງພູ ແຕ່ບໍ່ມັກຄົນຫຼາຍ? ລອງຂຶ້ນຜາເງິນແທນນ້ຳໄຊ.','Want the Vang Vieng view without the crowd? Try Pha Ngern instead of Nam Xay.',"visit('map',at(14))"],
+ [13,1,'','ທາດຫຼວງປິດວັນຈັນ ແລະ ປິດພັກທ່ຽງ. ຖ້າມາຮອດຕອນນັ້ນ ໄປວັດສີສະເກດກ່ອນກໍດີ.','That Luang closes on Mondays and at lunchtime. If you arrive then, go to Wat Si Saket first.','guide7(8,13)'],
+ [17,1,'','ໄປທົ່ງໄຫຫີນ ໃຫ້ຍ່າງໃນຝັ່ງສີຂາວຂອງຫຼັກ MAG ສະເໝີ. ຝັ່ງສີແດງອາດຍັງມີລະເບີດຢູ່.','At the Plain of Jars, always walk on the white side of the MAG markers. The red side may still hold bombs.',"visit('map',at(17))"],
+ [8,3,'','ປີ້ລົດໄຟຊື້ໄດ້ກ່ອນ 7 ມື້ ແລະ ໝົດໄວຊ່ວງບຸນ. ຕັ້ງໂມງປຸກໄວ້ແລ້ວຊື້ໃນແອັບ LCR Ticket.','Train tickets open 7 days ahead and sell out around festivals. Set an alarm and use the LCR Ticket app.','guide7(4,8)']
+].map(([i,k,pic,a,b,go],j)=>({id:j+1,a:'painamlao',i,k,pic,text:t(a,b),go}))}
+const quick11=[['ຫາກໍມາເທື່ອທຳອິດ','First time here','ວີຊາ, ເງິນ ແລະ ເດືອນທີ່ດີ','Visas, money and when to come','guide7(2,cur)'],['ມີເວລາ 3–5 ມື້','I have 3–5 days','ແຜນທ່ຽວພ້ອມເວລາລົດໄຟ','Ready plans with train times','guide7(1,cur)'],['ຢາກໄປບຸນ','I want a festival','ເດືອນນີ້ມີບຸນຫຍັງ','What’s on this month',"visit('events')"],['ຫາຄົນຂັບ ຫຼື ໄກ້','I need a driver or guide','ເບີທີ່ໂທໄດ້ເລີຍ','Numbers you can call',"visit('contacts')"],['ຫາກໍຍ້າຍມາຢູ່','I just moved here','ເຮືອນ, ຊິມ, ໂຮງໝໍ ແລະ ໝູ່','Home, SIM, doctor, friends',"visit('expats','','#life')"]]
 function drawThemes10(){
  if(!$('#themes'))return
- $('#themes').innerHTML=`<h2>${t('ມັກແບບໃດ ໄປບ່ອນນັ້ນ','Pick what you like')}</h2><div class="th10">${themes10.map(([n,l])=>`<div><h3>${lo9(n)}</h3>${l.map(([i,a,b])=>`<button onclick="scrollTo({top:0,behavior:'smooth'});pick(${i})"><b>${t(a,b)}</b><small>${P[i][+en]}</small></button>`).join('')}</div>`).join('')}</div>`
+ $('#themes').innerHTML=`<h2>${t('ໃຫ້ເຮົາຊ່ວຍຫຍັງດີ?','How can we help?')}</h2><div class="qs11">${quick11.map(([a,b,c,e,f])=>`<button onclick="${f}"><b>${t(a,b)}</b><small>${t(c,e)}</small></button>`).join('')}</div><h2>${t('ເຈົ້າມັກແບບໃດ?','What do you like?')}</h2><div class="th10">${themes10.map(([n,l])=>`<div><h3>${lo9(n)}</h3>${l.map(([i,a,b])=>`<button onclick="scrollTo({top:0,behavior:'smooth'});pick(${i})"><b>${t(a,b)}</b><small>${P[i][+en]}</small></button>`).join('')}</div>`).join('')}</div>`
 }
 
 /* ---------- Events page ---------- */
@@ -84,15 +94,15 @@ function drawHeet10(){
  $('#heet').innerHTML=`<h2>${t('ຮີດສິບສອງ: ທຸກເດືອນມີບຸນ','Heet Sipsong: a festival for every month')}</h2><p>${t('ຄົນລາວນັບເດືອນຕາມດວງຈັນ, ເດືອນສາກົນໃນວົງເລັບຈຶ່ງເປັນພຽງປະມານ.','Lao months follow the moon, so the calendar months in brackets are approximate.')}</p>
 <ol class="he10">${heet10.map((h,j)=>`<li${order[j]===now?' class="now"':''}><small>${lo9(h[0])}</small><b>${lo9(h[1])}</b><span>${lo9(h[2])}.</span><em>${lo9(h[3])}.</em></li>`).join('')}</ol>
 ${src10([t('ວິກິພີເດຍລາວ','Lao Wikipedia'),'https://lo.wikipedia.org/wiki/ຮີດສິບສອງຄອງສິບສີ່'],['Tourism Laos',TL+'2023/09/21/twelve-annual-festival-highlights-that-showcase-the-rich-heritage-of-laos/'])}
-<div class="two10"><div><h2>${t('ໄປບຸນແນວໃດໃຫ້ງາມ','How to join in well')}</h2>${list10([
+<div class="two10"><div><h2>${t('ໄປບຸນເທື່ອທຳອິດ? ຮູ້ໄວ້ແດ່','First festival? Good to know')}</h2>${list10([
 ['<b>ນຸ່ງຖື:</b> ປົກບ່າ ແລະ ຫົວເຂົ່າ. ຜູ້ຍິງນຸ່ງສິ້ນໄດ້, ຄົນລາວຈະດີໃຈ.','<b>Dress:</b> cover shoulders and knees. Women are welcome to wear a sinh.'],
 ['<b>ຕັກບາດ:</b> ຖອດເກີບ ແລະ ໝວກ. ວາງຂອງໃສ່ບາດ ໂດຍບໍ່ໃຫ້ມືຖືກບາດ ຫຼື ພະ.','<b>Alms:</b> take off shoes and hats. Place food without touching the bowl or the monk.'],
 ['<b>ປີໃໝ່:</b> ບໍ່ຫົດນ້ຳໃສ່ພະ, ຄົນເຖົ້າ ຫຼື ຄົນຂີ່ລົດຈັກ. ໃສ່ໂທລະສັບໃນຖົງກັນນ້ຳ.','<b>Pi Mai:</b> never throw water at monks, elders or people on motorbikes. Keep your phone in a dry bag.'],
 ['<b>ຟ້ອນລຳວົງ:</b> ຖ້າຖືກເຊີນ ອອກໄປຟ້ອນໄດ້ເລີຍ. ຄູ່ຟ້ອນບໍ່ຈັບຕົວກັນ.','<b>Lamvong:</b> if invited, step in. Partners do not touch.'],
 ['<b>ຖ່າຍຮູບ:</b> ຂໍກ່ອນຖ່າຍຄົນ ແລະ ບໍ່ໃຊ້ແຟລດໃນພິທີ.','<b>Photos:</b> ask people first and keep the flash off during ceremonies.'],
 ['<b>ຈອງກ່ອນ:</b> ຫ້ອງພັກເຕັມໄວໃນປີໃໝ່ລາວ, ອອກພັນສາ ແລະ ບຸນທາດຫຼວງ.','<b>Book early:</b> rooms fill for Pi Mai, Ok Phansa and That Luang.']])}</div>
-<div><h2>${t('ຕະຫຼາດທີ່ມີທຸກມື້','Markets open every day')}</h2><ul class="mk10">${market10.map(([i,n,h])=>`<li><button onclick="visit('map',at(${i}))"><b>${lo9(n)}</b><small>${P[i][+en]}</small></button><time>${h}</time></li>`).join('')}</ul>${src10(['Tourism Laos',TL])}
-<h2>${t('ມື້ທີ່ຫ້ອງການປິດ ປີ 2027','When offices close in 2027')}</h2><p>${t('1 ມັງກອນ, 8 ມີນາ, 14–16 ເມສາ, 1 ພຶດສະພາ ແລະ 2 ທັນວາ. ມື້ພັກຊົດເຊີຍປະກາດໃກ້ວັນ.','1 January, 8 March, 14–16 April, 1 May and 2 December. Substitute days are announced closer to the date.')}</p>${src10(['Office Holidays','https://www.officeholidays.com/countries/lao/2027'])}</div></div>`
+<div><h2>${t('ຕະຫຼາດໄປໄດ້ທຸກມື້','Markets you can visit any day')}</h2><ul class="mk10">${market10.map(([i,n,h])=>`<li><button onclick="visit('map',at(${i}))"><b>${lo9(n)}</b><small>${P[i][+en]}</small></button><time>${h}</time></li>`).join('')}</ul>${src10(['Tourism Laos',TL])}
+<h2>${t('ມື້ໃດຫ້ອງການປິດ? (2027)','When are offices closed? (2027)')}</h2><p>${t('1 ມັງກອນ, 8 ມີນາ, 14–16 ເມສາ, 1 ພຶດສະພາ ແລະ 2 ທັນວາ. ມື້ພັກຊົດເຊີຍປະກາດໃກ້ວັນ.','1 January, 8 March, 14–16 April, 1 May and 2 December. Substitute days are announced closer to the date.')}</p>${src10(['Office Holidays','https://www.officeholidays.com/countries/lao/2027'])}</div></div>`
 }
 
 /* ---------- Expats page: living in Laos ---------- */
@@ -111,42 +121,42 @@ const tel10=n=>n?`<a href="tel:${n.replace(/ /g,'')}">${n}</a>`:'–'
 function drawLife10(){
  if(!$('#life'))return
  const G='https://www.gov.uk/foreign-travel-advice/laos/',X='https://www.expat.com/en/guide/asia/laos/vientiane'
- $('#life').innerHTML=`<h2 class="big10">${t('ໃຊ້ຊີວິດຢູ່ລາວ','Living in Laos')}</h2>
+ $('#life').innerHTML=`<h2 class="big10">${t('ຢູ່ລາວໃຫ້ສະບາຍ','Settling in, step by step')}</h2>
 <div class="sos10">${[['1191',['ຕຳຫຼວດ','Police']],['1195',['ລົດໂຮງໝໍ','Ambulance']],['1190',['ດັບເພີງ','Fire']],['021 251 128',['ຕຳຫຼວດທ່ອງທ່ຽວ, ວຽງຈັນ','Tourist police, Vientiane']]].map(([n,l])=>`<a href="tel:${n.replace(/ /g,'')}"><b>${n}</b><span>${lo9(l)}</span></a>`).join('')}</div>
 <p class="muted">${t('ສາຍດ່ວນອາດບໍ່ມີຄົນເວົ້າອັງກິດ. ໂທຫາໂຮງໝໍໂດຍກົງມັກໄວກວ່າ.','Hotline staff may not speak English. Calling a hospital directly is often quicker.')}</p>
 <div class="two10 life10"><div>
-${fold10(t('ວີຊາ ແລະ ການຢູ່ຕໍ່','Visas and staying longer'),list10([
+${fold10(t('ຢາກຢູ່ຕໍ່ ເຮັດແນວໃດ?','How do I stay longer?'),list10([
 ['<b>ທ່ອງທ່ຽວ:</b> 30 ວັນ, ຕໍ່ໄດ້ 2 ຄັ້ງ ຄັ້ງລະບໍ່ເກີນ 30 ວັນ. ຄົນທີ່ຍົກເວັ້ນວີຊາຕໍ່ບໍ່ໄດ້.','<b>Tourist:</b> 30 days, extendable twice by up to 30 days each. Visa-exempt stays cannot be extended.'],
 ['<b>ຄ່າຕໍ່:</b> ປະມານ 20,000 ₭ ຕໍ່ມື້ ບວກຄ່າບໍລິການ. ແຕ່ລະແຫຼ່ງບອກບໍ່ຄືກັນ, ຖາມຫ້ອງການກວດຄົນເຂົ້າເມືອງ.','<b>Extension fee:</b> roughly 20,000 ₭ a day plus a service charge. Sources differ, so ask the immigration office.'],
 ['<b>ເຮັດວຽກ (LA-B2):</b> ຕ້ອງມີນາຍຈ້າງທີ່ຈົດທະບຽນໃນລາວ, ໃບອະນຸຍາດເຮັດວຽກ ແລະ ບັດພັກເຊົາ.','<b>Work (LA-B2):</b> needs an employer registered in Laos, a work permit and a stay permit.'],
 ['<b>ລົງທຶນ (NI-B2):</b> ສຳລັບຜູ້ລົງທຶນໃນບໍລິສັດທີ່ຈົດທະບຽນໃນລາວ.','<b>Investor (NI-B2):</b> for people investing in a company registered in Laos.'],
 ['<b>ບຳນານ:</b> ບໍ່ພົບວີຊາບຳນານໂດຍສະເພາະ.','<b>Retirement:</b> we found no dedicated retirement visa.'],
 ['<b>ຢູ່ເກີນ:</b> ມີຄ່າປັບລາຍວັນ. ເກີນດົນອາດຖືກປັບ $2,000, ສົ່ງກັບ ແລະ ຫ້າມເຂົ້າອີກ.','<b>Overstaying:</b> there is a daily fine. Long overstays can mean a $2,000 fine, deportation and a ban.']])+src10(['GOV.UK',G+'entry-requirements'],['Fragomen','https://www.fragomen.com/countries/Laos.html'],['Expat.com',X,['(ທັນວາ 2025)','(Dec 2025)']],['Hobo Maps','https://hobomaps.com/LaosVisaExtensionInfo.html'],['Visa Traveler','https://www.visatraveler.com/visa/laos-visa-extension/']),true)}
-${fold10(t('ຫາເຮືອນເຊົ່າໃນວຽງຈັນ','Renting in Vientiane'),table10([t('ແບບ','Type'),t('ຕໍ່ເດືອນ','Per month')],[[t('ຫ້ອງນອນດຽວ, ກາງເມືອງ','One bedroom, centre'),'$260–600'],[t('ອາພາດເມັນ 3 ຫ້ອງນອນ','Three-bedroom flat'),'$800–1,100'],[t('ເຮືອນ 3 ຫ້ອງນອນ ມີສວນ','Three-bedroom house with garden'),'$1,000–1,800']])+list10([
+${fold10(t('ເຊົ່າເຮືອນໃນວຽງຈັນ ເທົ່າໃດ?','What does a home in Vientiane cost?'),table10([t('ແບບ','Type'),t('ຕໍ່ເດືອນ','Per month')],[[t('ຫ້ອງນອນດຽວ, ກາງເມືອງ','One bedroom, centre'),'$260–600'],[t('ອາພາດເມັນ 3 ຫ້ອງນອນ','Three-bedroom flat'),'$800–1,100'],[t('ເຮືອນ 3 ຫ້ອງນອນ ມີສວນ','Three-bedroom house with garden'),'$1,000–1,800']])+list10([
 ['<b>ເຂດທີ່ຄົນຕ່າງປະເທດຢູ່ຫຼາຍ:</b> ສີສັດຕະນາກ (ສະຖານທູດ), ຈັນທະບູລີ (ແຄມຂອງ), ສີໂຄດຕະບອງ (ໃກ້ສະໜາມບິນ) ແລະ ໄຊເສດຖາ (ໃກ້ໂຮງຮຽນ).','<b>Popular areas:</b> Sisattanak (embassies), Chanthabouly (riverside), Sikhottabong (near the airport) and Xaysettha (near schools).'],
 ['<b>ສັນຍາ:</b> ມັກເປັນ 6–12 ເດືອນ. ເຈົ້າຂອງຫຼາຍຄົນຂໍຈ່າຍລ່ວງໜ້າ 6–12 ເດືອນ ຫຼື ມັດຈຳ 2–3 ເດືອນ.','<b>Lease:</b> usually 6–12 months. Many owners ask for 6–12 months up front or a 2–3 month deposit.'],
 ['<b>ກ່ອນເຊັນ:</b> ໃຫ້ຄົນອ່ານລາວໄດ້ກວດສັນຍາ ແລະ ຖ່າຍຮູບຫ້ອງໄວ້.','<b>Before signing:</b> have someone read the Lao contract and photograph the rooms.'],
 ['<b>ທີ່ດິນ:</b> ຄົນຕ່າງປະເທດເປັນເຈົ້າຂອງບໍ່ໄດ້ ແຕ່ເຊົ່າໄລຍະຍາວໄດ້.','<b>Land:</b> foreigners cannot own it but can take a long lease.']])+src10(['Expat.com',X,['(ທັນວາ 2025)','(Dec 2025)']],['Nomad Ranker','https://nomadranker.pages.dev/cities/vientiane/cost-of-living',['(ມີນາ 2026)','(Mar 2026)']],['Expat Arrivals','https://expatarrivals.com/asia-pacific/laos/accommodation-laos']))}
-${fold10(t('ໂຮງໝໍ ແລະ ເບີໂທ','Hospitals and phone numbers'),table10([t('ໂຮງໝໍ','Hospital'),t('ໂທ','Phone'),t('ສຸກເສີນ 24 ຊມ','Emergency, 24 h')],hosp10.map(h=>[h[0]+'<br><small>'+lo9(h[1])+(h[4]?t(', ມີລົດໂຮງໝໍ',', has ambulance'):'')+'</small>',tel10(h[2]),tel10(h[3])]))+'<p>'+t('ກໍລະນີໜັກມັກສົ່ງຕໍ່ໄປໄທ. ປະກັນຄວນລວມການເຄື່ອນຍ້າຍຄົນເຈັບ.','Serious cases are often moved to Thailand, so make sure your insurance covers evacuation.')+'</p>'+src10(['GOV.UK','https://www.gov.uk/government/publications/laos-list-of-medical-facilities/list-of-medical-facilities-practitioners-in-laos',['(9 ທັນວາ 2025)','(9 Dec 2025)']]))}
-${fold10(t('ຂັບລົດ ແລະ ຂີ່ລົດຈັກ','Driving and motorbikes'),list10([
+${fold10(t('ບໍ່ສະບາຍ ໂທຫາໃຜ?','I’m ill. Who do I call?'),table10([t('ໂຮງໝໍ','Hospital'),t('ໂທ','Phone'),t('ສຸກເສີນ 24 ຊມ','Emergency, 24 h')],hosp10.map(h=>[h[0]+'<br><small>'+lo9(h[1])+(h[4]?t(', ມີລົດໂຮງໝໍ',', has ambulance'):'')+'</small>',tel10(h[2]),tel10(h[3])]))+'<p>'+t('ກໍລະນີໜັກມັກສົ່ງຕໍ່ໄປໄທ. ປະກັນຄວນລວມການເຄື່ອນຍ້າຍຄົນເຈັບ.','Serious cases are often moved to Thailand, so make sure your insurance covers evacuation.')+'</p>'+src10(['GOV.UK','https://www.gov.uk/government/publications/laos-list-of-medical-facilities/list-of-medical-facilities-practitioners-in-laos',['(9 ທັນວາ 2025)','(9 Dec 2025)']]))}
+${fold10(t('ຂ້ອຍຂີ່ລົດຈັກໄດ້ບໍ?','Can I ride a motorbike?'),list10([
 ['ຖືໃບຂັບຂີ່ສາກົນ (IDP) ພ້ອມໃບຂັບຂີ່ປະເທດຕົນ. ຕ້ອງເຮັດມາຈາກບ້ານ.','Carry an International Driving Permit with your home licence. Get it before you leave.'],
 ['ຂີ່ລົດຈັກຕ້ອງມີປະເພດ A ໃນໃບຂັບຂີ່, ລວມທັງລົດຈັກນ້ອຍ.','Motorbikes, small scooters included, need category A on your licence.'],
 ['ໃສ່ໝວກກັນກະທົບ. ປະກັນອາດບໍ່ຈ່າຍຖ້າບໍ່ໃສ່ ຫຼື ດື່ມເຫຼົ້າ.','Wear a helmet. Insurance may not pay if you did not, or if you had been drinking.'],
 ['ບໍ່ຝາກໜັງສືຜ່ານແດນເປັນຄ່າປະກັນຕອນເຊົ່າລົດ.','Never leave your passport as a deposit when renting.'],
 ['ຄົນທີ່ມີໃບອະນຸຍາດເຮັດວຽກ ຂໍໃບຂັບຂີ່ລາວໄດ້.','With a work permit you can apply for a Lao licence.']])+src10(['GOV.UK',G+'safety-and-security'],[t('ສະຖານທູດຍີ່ປຸ່ນ','Embassy of Japan'),'https://www.la.emb-japan.go.jp/files/000407800.pdf'],['World Nomads','https://worldnomads.com/travel-safety/southeast-asia/laos/motorbike-safety']))}
 </div><div>
-<div class="wk10"><h3>${t('ອາທິດທຳອິດໃນລາວ','Your first week')} <span id="n10">${done10.length}/7</span></h3><ol>${week10.map((x,k)=>`<li><label><input type="checkbox" ${done10.includes(k)?'checked':''} onchange="tick10(${k},this.checked)"><span>${lo9(x)}</span></label></li>`).join('')}</ol></div>
-${fold10(t('ໂທລະສັບ ແລະ ເນັດ','Phone and internet'),list10([
+<div class="wk10"><h3>${t('ອາທິດທຳອິດ ເຮັດເທື່ອລະຢ່າງ','Your first week, one thing at a time')} <span id="n10">${done10.length}/7</span></h3><ol>${week10.map((x,k)=>`<li><label><input type="checkbox" ${done10.includes(k)?'checked':''} onchange="tick10(${k},this.checked)"><span>${lo9(x)}</span></label></li>`).join('')}</ol></div>
+${fold10(t('ຊື້ຊິມແບບໃດດີ?','Which SIM should I buy?'),list10([
 ['ຊິມນັກທ່ອງທ່ຽວ 7 ມື້ 10 GB ປະມານ 85,000 ₭, Unitel ແລະ Lao Telecom ລາຄາຄືກັນ.','A 7-day, 10 GB tourist SIM is about 85,000 ₭ from both Unitel and Lao Telecom.'],
 ['ຢູ່ດົນ: ຊິມທຳມະດາ 20,000–60,000 ₭ ແລ້ວຊື້ແພັກເກດ, ເຊັ່ນ 20 GB 30 ມື້ 60,000 ₭.','Longer stays: an ordinary SIM costs 20,000–60,000 ₭, then packages such as 20 GB for 30 days at 60,000 ₭.'],
 ['ລົງທະບຽນໃນຊື່ຕົນເອງ. ຊິມທີ່ບໍ່ແມ່ນຊື່ເຮົາອາດຖືກຕັດ.','Register it in your own name. SIMs in other names can be cut off.']])+src10(['Legend Travel Group','https://www.legendtravelgroup.com/guide/laos-sim-card-or-esim-unitel-vs-lao-telecom-prices-and-where-you-get-signal',['(25 ທັນວາ 2026)','(25 Dec 2026)']]))}
-${fold10(t('ໂຮງຮຽນສາກົນ','International schools'),'<p>'+t('ໃນວຽງຈັນມີ Vientiane International School (VIS) ແລະ Australian International School (AIS) ເປັນຕົ້ນ. ຄ່າຮຽນ VIS ປະມານ $11,150–25,680 ຕໍ່ປີ ບໍ່ລວມຄ່າສະໝັກ.','Vientiane has Vientiane International School (VIS) and Australian International School (AIS), among others. VIS fees run about $11,150–25,680 a year before joining fees.')+'</p>'+src10(['Expat.com',X,['(ທັນວາ 2025)','(Dec 2025)']]))}
-${fold10(t('ກົດໝາຍທີ່ຄົນມັກບໍ່ຮູ້','Laws people miss'),list10([
+${fold10(t('ມີໂຮງຮຽນສາກົນບໍ?','Are there international schools?'),'<p>'+t('ໃນວຽງຈັນມີ Vientiane International School (VIS) ແລະ Australian International School (AIS) ເປັນຕົ້ນ. ຄ່າຮຽນ VIS ປະມານ $11,150–25,680 ຕໍ່ປີ ບໍ່ລວມຄ່າສະໝັກ.','Vientiane has Vientiane International School (VIS) and Australian International School (AIS), among others. VIS fees run about $11,150–25,680 a year before joining fees.')+'</p>'+src10(['Expat.com',X,['(ທັນວາ 2025)','(Dec 2025)']]))}
+${fold10(t('ມີຫຍັງຫ້າມເຮັດ?','What is not allowed?'),list10([
 ['ຄົນຕ່າງປະເທດຫ້າມມີຄວາມສຳພັນທາງເພດກັບຄົນລາວ ຖ້າບໍ່ໄດ້ແຕ່ງງານຕາມກົດໝາຍ. ອາດຖືກປັບ ຫຼື ກັກຂັງ.','Sexual relationships between foreigners and Lao nationals are illegal unless legally married. Penalties include fines and detention.'],
 ['ບຸຫຣີ່ໄຟຟ້າ ແລະ ຊິຊາ ຜິດກົດໝາຍ.','E-cigarettes and shisha are illegal.'],
 ['ຢາເສບຕິດລວມທັງກັນຊາ ມີໂທດໜັກຫຼາຍ.','Drugs, cannabis included, carry very heavy penalties.'],
 ['ບໍ່ຖ່າຍຮູບບ່ອນທະຫານ. ລະວັງກັບຂົວ ແລະ ສະໜາມບິນ.','Do not photograph military sites, and be careful around bridges and airfields.']])+src10(['GOV.UK',G+'safety-and-security']))}
-${fold10(t('ຢູ່ນອກວຽງຈັນ','Outside Vientiane'),list10([
+${fold10(t('ບໍ່ໄດ້ຢູ່ວຽງຈັນເດ?','Living outside Vientiane?'),list10([
 ['<b>ຫຼວງພະບາງ:</b> ຊ່ວຍນັກຮຽນຝຶກອັງກິດຢູ່ Big Brother Mouse, ຮຽນຕ່ຳຜ້າຢູ່ Ock Pop Tok ຫຼື ຄົວລາວຢູ່ Tamarind.','<b>Luang Prabang:</b> practise English with students at Big Brother Mouse, learn weaving at Ock Pop Tok or Lao cooking at Tamarind.'],
 ['<b>ວັງວຽງ:</b> ມັກພົບກັນຜ່ານງານແລ່ນ ແລະ ປີນພູ. ເບິ່ງໜ້າກິດຈະກຳ.','<b>Vang Vieng:</b> people meet through runs and climbing. See the events page.'],
 ['<b>ປາກເຊ:</b> ຍັງບໍ່ພົບນັດພົບປະຈຳທີ່ຢືນຢັນໄດ້. ຖ້າຮູ້ຈັກ ບອກໃນກະດານລົມໄດ້.','<b>Pakse:</b> we found no regular meetup we could confirm. If you know one, post it on the board.']])+src10(['Ock Pop Tok','https://mekongtourism.org/ock-pop-tok-weaving-tradition-with-innovation-in-laotian-textiles/'],['Big Brother Mouse','https://www.bigbrothermouse.com/englishpractice.html']))}
@@ -171,8 +181,8 @@ const faq10=[
 [['ດື່ມເຫຼົ້າປອດໄພບໍ?','Is it safe to drink alcohol?'],['ດື່ມເບຍ ຫຼື ຂວດທີ່ປິດສະໜິດ. ບໍ່ຮັບເຫຼົ້າແຈກຟຣີ, ເຄີຍມີຄົນຕາຍຍ້ອນເມທານອນທີ່ວັງວຽງໃນປີ 2024.','Stick to beer or sealed bottles and refuse free shots. Six tourists died of methanol poisoning in Vang Vieng in 2024.'],"guide7(2,cur)"]]
 function drawBoard10(){
  if(!$('#ready'))return
- $('#ready').innerHTML=`<h2>${t('ເລີ່ມຈາກຄຳຖາມເຫຼົ່ານີ້','Start with one of these')}</h2><div class="rq10">${ready10.map((r,k)=>`<button onclick="start10(${k})"><b>${lo9(r[2])}</b><small>${P[r[0]][+en]}, ${types()[r[3]]}</small></button>`).join('')}</div>`
- $('#faq').innerHTML=`<div class="two10"><div><h2>${t('ຄຳຖາມທີ່ຖາມກັນເລື້ອຍ','Asked again and again')}</h2>${faq10.map(([q,a,f])=>fold10(lo9(q),`<p>${lo9(a)}</p><button class="more9" onclick="${f}">${t('ອ່ານຕໍ່','Read more')}</button>`)).join('')}</div>
+ $('#ready').innerHTML=`<h2>${t('ບໍ່ຮູ້ຈະຂຽນຫຍັງ? ກົດອັນໜຶ່ງເລີຍ','Not sure what to write? Tap one')}</h2><div class="rq10">${ready10.map((r,k)=>`<button onclick="start10(${k})"><b>${lo9(r[2])}</b><small>${P[r[0]][+en]}, ${types()[r[3]]}</small></button>`).join('')}</div>`
+ $('#faq').innerHTML=`<div class="two10"><div><h2>${t('ຫຼາຍຄົນກໍຢາກຮູ້','Things everyone asks')}</h2>${faq10.map(([q,a,f])=>fold10(lo9(q),`<p>${lo9(a)}</p><button class="more9" onclick="${f}">${t('ອ່ານຕໍ່','Read more')}</button>`)).join('')}</div>
 <div><h2>${t('ຂຽນແນວໃດໃຫ້ໄດ້ຄຳຕອບດີ','How to get a good answer')}</h2>${list10([
 ['ບອກວັນທີ, ຈຳນວນຄົນ ແລະ ງົບ.','Say your dates, group size and budget.'],
 ['ຖ້າບອກລາຄາ ໃຫ້ໃສ່ວັນທີທີ່ຈ່າຍ.','When you share a price, add the date you paid it.'],
@@ -215,19 +225,19 @@ const fees10=[
 [4,['ວັດພູ','Vat Phou'],'50,000 ₭',['08:00–17:00, ລວມລົດຮັບສົ່ງ','08:00–17:00, cart included']]]
 function guide10(k){
  if(k===6)return `<h3>${t('10 ຢ່າງທີ່ຄວນຊິມ','Ten things to taste')}</h3><dl class="fo10">${food10.map(([n,w,d])=>`<div><dt>${lo9(n)}<small>${lo9(w)}</small></dt><dd>${lo9(d)}</dd></div>`).join('')}</dl>`+
-  fold10(t('ລາຄາອາຫານ','What meals cost'),table10([t('ບ່ອນ','Where'),t('ຕໍ່ຄາບ','Per meal')],[[t('ຂ້າງທາງ','Street food'),'20,000–80,000 ₭'],[t('ຮ້ານທ້ອງຖິ່ນ','Local restaurant'),'30,000–100,000 ₭'],[t('ຮ້ານອາຫານຕາເວັນຕົກ','Western restaurant'),'80,000–250,000 ₭']])+src10(['South East Asia Backpacker','https://southeastasiabackpacker.com/cost-of-travel/laos/']),true)+
-  fold10(t('ຄົນກິນເຈ ແລະ ຄົນແພ້ອາຫານ','Vegetarians and allergies'),'<p>'+t('ແກງ ແລະ ຜັກຫຼາຍຢ່າງໃສ່ນ້ຳປາ ຫຼື ປາແດກ. ບອກທັງ “ບໍ່ກິນຊີ້ນ” ແລະ “ບໍ່ໃສ່ປາແດກ, ບໍ່ໃສ່ນ້ຳປາ”. ຖ້າແພ້ຖົ່ວດິນ ບອກກ່ອນສັ່ງຕຳ ແລະ ເຝີ. ໃຫ້ຮ້ານອ່ານຄຳລາວໃນໂທລະສັບ.','Many soups and vegetable dishes contain fish sauce or padaek. Say both “bor kin seen” and “bor sai pa daek, bor sai nam pa”. With a peanut allergy, speak up before ordering papaya salad or noodles. Show the Lao text on your phone.')+'</p>')+
-  fold10(t('ກິນເຂົ້າກັບຄອບຄົວລາວ','Eating with a Lao family'),list10([['ນັ່ງພື້ນ ແລະ ບໍ່ຢຽດຕີນໄປຫາຄົນອື່ນ ຫຼື ພາເຂົ້າ.','Sit on the floor and keep your feet away from people and the food.'],['ໃຫ້ຄົນເຖົ້າກິນກ່ອນ ແລ້ວຕັກເທື່ອລະໜ້ອຍ.','Let elders start, then take a little at a time.'],['ໃຊ້ມືກິນເຂົ້າໜຽວ ແລະ ບ່ວງກິນແກງ.','Eat sticky rice with your hand and soup with a spoon.'],['ຖ້າອີ່ມ ເວົ້າວ່າ “ອີ່ມແລ້ວ, ແຊບຫຼາຍ”.','When full, say “im laeo, saep lai”.']]))+
+  fold10(t('ກິນຄາບໜຶ່ງເທົ່າໃດ?','What does a meal cost?'),table10([t('ບ່ອນ','Where'),t('ຕໍ່ຄາບ','Per meal')],[[t('ຂ້າງທາງ','Street food'),'20,000–80,000 ₭'],[t('ຮ້ານທ້ອງຖິ່ນ','Local restaurant'),'30,000–100,000 ₭'],[t('ຮ້ານອາຫານຕາເວັນຕົກ','Western restaurant'),'80,000–250,000 ₭']])+src10(['South East Asia Backpacker','https://southeastasiabackpacker.com/cost-of-travel/laos/']),true)+
+  fold10(t('ກິນເຈ ຫຼື ແພ້ອາຫານບໍ?','Vegetarian, or allergic?'),'<p>'+t('ແກງ ແລະ ຜັກຫຼາຍຢ່າງໃສ່ນ້ຳປາ ຫຼື ປາແດກ. ບອກທັງ “ບໍ່ກິນຊີ້ນ” ແລະ “ບໍ່ໃສ່ປາແດກ, ບໍ່ໃສ່ນ້ຳປາ”. ຖ້າແພ້ຖົ່ວດິນ ບອກກ່ອນສັ່ງຕຳ ແລະ ເຝີ. ໃຫ້ຮ້ານອ່ານຄຳລາວໃນໂທລະສັບ.','Many soups and vegetable dishes contain fish sauce or padaek. Say both “bor kin seen” and “bor sai pa daek, bor sai nam pa”. With a peanut allergy, speak up before ordering papaya salad or noodles. Show the Lao text on your phone.')+'</p>')+
+  fold10(t('ຖືກຊວນໄປກິນເຂົ້າ? ດີໃຈນຳ!','Invited for a meal? Lucky you!'),list10([['ນັ່ງພື້ນ ແລະ ບໍ່ຢຽດຕີນໄປຫາຄົນອື່ນ ຫຼື ພາເຂົ້າ.','Sit on the floor and keep your feet away from people and the food.'],['ໃຫ້ຄົນເຖົ້າກິນກ່ອນ ແລ້ວຕັກເທື່ອລະໜ້ອຍ.','Let elders start, then take a little at a time.'],['ໃຊ້ມືກິນເຂົ້າໜຽວ ແລະ ບ່ວງກິນແກງ.','Eat sticky rice with your hand and soup with a spoon.'],['ຖ້າອີ່ມ ເວົ້າວ່າ “ອີ່ມແລ້ວ, ແຊບຫຼາຍ”.','When full, say “im laeo, saep lai”.']]))+
   src10([t('ວິກິພີເດຍລາວ: ເອາະຫຼາມ','Lao Wikipedia: or lam'),'https://lo.wikipedia.org/wiki/ເອາະຫຼາມ'],['UNESCO: larb','https://ich.unesco.org/en/RL/02409'],['National Geographic','https://www.nationalgeographic.com/travel/article/culinary-guide-laos'],['Wikipedia: seen savanh','https://en.wikipedia.org/wiki/Seen_savanh'])
  if(k===7)return `<p>${t('ອອກສຽງໃນຕົວອັກສອນລາຕິນເປັນພຽງປະມານ. ໃຫ້ຄົນລາວອ່ານຄຳລາວໃນໜ້ານີ້ຈະແນ່ນອນກວ່າ.','The Latin spelling is approximate. Lao is tonal, so showing the Lao text often works best.')}</p>`+words10.map(([n,l])=>`<h3>${lo9(n)}</h3><ul class="wo10">${l.map(([a,b,c])=>`<li><b lang="lo">${a}</b><i>${b}</i><span>${c}</span></li>`).join('')}</ul>`).join('')
- return `<p>${t('ລາຄາສຳລັບຜູ້ໃຫຍ່ຕ່າງປະເທດ. ວັດ ແລະ ຫໍພິພິທະພັນຫຼາຍແຫ່ງປິດຕອນທ່ຽງ.','Prices for foreign adults. Many temples and museums close at midday.')}</p>`+table10([t('ສະຖານທີ່','Place'),t('ຄ່າເຂົ້າ','Fee'),t('ໂມງ','Hours')],fees10.map(([i,n,f,h])=>[lo9(n)+'<br><small>'+P[i][+en]+'</small>',Array.isArray(f)?lo9(f):f,lo9(h)]))+'<p class="note">'+t('ບໍ່ພົບລາຍການລາຄາທາງການທີ່ລະບຸວັນທີສຳລັບປີ 2026–2027. ລາຄາອາດຂຶ້ນແລ້ວ, ເອົາເງິນສົດເຜື່ອໄວ້.','We found no dated official fee list for 2026–2027. Prices may have risen, so carry spare cash.')+'</p>'+
+ return `<p>${t('ລາຄາສຳລັບຜູ້ໃຫຍ່ຕ່າງປະເທດ. ວັດ ແລະ ຫໍພິພິທະພັນຫຼາຍແຫ່ງປິດຕອນທ່ຽງ.','Prices for foreign adults. Many temples and museums close at midday.')}</p>`+table10([t('ສະຖານທີ່','Place'),t('ຄ່າເຂົ້າ','Fee'),t('ໂມງ','Hours')],fees10.map(([i,n,f,h])=>[lo9(n)+'<br><small>'+P[i][+en]+'</small>',Array.isArray(f)?lo9(f):f,lo9(h)]))+'<p class="note">'+t('ລາຄາເຫຼົ່ານີ້ອາດຂຶ້ນແລ້ວ ເພາະບໍ່ມີລາຍການທາງການຂອງປີ 2026–2027. ເອົາເງິນສົດເຜື່ອໄວ້ໜ້ອຍໜຶ່ງເດີ້.','These may have gone up, as there is no dated official list for 2026–2027. Bring a little extra cash.')+'</p>'+
   fold10(t('ເຮືອຖ້ຳກອງລໍ','Kong Lor cave boat'),'<p>'+t('ແຕ່ລະແຫຼ່ງບອກບໍ່ຄືກັນ: 130,000 ₭ ຕໍ່ລຳ (ມິຖຸນາ 2026) ຫຼື 100,000–250,000 ₭ ຕໍ່ຄົນ (2026). ຖາມຢູ່ທ່າກ່ອນຂຶ້ນ.','Sources disagree: 130,000 ₭ per boat (June 2026) or 100,000–250,000 ₭ per person (2026). Ask at the pier first.')+'</p>')+
   src10(['Tourism Laos',TL+page10[13]],['IDC Travel','https://www.idctravel.com/blog/best-museums-in-laos.html'],['Wikivoyage','https://en.wikivoyage.org/wiki/Luang_Prabang'],['vatphou-champassak.com','https://vatphou-champassak.com/'])
 }
-const ride10=()=>fold10(t('ໄປມາໃນເມືອງ','Getting around town'),list10([
+const ride10=()=>fold10(t('ໄປມາໃນເມືອງແນວໃດ?','How do I get around town?'),list10([
 ['<b>LOCA:</b> ແອັບເອີ້ນລົດຫຼັກໃນວຽງຈັນ ແລະ ຫຼວງພະບາງ. ເຫັນລາຄາກ່ອນຂຶ້ນ. Grab ໃຊ້ບໍ່ໄດ້ໃນລາວ.','<b>LOCA:</b> the main ride app in Vientiane and Luang Prabang. You see the price first. Grab does not work in Laos.'],
 ['<b>ຕຸກຕຸກ:</b> ຕົກລົງລາຄາກ່ອນຂຶ້ນ ແລະ ຖາມວ່າຕໍ່ຄົນ ຫຼື ທັງຄັນ.','<b>Tuk-tuk:</b> agree the fare first, and ask if it is per person or for the whole vehicle.'],
 ['<b>ສະຖານີລົດໄຟວຽງຈັນ:</b> ລົດເມສາຍ 28 ປະມານ 25,000 ₭, ແທັກຊີປະມານ $15.','<b>Vientiane railway station:</b> bus 28 is about 25,000 ₭, a taxi about $15.'],
 ['<b>ສະຖານີຫຼວງພະບາງ:</b> ລົດເມສີຂຽວຈາກສວນທາດຫຼວງ 55,000 ₭ (ປ້າຍປີ 2026).','<b>Luang Prabang station:</b> green bus from That Luang Park, 55,000 ₭ (2026 sign).'],
 ['<b>ກວາງຊີ:</b> ລົດລວມ 45,000 ₭ ຂາດຽວ, 90,000 ₭ ໄປກັບ (ຕຸລາ 2025).','<b>Kuang Si:</b> shared bus 45,000 ₭ one way, 90,000 ₭ return (Oct 2025).']])+src10(['Seat61','https://www.seat61.com/Laos.htm'],['Hobo Maps','https://hobomaps.com/LPbusToRailStation2026.jpg'],['Wikivoyage','https://en.wikivoyage.org/wiki/Luang_Prabang'],['KPL','https://kpl.gov.la/detail.aspx?id=95012']))
-function drawMore10(){drawThemes10();drawHeet10();drawLife10();drawBoard10()}
+function drawMore10(){drawThemes10();drawHeet10();drawLife10();drawBoard10();draw11();drawHow11()}

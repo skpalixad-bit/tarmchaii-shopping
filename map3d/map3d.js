@@ -126,7 +126,7 @@ function act(n,c,t,dt,G){   // G: 1 while walking or swimming
 /* ---------- pins ---------- */
 let pins=[]
 function drawPins(){
- pinBox.replaceChildren();pins=pins9().map(p=>{const b=document.createElement('button');b.className='pin9'+(p.big?' big':'')+(p.hot?' hot '+(p.left?'lt':'rt'):'')+(p.quiet?' quiet':'');b.innerHTML=`<i>${p.n>1?p.n:''}</i><span></span>`;b.lastChild.textContent=p.t;b.onclick=()=>p.station!=null?train9(p.station<2?0:p.station-1,p.station<2?2:p.station):layer9==='people'?go('abroad'):pick(p.i)
+ pinBox.replaceChildren();pins=pins9().map(p=>{const b=document.createElement('button');b.className='pin9'+(p.name?' name':'')+(p.big?' big':'')+(p.hot?' hot '+(p.left?'lt':'rt'):'')+(p.quiet?' quiet':'');b.innerHTML=`<i>${p.n>1?p.n:''}</i><span></span>`;b.lastChild.textContent=p.t;b.onclick=()=>p.station!=null?train9(p.station<2?0:p.station-1,p.station<2?2:p.station):layer9==='people'?go('abroad'):pick(p.i)
   b.onmouseenter=b.onfocus=()=>hover(p.i,b);b.onmouseleave=b.onblur=()=>hover(-1);pinBox.append(b);const x=X(p.lon),z=Z(p.lat)+(p.station!=null?0:.2);return {b,i:p.i,v:new T.Vector3(x,ground(x,z)+.03,z)}})
 }
 /* ---------- hover and choose ---------- */
@@ -162,7 +162,7 @@ function size(){W=land.clientWidth;H=land.clientHeight;R.setSize(W,H,false);cam.
 /* ---------- where the mascot stands ---------- */
 let who='boun',hush;const spot={a:new T.Vector3,b:new T.Vector3,k:1,free:true}
 function send(i){
- const swim=layer9==='travel'&&i<0;spot.free=swim;const m=marks9[i<0?({places:8,events:next9()[0]?.p??13,people:13}[layer9]??13):i],x=X(m[1])+(i<0?-.62:.36),z=Z(m[0])+(i<0?.5:.34),c=CAST[who]
+ const swim=layer9==='travel'&&i<0;spot.free=swim;const m=layer9==='places'&&i<0?[15.7,102.6]:marks9[i<0?({places:8,events:next9()[0]?.p??13,people:13}[layer9]??13):i],x=X(m[1])+(i<0?-.62:.36),z=Z(m[0])+(i<0?.5:.34),c=CAST[who]
  spot.a.copy(c.root?.visible&&!spot.first?c.root.position:new T.Vector3(x,ground(x,z)+1.4,z));spot.b.set(x,ground(x,z),z);spot.k=0;if(c.root)c.hi=1
 }
 async function change(){
