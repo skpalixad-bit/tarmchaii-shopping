@@ -208,3 +208,4 @@ window.map3d={
 }
 size();if(!calm){cam.position.set(goal.p.x-1.2,goal.p.y*.55,goal.p.z*1.5);aim()}
 change();last=performance.now();requestAnimationFrame(frame);land.classList.add('ready')
+if(land.classList.contains('open'))window.map3d.focus(cur)   // arrived through a province link

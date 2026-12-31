@@ -68,9 +68,10 @@ const fest7=[
 ['2027-11-13',['13 ພະຈິກ','13 Nov'],['ບຸນທາດຫຼວງ','That Luang Festival'],13,2,['ແຫ່ປາສາດເຜິ້ງ ແລະ ຕັກບາດໃຫຍ່','Wax castle procession and mass almsgiving']]
 ]
 
+const slugs7=['local','routes','before','culture','travel','stays','food','phrases','fees']
 function guide7(k=0,i=cur,r=0,focus=false){
-const order=[0,1,4,5,3,2],slug=['local','routes','before','culture','travel','stays']
-const labels=t(['ທ້ອງຖິ່ນ','ແຜນທ່ຽວ','ກ່ອນໄປ','ວັດທະນະທຳ','ການເດີນທາງ','ທີ່ພັກ'],['Local tips','Routes','Before you go','Culture','Getting around','Stays'])
+const order=[0,1,4,5,8,6,3,7,2],slug=slugs7
+const labels=t(['ທ້ອງຖິ່ນ','ແຜນທ່ຽວ','ກ່ອນໄປ','ວັດທະນະທຳ','ການເດີນທາງ','ທີ່ພັກ','ອາຫານ','ຄຳລາວ','ຄ່າເຂົ້າຊົມ'],['Local tips','Routes','Before you go','Culture','Getting around','Stays','Food','Lao phrases','Fees and hours'])
 const L=x=>x[+en]
 const btn=(a,f,on=false)=>'<button class="gbtn" aria-pressed="'+on+'" onclick="'+f+'">'+a+'</button>'
 const link=(a,u)=>'<a target="_blank" rel="noopener" href="'+u+'">'+a+' ↗</a>'
@@ -78,6 +79,8 @@ const block=(title,body)=>'<div class="gb7"><b>'+title+'</b><p>'+body+'</p></div
 const more=(title,body,open=false)=>'<details class="more7"'+(open?' open':'')+'><summary>'+title+'</summary><div>'+body+'</div></details>'
 const table=(head,rows)=>'<div class="scroll7"><table><thead><tr>'+head.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(x=>'<tr>'+x.map((y,j)=>j?'<td>'+y+'</td>':'<th scope="row">'+y+'</th>').join('')+'</tr>').join('')+'</tbody></table></div>'
 const src=x=>'<small class="src7">'+x+'</small>'
+if(page!=='guide')return visit('guide',at(i)+(k===4?'&from='+from7+'&to='+to7:''),'#'+slug[k]+(k===1&&r?'/'+r:''))
+cur=i;save('cur',i)
 let h='<div class="g7"><div class="tabs7 top7">'+order.map(j=>btn(labels[j],'guide7('+j+','+i+',0,true)',k===j)).join('')+'</div>'
 if(k===0){
  h+='<select aria-label="Province" onchange="guide7(0,+this.value)">'+P.map((p,j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+p[+en]+'</option>').join('')+'</select>'
@@ -137,17 +140,21 @@ if(k===2){
  h+=more(t('ເງິນ ແລະ ງົບປະມານ','Money and budget'),'<ul><li>'+[t('1 ໂດລາ ປະມານ 22,500 ₭ (31 ທັນວາ 2026).','US$1 is about 22,500 ₭ (31 Dec 2026).'),t('ງົບຕໍ່ຄົນຕໍ່ມື້: ປະຢັດ $20–30, ປານກາງ $35–60.','Daily budget per person: $20–30 backpacker, $35–60 mid-range.'),t('ຕູ້ ATM ຖອນໄດ້ຄັ້ງລະ 2–2.5 ລ້ານກີບ ເສຍຄ່າທຳນຽມຢ່າງໜ້ອຍ 40,000 ₭.','ATMs give 2–2.5 million kip at a time and charge at least 40,000 ₭.'),t('ຄ່າເຂົ້າວັດ ແລະ ຫໍພິພິທະພັນຫຼັກ 30,000–60,000 ₭.','Main temples and museums cost 30,000–60,000 ₭.')].join('</li><li>')+'</li></ul>'+src(link('BCEL','https://www.bcel.com.la/bcel/exchange-rate.html?lang=en')))
  h+=more(t('ຄວາມປອດໄພ','Staying safe'),'<ul><li>'+[t('<b>ເຫຼົ້າ:</b> ດື່ມສະເພາະທີ່ປິດຝາສະໜິດ. ຢ່າຮັບເຫຼົ້າແຈກຟຣີ. ຖ້າຕາມົວ, ຮາກ ຫຼື ສັບສົນ ໄປໂຮງໝໍທັນທີ.','<b>Alcohol:</b> stick to sealed drinks and refuse free shots. Blurred vision, vomiting or confusion means go to hospital at once.'),t('<b>ທາງ:</b> ໃສ່ໝວກກັນກະທົບ ແລະ ຫຼີກເວັ້ນການເດີນທາງກາງຄືນ.','<b>Roads:</b> wear a helmet and avoid travelling at night.'),t('<b>ລະເບີດຕົກຄ້າງ:</b> ຍ່າງຕາມທາງທີ່ມີປ້າຍ ແລະ ຢ່າແຕະວັດຖຸສົງໄສ.','<b>Unexploded ordnance:</b> stay on marked paths and never touch suspicious objects.'),t('<b>ປະກັນ:</b> ນອກນະຄອນຫຼວງ ບໍລິການສຸກເສີນມີຈຳກັດ ຄວນມີປະກັນເດີນທາງ.','<b>Insurance:</b> emergency care is limited outside the capital, so get travel cover.')].join('</li><li>')+'</li></ul>'+src(link('FCDO','https://www.gov.uk/foreign-travel-advice/laos/safety-and-security')))
 }
-modal(t('ຄູ່ມືທ່ຽວລາວ','Laos travel guide'),h+'</div>')
-d.classList.add('wide7')
-history.replaceState(null,'','#guide/'+slug[k]+(k===1&&r?'/'+r:''))
-const on=d.querySelector('.top7 [aria-pressed=true]')
+if(k===4)h+=ride10()
+if(k>5)h+=guide10(k)
+if(d.open)d.close()
+$('#guide').innerHTML=h+'</div>'
+history[focus?'pushState':'replaceState'](null,'','?'+at(i)+(k===4?'&from='+from7+'&to='+to7:'')+'#'+slug[k]+(k===1&&r?'/'+r:''))
+if(focus&&$('#guide').getBoundingClientRect().top<0)$('#guide').scrollIntoView()
+const on=$('.top7 [aria-pressed=true]')
 if(on){const box=on.parentElement;box.scrollLeft=on.offsetLeft-box.offsetLeft-20;if(focus)on.focus({preventScroll:true})}
 }
 function stays7open(i){const j=stays7.findIndex(s=>s.p===i);if(j<0)return jump(i,1);stay7=j;guide7(5,i)}
+// the address holds the tab, province and train stations, so Back and shared links work
 function openHash7(){
- const m=location.hash.match(/^#guide(?:\/(\w+))?(?:\/(\d))?$/)
- if(m)guide7(Math.max(0,['local','routes','before','culture','travel','stays'].indexOf(m[1])),cur,+m[2]||0)
+ const m=location.hash.match(/^#(?:guide\/?)?(\w+)?(?:\/(\d))?$/)||[],q=new URLSearchParams(location.search),i=P.findIndex(p=>p[1]===q.get('province')),st=k=>q.has(k)&&stations7[+q.get(k)]?+q.get(k):null
+ if(i>=0)cur=i
+ from7=st('from')??from7;to7=st('to')??to7
+ guide7(Math.max(0,slugs7.indexOf(m[1])),cur,+m[2]||0)
 }
-function leaveGuide7(){d.classList.remove('wide7');if(location.hash.startsWith('#guide'))history.replaceState(null,'',location.pathname+location.search)}
-d.addEventListener('close',()=>{if(!d.open)leaveGuide7()}) // the event can arrive after a quick reopen
 d.addEventListener('click',e=>{if(e.target===d){const b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()}})
