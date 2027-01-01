@@ -131,8 +131,8 @@ if(k===3){
 }
 if(k===2){
  h+='<h3>'+t('ໄປເດືອນໃດດີ?','Which month is best?')+'</h3><div class="year16">'+[0,0,1,1,2,2,2,2,2,2,0,0].map((s,m)=>'<span class="m'+s+(m===+today9.slice(5,7)-1?' on':'')+'">'+pic16(['cool','hot','rain'][s])+L(months9[m])+'</span>').join('')+'</div><p class="key7"><span><i class="m0"></i>'+t('ເຢັນ ແລະ ແຫ້ງ','Cool and dry')+'</span> <span><i class="m1"></i>'+t('ຮ້ອນ, ພາກເໜືອມີຄວັນໄຟ','Hot, smoky in the north')+'</span> <span><i class="m2"></i>'+t('ລະດູຝົນ','Rainy season')+'</span>'+'</p>'
- h+='<h3>'+t('ຂ້ອຍຕ້ອງມີວີຊາບໍ?','Do I need a visa?')+'</h3>'+visa16([[t('ວີຊາໜ້າດ່ານ','Visa on arrival'),t('$40 (ຈີນ, ຫວຽດນາມ $20)','$40 (China, Vietnam $20)'),t('30 ວັນ','30 days')],['eVisa',t('$50 ສຳລັບຫຼາຍປະເທດ (ຈີນ, ຫວຽດນາມ $35)','$50 for many countries (China, Vietnam $35)'),t('30 ວັນ','30 days')],[t('ຍົກເວັ້ນ: ອາຊຽນ, ຍີ່ປຸ່ນ, ເກົາຫຼີໃຕ້, ຣັດເຊຍ','Exempt: ASEAN, Japan, South Korea, Russia'),t('ບໍ່ເສຍ','Free'),t('30 ວັນ (ມຽນມາ 14)','30 days (Myanmar 14)')]])
- h+=src(t('ກົດປ່ຽນໄດ້. ກວດສັນຊາດຂອງເຈົ້າໃນເວັບທາງການ ຫຼື ຖາມສະຖານທູດກ່ອນຊື້ປີ້.','Rules change. Check your nationality on the official site or with an embassy before you buy tickets.')+' '+link('Lao eVisa','https://laoevisa.gov.la/info'))
+ h+='<h3>'+t('ຂ້ອຍຕ້ອງມີວີຊາບໍ?','Do I need a visa?')+'</h3>'+visa18()
+ h+=src(t('ກົດລະບຽບປ່ຽນໄດ້. ກວດໃນເວັບທາງການ ຫຼື ຖາມສະຖານທູດກ່ອນຊື້ປີ້.','Rules change. Check the official site or ask an embassy before you buy tickets.')+' '+link('Lao eVisa','https://laoevisa.gov.la/info'))
  h+=more(t('ເຂົ້າດ່ານໃດໄດ້ແດ່?','Which border can I use?'),gates16([[t('ທັງສອງ','Both'),t('ສະໜາມບິນວັດໄຕ, ຫຼວງພະບາງ, ປາກເຊ · ຂົວ 1, 2, 4 · ສະຖານີຄຳສະຫວາດ · ດ່ານທາງບົກບໍ່ເຕ່ນ','Wattay, Luang Prabang and Pakse airports · Bridges 1, 2, 4 · Khamsavath station · Boten road crossing')],[t('ໜ້າດ່ານເທົ່ານັ້ນ','On arrival only'),t('ຂົວ 3 ທ່າແຂກ · ວັງເຕົ່າ · ແດນສະຫວັນ · ໜອງນົກຂຽນ','Bridge 3 Thakhek · Vang Tao · Dansavan · Nong Nok Khiene')],[t('eVisa ເທົ່ານັ້ນ','eVisa only'),t('ສະຖານີລົດໄຟບໍ່ເຕ່ນ','Boten railway station')],[t('ບໍ່ຮັບທັງສອງ','Neither'),t('ຂົວ 5 ປາກຊັນ · ສະໜາມບິນສະຫວັນນະເຂດ · ນ້ຳພາວ · ນາເພົ້າ','Bridge 5 Paksan · Savannakhet airport · Nam Phao · Na Phao')]])+src(link(t('ກົມກວດຄົນເຂົ້າ-ອອກເມືອງ','Department of Immigration'),'https://www.immigration.gov.la/en/checkpoint')),true,'gate')
  h+=more(t('ຢ່າລືມຕື່ມຟອມອອນລາຍ','Don’t forget the online form'),'<p>'+t('ບໍ່ເສຍຄ່າ. ຕື່ມພາຍໃນ 3 ວັນກ່ອນເຂົ້າ ແລະ ກ່ອນອອກ. ຢືນຢັນແລ້ວວ່າໃຊ້ຢູ່ສະໜາມບິນວັດໄຕ, ຫຼວງພະບາງ, ປາກເຊ ແລະ ຂົວ 1. ດ່ານອື່ນອາດໃຊ້ແລ້ວ ຕື່ມໄວ້ກ່ອນຈະດີກວ່າ.','Free. Complete it within 3 days before arrival and again before departure. Confirmed at Wattay, Luang Prabang and Pakse airports and Bridge 1. Other crossings may use it too, so fill it in anyway.')+'</p>'+link('immigration.gov.la','https://www.immigration.gov.la/'),false,'form')
  h+=more(t('ຕ້ອງໃຊ້ເງິນເທົ່າໃດ?','How much money do I need?'),'<ul><li>'+[t('1 ໂດລາ ປະມານ 22,500 ₭ (31 ທັນວາ 2026).','US$1 is about 22,500 ₭ (31 Dec 2026).'),t('ງົບຕໍ່ຄົນຕໍ່ມື້: ປະຢັດ $20–30, ປານກາງ $35–60.','Daily budget per person: $20–30 backpacker, $35–60 mid-range.'),t('ຕູ້ ATM ຖອນໄດ້ຄັ້ງລະ 2–2.5 ລ້ານກີບ ເສຍຄ່າທຳນຽມຢ່າງໜ້ອຍ 40,000 ₭.','ATMs give 2–2.5 million kip at a time and charge at least 40,000 ₭.'),t('ຄ່າເຂົ້າວັດ ແລະ ຫໍພິພິທະພັນຫຼັກ 30,000–60,000 ₭.','Main temples and museums cost 30,000–60,000 ₭.')].join('</li><li>')+'</li></ul>'+src(link('BCEL','https://www.bcel.com.la/bcel/exchange-rate.html?lang=en')),false,'money')
@@ -147,6 +147,7 @@ history[focus?'pushState':'replaceState'](null,'','?'+at(i)+(k===4?'&from='+from
 if(focus&&$('#guide').getBoundingClientRect().top<0)$('#guide').scrollIntoView()
 const on=$('.top7 [aria-pressed=true]')
 if(k===4)run16()
+if(k===2)pull18()
 const c16=$('#guide .city16 [aria-pressed=true]');if(c16){const b=c16.parentElement;b.scrollLeft=c16.offsetLeft-b.offsetLeft-20}
 if(on){const box=on.parentElement;box.scrollLeft=on.offsetLeft-box.offsetLeft-20;if(focus)on.focus({preventScroll:true})}
 }
@@ -177,7 +178,6 @@ function run16(){
  if(!first&&!matchMedia('(prefers-reduced-motion:reduce)').matches)e.animate([{left:(from7+.5)/6*100+'%'},{left:(to7+.5)/6*100+'%'}],{duration:900,easing:'cubic-bezier(.45,.05,.25,1)'})
 }
 const bus16=l=>'<div class="bus16">'+l.map(([a,b,c])=>'<div>'+pic16('bus')+'<b>'+a+'</b><span>'+t('ທຳມະດາ','Normal')+' <strong>'+b+'</strong></span><span>VIP <strong>'+c+'</strong></span></div>').join('')+'</div>'
-const visa16=l=>'<div class="visa16">'+l.map(([a,b,c],j)=>{const m=b.match(/^(\$\d+)\s*(.*)$/)||[0,b,''];return '<div class="v'+j+'"><b>'+a+'</b><strong>'+m[1]+'</strong>'+(m[2]?'<span>'+m[2].replace(/^\((.*)\)$/,'$1')+'</span>':'')+'<em>'+c+'</em></div>'}).join('')+'</div>'
 const gates16=l=>'<div class="gates16">'+l.map(([a,b],j)=>'<div class="g'+j+'"><b>'+a+'</b><p>'+b.split(' · ').map(x=>'<span>'+x+'</span>').join('')+'</p></div>').join('')+'</div>'
 function stays7open(i){const j=stays7.findIndex(s=>s.p===i);if(j<0)return jump(i,1);stay7=j;guide7(5,i)}
 // the address holds the tab, province and train stations, so Back and shared links work
