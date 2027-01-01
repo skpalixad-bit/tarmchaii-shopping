@@ -1,6 +1,6 @@
 // painamlao: longer content for every page. Text pairs are [Lao, English]. Facts read on 31 Dec 2026; each block names its source.
 const src10=(...l)=>'<small class="src7">'+t('ແຫຼ່ງຂໍ້ມູນ: ','Sources: ')+l.map(([n,u,d])=>`<a target="_blank" rel="noopener" href="${u}">${n}</a>${d?' '+lo9(d):''}`).join(', ')+'</small>'
-const fold10=(a,b,open)=>`<details class="more7"${open?' open':''}><summary>${a}</summary><div>${b}</div></details>`
+const fold10=(a,b,open,ic)=>`<details class="more7${ic?' m16':''}"${open?' open':''}><summary>${ic?pic16(ic)+'<span>'+a+'</span>':a}</summary><div>${b}</div></details>`
 const list10=l=>'<ul>'+l.map(x=>'<li>'+lo9(x)+'</li>').join('')+'</ul>'
 const table10=(h,r)=>'<div class="scroll7"><table><thead><tr>'+h.map(x=>`<th scope="col">${x}</th>`).join('')+'</tr></thead><tbody>'+r.map(x=>'<tr>'+x.map((y,j)=>j?`<td>${y}</td>`:`<th scope="row">${y}</th>`).join('')+'</tr>').join('')+'</tbody></table></div>'
 const TL='https://www.tourismlaos.org/'
@@ -54,7 +54,7 @@ function extra10(i){
 const themes10=[
 [['ວັດ ແລະ ເມືອງເກົ່າ','Temples and old towns'],[[8,'ຫຼວງພະບາງ, ເມືອງມໍລະດົກໂລກ','Luang Prabang, a World Heritage town'],[4,'ວັດພູ, ຈຳປາສັກ','Vat Phou, Champasak'],[12,'ເມືອງເກົ່າສະຫວັນນະເຂດ','Savannakhet old town'],[13,'ວັດສີສະເກດ, ວຽງຈັນ','Wat Si Saket, Vientiane']]],
 [['ຖ້ຳ ແລະ ພູຫີນປູນ','Caves and karst'],[[6,'ກອງລໍ, ຖ້ຳແມ່ນ້ຳຍາວ 7.5 ກມ','Kong Lor, a 7.5 km river cave'],[14,'ວັງວຽງ','Vang Vieng'],[5,'ຖ້ຳວຽງໄຊ','Vieng Xai wartime caves']]],
-[['ນ້ຳຕົກ ແລະ ກາເຟ','Waterfalls and coffee'],[[4,'ຕາດຟານ ແລະ ຕາດເຍືອງ','Tad Fane and Tad Yuang'],[8,'ຕາດກວາງຊີ','Kuang Si'],[11,'ຕາດເລາະ','Tad Lo']]],
+[['ນ້ຳຕົກ ແລະ ກາເຟ','Waterfalls and coffee'],[[8,'ຕາດກວາງຊີ','Kuang Si'],[4,'ຕາດຟານ ແລະ ຕາດເຍືອງ','Tad Fane and Tad Yuang'],[11,'ຕາດເລາະ','Tad Lo']]],
 [['ຜ້າ ແລະ ຫັດຖະກຳ','Weaving and crafts'],[[8,'ບ້ານຜານົມ ແລະ ຊ້າງຄ້ອງ','Ban Phanom and Xang Khong'],[5,'ຜ້າໄໝຊຳໃຕ້','Silk of Xam Tai'],[11,'ຜ້າກະຕູ','Katu cloth'],[7,'ຄາມ ແລະ ເຈ້ຍຂອງລານແຕນ','Lanten indigo and paper']]],
 [['ຊີວິດໃນບ້ານ','Village life'],[[7,'ຍ່າງປ່ານ້ຳຫ້າ','Nam Ha treks'],[10,'ຊາບ້ານກໍແມນ','Tea at Ban Komaen'],[4,'ໂຮມສະເຕດອນໂຄ','Homestay on Don Kho'],[3,'ຫໍເບິ່ງຊ້າງບ້ານນາ','Ban Na elephant tower']]],
 [['ປະຫວັດສົງຄາມ','War history'],[[17,'ທົ່ງໄຫຫີນ ແລະ ບ້ານນາເປຍ','Plain of Jars and Ban Napia'],[5,'ຖ້ຳວຽງໄຊ ມີສຽງບັນຍາຍ 18 ຈຸດ','Vieng Xai, an 18-stop audio tour'],[13,'ສູນ COPE','COPE Visitor Centre']]]]
@@ -66,10 +66,38 @@ function team10(){return [
  [17,1,'','ໄປທົ່ງໄຫຫີນ ໃຫ້ຍ່າງໃນຝັ່ງສີຂາວຂອງຫຼັກ MAG ສະເໝີ. ຝັ່ງສີແດງອາດຍັງມີລະເບີດຢູ່.','At the Plain of Jars, always walk on the white side of the MAG markers. The red side may still hold bombs.',"visit('map',at(17))"],
  [8,3,'','ປີ້ລົດໄຟຊື້ໄດ້ກ່ອນ 7 ມື້ ແລະ ໝົດໄວຊ່ວງບຸນ. ຕັ້ງໂມງປຸກໄວ້ແລ້ວຊື້ໃນແອັບ LCR Ticket.','Train tickets open 7 days ahead and sell out around festivals. Set an alarm and use the LCR Ticket app.','guide7(4,8)']
 ].map(([i,k,pic,a,b,go],j)=>({id:j+1,a:'painamlao',i,k,pic,text:t(a,b),go}))}
-const quick11=[['ຫາກໍມາເທື່ອທຳອິດ','First time here','ວີຊາ, ເງິນ ແລະ ເດືອນທີ່ດີ','Visas, money and when to come','guide7(2,cur)'],['ມີເວລາ 3–5 ມື້','I have 3–5 days','ແຜນທ່ຽວພ້ອມເວລາລົດໄຟ','Ready plans with train times','guide7(1,cur)'],['ຢາກໄປບຸນ','I want a festival','ເດືອນນີ້ມີບຸນຫຍັງ','What’s on this month',"visit('events')"],['ຫາຄົນຂັບ ຫຼື ໄກ້','I need a driver or guide','ເບີທີ່ໂທໄດ້ເລີຍ','Numbers you can call',"visit('contacts')"],['ຫາກໍຍ້າຍມາຢູ່','I just moved here','ເຮືອນ, ຊິມ, ໂຮງໝໍ ແລະ ໝູ່','Home, SIM, doctor, friends',"visit('expats','','#life')"]]
+// [picture, Lao, English, Lao detail, English detail, action]
+const quick11=[
+['boun','ຫາກໍມາເທື່ອທຳອິດ','First time here','ວີຊາ, ເງິນ ແລະ ເດືອນທີ່ດີ','Visas, money and when to come','guide7(2,cur)'],
+['route','ມີເວລາ 3–5 ມື້','I have 3–5 days','ແຜນທ່ຽວພ້ອມເວລາລົດໄຟ','Ready plans with train times','guide7(1,cur)'],
+['niao','ຢາກໄປບຸນ','I want a festival','ເດືອນນີ້ມີບຸນຫຍັງ','What’s on this month',"visit('events')"],
+['naka','ຫາຄົນຂັບ ຫຼື ໄກ້','I need a driver or guide','ເບີທີ່ໂທໄດ້ເລີຍ','Numbers you can call',"visit('contacts')"],
+['champa','ຫາກໍຍ້າຍມາຢູ່','I just moved here','ເຮືອນ, ຊິມ, ໂຮງໝໍ ແລະ ໝູ່','Home, SIM, doctor, friends',"visit('expats','','#life')"]]
+// the 5-day plan's three train stops
+const route14=()=>`<svg viewBox="0 -14 330 132" aria-hidden="true"><path d="M26 84C78 84 92 40 150 46S232 84 300 32" fill="none" stroke="#fffef9" stroke-width="13" stroke-linecap="round"/><path d="M26 84C78 84 92 40 150 46S232 84 300 32" fill="none" stroke="#a8401a" stroke-width="4" stroke-dasharray="1 10" stroke-linecap="round"/>${[[26,84,26,112,'start',['ວຽງຈັນ','Vientiane'],-14],[150,46,150,24,'middle',['ວັງວຽງ','Vang Vieng'],0],[300,32,322,11,'end',['ຫຼວງພະບາງ','Luang Prabang'],0]].map(([x,y,X,Y,a,n,d])=>`<circle cx="${x}" cy="${y}" r="8" fill="#fffef9" stroke="#a8401a" stroke-width="5"/><text x="${X+d}" y="${Y}" text-anchor="${a}">${lo9(n)}</text>`).join('')}</svg>`
+// card backdrops, each about its own card: karst and sun, the train's hills, a festival stupa with flags, the river, champa flowers
+function art14(k){
+ const petal='M0 0C-13-14-26-30-23-47C-20-62 1-67 13-55C25-43 17-20 0 0Z'
+ const flower=(x,y,s,r,o)=>`<g transform="translate(${x} ${y}) scale(${s}) rotate(${r})" opacity="${o}" fill="#fff3e4" stroke="#f0b596" stroke-width="3">${[0,72,144,216,288].map(a=>`<path transform="rotate(${a})" d="${petal}"/>`).join('')}<circle r="9" fill="#f4bd55" stroke="none"/></g>`
+ const wave=(y,c)=>`<path fill="${c}" d="M-20 ${y}q25-15 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0V220H-20Z"/>`
+ const a={
+  boun:`<circle cx="300" cy="78" r="62" fill="#fbe7b2"/><path fill="#a9c6e2" d="M-10 190V150C30 146 42 92 66 90S96 128 112 126 140 70 166 68 200 124 222 126 262 84 288 86 330 118 350 112 380 96 420 104V190Z"/><path fill="#8fb5d3" d="M-10 200V166C30 150 60 138 96 150S150 176 190 160 270 132 316 146 380 160 420 144V200Z"/><path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8" d="M198 30q8-9 15 0q8-9 15 0M206 54q6-7 11 0q6-7 11 0"/>`,
+  route:`<path fill="#e8c886" d="M-10 190V120C40 100 70 74 104 84S160 122 196 108 262 52 300 58 370 92 420 78V190Z"/><path fill="#dcb469" d="M-10 200V150C50 134 100 146 150 152S250 126 300 134 380 152 420 140V200Z"/>`,
+  niao:`<g fill="#f1cd7c"><path d="M196 190V160H416V190ZM214 162V146H398V162ZM234 148V130H378V148Z"/><path d="M252 132C250 108 284 104 288 78H324C328 104 362 108 360 132Z"/><path d="M286 80C284 66 298 60 301 40L306 6 311 40C314 60 328 66 326 80Z"/>${[222,246,270,342,366,390].map(x=>`<path d="M${x-8} 148 ${x} 120 ${x+8} 148Z"/>`).join('')}</g><g fill="none" stroke="#c98a2b" stroke-width="2"><path d="M306 20Q262 74 170 84M306 20Q350 60 420 62"/></g>${[[286,43,'#c8452d',34],[263,60,'#fffaf0',28],[238,72,'#2f8f6b',18],[211,79,'#c8452d',10],[184,83,'#fffaf0',5],[330,40,'#fffaf0',-34],[354,53,'#c8452d',-20],[380,60,'#2f8f6b',-8]].map(([x,y,c,a])=>`<path transform="translate(${x} ${y}) rotate(${-a})" fill="${c}" d="M-8 0H8L0 17Z"/>`).join('')}`,
+  naka:wave(104,'#b3dcc9')+wave(126,'#97cdb7')+wave(149,'#7dbda5')+'<path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75" d="M34 141q10-6 20 0t20 0M150 164q10-6 20 0t20 0M206 118q10-6 20 0t20 0"/>',
+  champa:flower(214,122,.62,12,.95)+flower(150,164,.44,50,.9)+flower(386,40,.6,30,.95)+flower(268,26,.36,64,.85)+flower(92,140,.24,20,.8)
+ }[k]
+ return `<svg class="bg14" viewBox="0 0 400 176" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">${a}</svg>`
+}
+// woven diamonds, drawn here because no picture of Lao cloth is available
+const weave14='<svg aria-hidden="true" width="100%" height="100%"><defs><pattern id="wv14" width="72" height="72" patternUnits="userSpaceOnUse"><path fill="#7d2233" d="M0 0h72v72H0z"/><g fill="none" stroke-width="4"><path stroke="#f0b437" d="M36 4 68 36 36 68 4 36Z"/><path stroke="#f7e9c9" d="M36 16 56 36 36 56 16 36Z"/><path stroke="#f0b437" d="M-12 0 0-12 12 0 0 12ZM60 0 72-12 84 0 72 12ZM-12 72 0 60 12 72 0 84ZM60 72 72 60 84 72 72 84Z"/></g><path fill="#f7e9c9" d="M36 28 44 36 36 44 28 36Z"/></pattern></defs><path fill="url(#wv14)" d="M0 0h2000v900H0z"/></svg>'
+const lead14=[()=>'url(1.jpg) center 60%/cover',()=>pic9(6),()=>pic9(8),null,()=>pic9(7),()=>pic9(17)]
+const go14=i=>`scrollTo({top:0,behavior:'smooth'});pick(${i})`
 function drawThemes10(){
  if(!$('#themes'))return
- $('#themes').innerHTML=`<h2>${t('ໃຫ້ເຮົາຊ່ວຍຫຍັງດີ?','How can we help?')}</h2><div class="qs11">${quick11.map(([a,b,c,e,f])=>`<button onclick="${f}"><b>${t(a,b)}</b><small>${t(c,e)}</small></button>`).join('')}</div><h2>${t('ເຈົ້າມັກແບບໃດ?','What do you like?')}</h2><div class="th10">${themes10.map(([n,l])=>`<div><h3>${lo9(n)}</h3>${l.map(([i,a,b])=>`<button onclick="scrollTo({top:0,behavior:'smooth'});pick(${i})"><b>${t(a,b)}</b><small>${P[i][+en]}</small></button>`).join('')}</div>`).join('')}</div>`
+ $('#themes').innerHTML=`<h2>${t('ໃຫ້ເຮົາຊ່ວຍຫຍັງດີ?','How can we help?')}</h2><div class="ask14">${quick11.map(([k,a,b,c,e,f])=>`<button class="${k}" onclick="${f}"><span><b>${t(a,b)}</b><small>${t(c,e)}</small></span>${art14(k)}${k==='route'?route14():`<img src="map3d/${k}-full.webp" alt="" loading="lazy">`}</button>`).join('')}</div><h2>${t('ເຈົ້າມັກແບບໃດ?','What do you like?')}</h2><div class="like14">${themes10.map(([n,l],x)=>{
+  const pic=lead14[x],rest=pic?l.slice(1):l,[i,a,b]=l[0]
+  return `<article>${pic?`<button class="top14" onclick="${go14(i)}"><i style="background:${pic()}"></i><span><h3>${lo9(n)}</h3>${t(a,b)}</span></button>`:`<div class="top14"><i>${weave14}</i><span><h3>${lo9(n)}</h3></span></div>`}<p>${rest.map(([i,a,b])=>{const m=t(a,b),p=P[i][+en];return `<button onclick="${go14(i)}">${m}${m.includes(p)||p.includes(m.split(', ').pop())?'':` <small>${p}</small>`}</button>`}).join('')}</p></article>`}).join('')}</div>`
 }
 
 /* ---------- Events page ---------- */
@@ -88,21 +116,36 @@ const heet10=[
 [['ສິບເອັດ (ຕຸລາ)','11th month (Oct)'],['ບຸນອອກພັນສາ','Ok Phansa'],['ສິ້ນສຸດພັນສາ ແລະ ຂອບໃຈແມ່ນ້ຳ','End of the retreat and thanks to the river'],['ໄຫຼເຮືອໄຟຫຼວງພະບາງ ແລ້ວຊ່ວງເຮືອວຽງຈັນ','Fire boats in Luang Prabang, then races in Vientiane']],
 [['ສິບສອງ (ພະຈິກ)','12th month (Nov)'],['ບຸນກະຖິນ ແລະ ທາດຫຼວງ','Kathin and That Luang'],['ຖວາຍຜ້າ ແລະ ນະມັດສະການທາດຫຼວງ','Robes for monks and worship at That Luang'],['ແຫ່ປາສາດເຜິ້ງ ແລ້ວຕັກບາດໃຫຍ່ຕອນເຊົ້າ','Wax castle parade, then a mass almsgiving at dawn']]]
 const market10=[[8,['ຕະຫຼາດກາງຄືນຫຼວງພະບາງ','Luang Prabang night market'],'17:00–22:00'],[13,['ຕະຫຼາດກາງຄືນແຄມຂອງ','Vientiane riverside night market'],'17:00–22:00'],[13,['ຕະຫຼາດເຊົ້າ','Talat Sao'],'07:00–17:00'],[7,['ຕະຫຼາດເຊົ້າເມືອງສິງ','Muang Sing morning market'],'07:00–08:00'],[7,['ຕະຫຼາດກາງຄືນຫຼວງນ້ຳທາ','Luang Namtha night market'],'16:00–22:00'],[3,['ຕະຫຼາດອິນດູຈີນ ປາກຊັນ','Indochina Market, Paksan'],'04:00–18:00']]
-function drawHeet10(){
- if(!$('#heet'))return
- const now=new Date(today9).getUTCMonth(),order=[11,0,1,2,3,4,5,6,7,8,9,10]
- $('#heet').innerHTML=`<h2>${t('ຮີດສິບສອງ: ທຸກເດືອນມີບຸນ','Heet Sipsong: a festival for every month')}</h2><p>${t('ຄົນລາວນັບເດືອນຕາມດວງຈັນ, ເດືອນສາກົນໃນວົງເລັບຈຶ່ງເປັນພຽງປະມານ.','Lao months follow the moon, so the calendar months in brackets are approximate.')}</p>
-<ol class="he10">${heet10.map((h,j)=>`<li${order[j]===now?' class="now"':''}><small>${lo9(h[0])}</small><b>${lo9(h[1])}</b><span>${lo9(h[2])}.</span><em>${lo9(h[3])}.</em></li>`).join('')}</ol>
-${src10([t('ວິກິພີເດຍລາວ','Lao Wikipedia'),'https://lo.wikipedia.org/wiki/ຮີດສິບສອງຄອງສິບສີ່'],['Tourism Laos',TL+'2023/09/21/twelve-annual-festival-highlights-that-showcase-the-rich-heritage-of-laos/'])}
-<div class="two10"><div><h2>${t('ໄປບຸນເທື່ອທຳອິດ? ຮູ້ໄວ້ແດ່','First festival? Good to know')}</h2>${list10([
+const pics15=['retreat','rice','khaojee','phavet','pimai','rocket','shrine','candle','parcel','basket','fireboat','thatluang']
+const tips15=[
 ['<b>ນຸ່ງຖື:</b> ປົກບ່າ ແລະ ຫົວເຂົ່າ. ຜູ້ຍິງນຸ່ງສິ້ນໄດ້, ຄົນລາວຈະດີໃຈ.','<b>Dress:</b> cover shoulders and knees. Women are welcome to wear a sinh.'],
 ['<b>ຕັກບາດ:</b> ຖອດເກີບ ແລະ ໝວກ. ວາງຂອງໃສ່ບາດ ໂດຍບໍ່ໃຫ້ມືຖືກບາດ ຫຼື ພະ.','<b>Alms:</b> take off shoes and hats. Place food without touching the bowl or the monk.'],
 ['<b>ປີໃໝ່:</b> ບໍ່ຫົດນ້ຳໃສ່ພະ, ຄົນເຖົ້າ ຫຼື ຄົນຂີ່ລົດຈັກ. ໃສ່ໂທລະສັບໃນຖົງກັນນ້ຳ.','<b>Pi Mai:</b> never throw water at monks, elders or people on motorbikes. Keep your phone in a dry bag.'],
 ['<b>ຟ້ອນລຳວົງ:</b> ຖ້າຖືກເຊີນ ອອກໄປຟ້ອນໄດ້ເລີຍ. ຄູ່ຟ້ອນບໍ່ຈັບຕົວກັນ.','<b>Lamvong:</b> if invited, step in. Partners do not touch.'],
 ['<b>ຖ່າຍຮູບ:</b> ຂໍກ່ອນຖ່າຍຄົນ ແລະ ບໍ່ໃຊ້ແຟລດໃນພິທີ.','<b>Photos:</b> ask people first and keep the flash off during ceremonies.'],
-['<b>ຈອງກ່ອນ:</b> ຫ້ອງພັກເຕັມໄວໃນປີໃໝ່ລາວ, ອອກພັນສາ ແລະ ບຸນທາດຫຼວງ.','<b>Book early:</b> rooms fill for Pi Mai, Ok Phansa and That Luang.']])}</div>
-<div><h2>${t('ຕະຫຼາດໄປໄດ້ທຸກມື້','Markets you can visit any day')}</h2><ul class="mk10">${market10.map(([i,n,h])=>`<li><button onclick="visit('map',at(${i}))"><b>${lo9(n)}</b><small>${P[i][+en]}</small></button><time>${h}</time></li>`).join('')}</ul>${src10(['Tourism Laos',TL])}
-<h2>${t('ມື້ໃດຫ້ອງການປິດ? (2027)','When are offices closed? (2027)')}</h2><p>${t('1 ມັງກອນ, 8 ມີນາ, 14–16 ເມສາ, 1 ພຶດສະພາ ແລະ 2 ທັນວາ. ມື້ພັກຊົດເຊີຍປະກາດໃກ້ວັນ.','1 January, 8 March, 14–16 April, 1 May and 2 December. Substitute days are announced closer to the date.')}</p>${src10(['Office Holidays','https://www.officeholidays.com/countries/lao/2027'])}</div></div>`
+['<b>ຈອງກ່ອນ:</b> ຫ້ອງພັກເຕັມໄວໃນປີໃໝ່ລາວ, ອອກພັນສາ ແລະ ບຸນທາດຫຼວງ.','<b>Book early:</b> rooms fill for Pi Mai, Ok Phansa and That Luang.']]
+const tipart15=[
+'<path fill="#c8452d" d="M22 14 38 8H58L74 14 82 34 68 40V48H28V40L14 34Z"/><path fill="#7d2233" d="M28 50H68L74 92H22Z"/><path fill="#f0b437" d="M23.500 78H72.500L74 88H22.500Z"/>',
+'<path fill="#e39a2d" d="M14 44H82Q82 84 48 84T14 44Z"/><path fill="#b97717" d="M10 38H86V48H10Z"/><path fill="#fffaf0" d="M24 38Q26 18 48 18T72 38Z"/>',
+'<path fill="#4fa9c4" d="M48 8C68 38 74 50 74 62A26 26 0 0 1 22 62C22 50 28 38 48 8Z"/><path fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" d="M36 62Q36 74 48 76"/>',
+'<circle cx="32" cy="22" r="10" fill="#7b4a2c"/><circle cx="68" cy="22" r="10" fill="#7b4a2c"/><path fill="#2f8f6b" d="M20 36H44L50 88H14Z"/><path fill="#c8452d" d="M56 36H80L86 88H50Z"/><path fill="none" stroke="#7b4a2c" stroke-width="5" stroke-linecap="round" d="M22 42 6 28M78 42 94 28"/>',
+'<path fill="#24564a" d="M10 30H30L36 20H60L66 30H86V80H10Z"/><circle cx="48" cy="54" r="18" fill="#fffaf0"/><circle cx="48" cy="54" r="10" fill="#4fa9c4"/><circle cx="76" cy="40" r="4" fill="#f0b437"/>',
+'<path fill="#8d5f3a" d="M8 26H16V84H8ZM80 58H88V84H80Z"/><path fill="#c8452d" d="M16 52H88V72H16Z"/><path fill="#fffaf0" d="M20 38H42V52H20Z"/><path fill="#f7e6b8" d="M70 8A15 15 0 1 0 84 30 13 13 0 0 1 70 8Z"/>']
+let pick15=(new Date(today9).getUTCMonth()+1)%12
+function heetPick15(j){pick15=j;drawHeet10();$(`.he15 [data-j="${j}"]`)?.focus({preventScroll:true})}
+function drawHeet10(){
+ if(!$('#heet'))return
+ const now=(new Date(today9).getUTCMonth()+1)%12,h=heet10[pick15],k=pics15[pick15],A=art15[k],x=$('.he15')?.scrollLeft||0
+ const clock=new Date(Date.now()+7*36e5),hr=clock.getUTCHours()+clock.getUTCMinutes()/60
+ $('#heet').innerHTML=`<h2>${t('ຮີດສິບສອງ: ທຸກເດືອນມີບຸນ','Heet Sipsong: a festival for every month')}</h2><p>${t('ກົດເດືອນໃດກໍໄດ້. ຄົນລາວນັບເດືອນຕາມດວງຈັນ, ເດືອນສາກົນຈຶ່ງເປັນພຽງປະມານ.','Tap any month. Lao months follow the moon, so the calendar months are approximate.')}</p>
+<div class="now15${A[2]?' dark':''}" style="background:${A[0]}">${pic15(k)}<div><small>${t('ເດືອນ','')}${lo9(h[0])}${pick15===now?t(', ດຽວນີ້',', now'):''}</small><h3>${lo9(h[1])}</h3><p><b>${lo9(h[2])}.</b> ${lo9(h[3])}.</p></div></div>
+<div class="he15" role="group" aria-label="${t('ເລືອກເດືອນ','Choose a month')}">${heet10.map((h,j)=>`<button data-j="${j}" aria-pressed="${pick15===j}" onclick="heetPick15(${j})"><i style="background:${art15[pics15[j]][0]}">${pic15(pics15[j],'172 0 166 150','xMidYMax')}</i><b>${lo9(h[1])}</b><small>${lo9(h[0]).replace(/^.*\((.*)\)$/,'$1')}</small></button>`).join('')}</div>
+${src10([t('ວິກິພີເດຍລາວ','Lao Wikipedia'),'https://lo.wikipedia.org/wiki/ຮີດສິບສອງຄອງສິບສີ່'],['Tourism Laos',TL+'2023/09/21/twelve-annual-festival-highlights-that-showcase-the-rich-heritage-of-laos/'])}
+<h2 class="big15">${t('ໄປບຸນເທື່ອທຳອິດ? ຮູ້ໄວ້ແດ່','First festival? Good to know')}</h2><ul class="tip15">${tips15.map((x,j)=>`<li><svg viewBox="0 0 96 96" aria-hidden="true">${tipart15[j]}</svg><p>${lo9(x).replace(/:<\/b> (.)/,(_,c)=>'</b> '+c.toUpperCase())}</p></li>`).join('')}</ul>
+<h2 class="big15">${t('ຕະຫຼາດໄປໄດ້ທຸກມື້','Markets you can visit any day')}</h2><p>${t('ແຖບສີແມ່ນໂມງເປີດ. ເສັ້ນແດງແມ່ນໂມງຢູ່ລາວດຽວນີ້.','The coloured bar shows opening hours. The red line is the time in Laos now.')}</p>
+<ul class="mk15">${market10.map(([i,n,h])=>{const [a,b]=h.split('–').map(v=>+v.slice(0,2)+v.slice(3)/60),on=hr>=a&&hr<b,night=a>=16;return `<li><button onclick="visit('map',at(${i}))"><b>${lo9(n)}</b><small>${P[i][+en]}</small></button><div class="day15" aria-hidden="true"><i class="${night?'night':''}" style="left:${a/.24}%;width:${(b-a)/.24}%"></i><u style="left:${hr/.24}%"></u></div><time>${h}</time><em class="${on?'on':''}">${on?t('ຢູ່ໃນໂມງເປີດ','Open hours now'):t('ນອກໂມງເປີດ','Outside hours')}</em></li>`}).join('')}</ul>${src10(['Tourism Laos',TL])}
+<div class="off15"><h2>${t('ມື້ໃດຫ້ອງການປິດ? (2027)','When are offices closed? (2027)')}</h2><p>${t('1 ມັງກອນ, 8 ມີນາ, 14–16 ເມສາ, 1 ພຶດສະພາ ແລະ 2 ທັນວາ. ມື້ພັກຊົດເຊີຍປະກາດໃກ້ວັນ.','1 January, 8 March, 14–16 April, 1 May and 2 December. Substitute days are announced closer to the date.')}</p>${src10(['Office Holidays','https://www.officeholidays.com/countries/lao/2027'])}</div>`
+ const r=$('.he15');r.scrollLeft=x||r.children[pick15].offsetLeft-r.offsetLeft-r.clientWidth/3
 }
 
 /* ---------- Expats page: living in Laos ---------- */
@@ -223,15 +266,26 @@ const fees10=[
 [17,['ທົ່ງໄຫຫີນ ຈຸດ 1','Plain of Jars Site 1'],'35,000 ₭',['ຈຸດ 2 ແລະ 3: 30,000 ₭','Sites 2 and 3: 30,000 ₭']],
 [5,['ຖ້ຳວຽງໄຊ','Vieng Xai Caves'],'60,000 ₭',['ຮອບ 09:00 ແລະ 13:00','Tours at 09:00 and 13:00']],
 [4,['ວັດພູ','Vat Phou'],'50,000 ₭',['08:00–17:00, ລວມລົດຮັບສົ່ງ','08:00–17:00, cart included']]]
+const dish16=['larb','rice','papaya','stew','kaipen','soup','noodle','mok','jerky','coffee']
+const place16=['culture','temple','temple','statue','people','palace','temple','falls','cave','jar','cave','ruin']
+const meal16=l=>`<div class="meal16">${l.map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')}</div>`
+function show16(a,b){const [x,y,z]=words10[a][1][b];modal(z,`<p class="big16" lang="lo">${x}</p><p class="read16">${y}</p><p>${t('ຍື່ນໂທລະສັບໃຫ້ຄົນລາວອ່ານໄດ້ເລີຍ.','Hold up your phone so people can read it.')}</p>`)}
+// entry tickets: hours drawn on a 06:00-18:00 bar, status worked out from the time in Laos
+function fee16(){
+ const c=new Date(Date.now()+7*36e5),now=c.getUTCHours()+c.getUTCMinutes()/60,x=v=>(v-6)/.12
+ return `<ul class="fee16">${fees10.map(([i,n,f,h],j)=>{
+  const sp=[...h[1].matchAll(/(\d\d):(\d\d)–(\d\d):(\d\d)/g)].map(m=>[+m[1]+m[2]/60,+m[3]+m[4]/60]),off=/Closed Mondays/.test(h[1])&&c.getUTCDay()===1,on=!off&&sp.some(([a,b])=>now>=a&&now<b)
+  return `<li>${pic16(place16[j],'c'+j%5)}<div><b>${lo9(n)}</b><small>${P[i][+en]}</small>${sp.length?`<div class="day15" aria-hidden="true">${sp.map(([a,b])=>`<i style="left:${x(a)}%;width:${(b-a)/.12}%"></i>`).join('')}${now>=6&&now<=18?`<u style="left:${x(now)}%"></u>`:''}</div>`:''}<span>${lo9(h)}</span></div><p><strong>${Array.isArray(f)?lo9(f):f}</strong>${sp.length?`<em class="${on?'on':''}">${off?t('ປິດມື້ນີ້','Closed today'):on?t('ຢູ່ໃນໂມງເປີດ','Open hours now'):t('ນອກໂມງເປີດ','Outside hours')}</em>`:''}</p></li>`}).join('')}</ul>`
+}
 function guide10(k){
- if(k===6)return `<h3>${t('10 ຢ່າງທີ່ຄວນຊິມ','Ten things to taste')}</h3><dl class="fo10">${food10.map(([n,w,d])=>`<div><dt>${lo9(n)}<small>${lo9(w)}</small></dt><dd>${lo9(d)}</dd></div>`).join('')}</dl>`+
-  fold10(t('ກິນຄາບໜຶ່ງເທົ່າໃດ?','What does a meal cost?'),table10([t('ບ່ອນ','Where'),t('ຕໍ່ຄາບ','Per meal')],[[t('ຂ້າງທາງ','Street food'),'20,000–80,000 ₭'],[t('ຮ້ານທ້ອງຖິ່ນ','Local restaurant'),'30,000–100,000 ₭'],[t('ຮ້ານອາຫານຕາເວັນຕົກ','Western restaurant'),'80,000–250,000 ₭']])+src10(['South East Asia Backpacker','https://southeastasiabackpacker.com/cost-of-travel/laos/']),true)+
-  fold10(t('ກິນເຈ ຫຼື ແພ້ອາຫານບໍ?','Vegetarian, or allergic?'),'<p>'+t('ແກງ ແລະ ຜັກຫຼາຍຢ່າງໃສ່ນ້ຳປາ ຫຼື ປາແດກ. ບອກທັງ “ບໍ່ກິນຊີ້ນ” ແລະ “ບໍ່ໃສ່ປາແດກ, ບໍ່ໃສ່ນ້ຳປາ”. ຖ້າແພ້ຖົ່ວດິນ ບອກກ່ອນສັ່ງຕຳ ແລະ ເຝີ. ໃຫ້ຮ້ານອ່ານຄຳລາວໃນໂທລະສັບ.','Many soups and vegetable dishes contain fish sauce or padaek. Say both “bor kin seen” and “bor sai pa daek, bor sai nam pa”. With a peanut allergy, speak up before ordering papaya salad or noodles. Show the Lao text on your phone.')+'</p>')+
-  fold10(t('ຖືກຊວນໄປກິນເຂົ້າ? ດີໃຈນຳ!','Invited for a meal? Lucky you!'),list10([['ນັ່ງພື້ນ ແລະ ບໍ່ຢຽດຕີນໄປຫາຄົນອື່ນ ຫຼື ພາເຂົ້າ.','Sit on the floor and keep your feet away from people and the food.'],['ໃຫ້ຄົນເຖົ້າກິນກ່ອນ ແລ້ວຕັກເທື່ອລະໜ້ອຍ.','Let elders start, then take a little at a time.'],['ໃຊ້ມືກິນເຂົ້າໜຽວ ແລະ ບ່ວງກິນແກງ.','Eat sticky rice with your hand and soup with a spoon.'],['ຖ້າອີ່ມ ເວົ້າວ່າ “ອີ່ມແລ້ວ, ແຊບຫຼາຍ”.','When full, say “im laeo, saep lai”.']]))+
+ if(k===6)return `<h3>${t('10 ຢ່າງທີ່ຄວນຊິມ','Ten things to taste')}</h3><dl class="dish16">${food10.map(([n,w,d],j)=>`<div>${pic16(dish16[j],'c'+j%5)}<dt>${lo9(n)}<small>${lo9(w)}</small></dt><dd>${lo9(d)}</dd></div>`).join('')}</dl>`+
+  fold10(t('ກິນຄາບໜຶ່ງເທົ່າໃດ?','What does a meal cost?'),meal16([[t('ຂ້າງທາງ','Street food'),'20,000–80,000 ₭'],[t('ຮ້ານທ້ອງຖິ່ນ','Local restaurant'),'30,000–100,000 ₭'],[t('ຮ້ານອາຫານຕາເວັນຕົກ','Western restaurant'),'80,000–250,000 ₭']])+src10(['South East Asia Backpacker','https://southeastasiabackpacker.com/cost-of-travel/laos/']),true,'money')+
+  fold10(t('ກິນເຈ ຫຼື ແພ້ອາຫານບໍ?','Vegetarian, or allergic?'),'<p>'+t('ແກງ ແລະ ຜັກຫຼາຍຢ່າງໃສ່ນ້ຳປາ ຫຼື ປາແດກ. ບອກທັງ “ບໍ່ກິນຊີ້ນ” ແລະ “ບໍ່ໃສ່ປາແດກ, ບໍ່ໃສ່ນ້ຳປາ”. ຖ້າແພ້ຖົ່ວດິນ ບອກກ່ອນສັ່ງຕຳ ແລະ ເຝີ. ໃຫ້ຮ້ານອ່ານຄຳລາວໃນໂທລະສັບ.','Many soups and vegetable dishes contain fish sauce or padaek. Say both “bor kin seen” and “bor sai pa daek, bor sai nam pa”. With a peanut allergy, speak up before ordering papaya salad or noodles. Show the Lao text on your phone.')+'</p>',false,'papaya')+
+  fold10(t('ຖືກຊວນໄປກິນເຂົ້າ? ດີໃຈນຳ!','Invited for a meal? Lucky you!'),list10([['ນັ່ງພື້ນ ແລະ ບໍ່ຢຽດຕີນໄປຫາຄົນອື່ນ ຫຼື ພາເຂົ້າ.','Sit on the floor and keep your feet away from people and the food.'],['ໃຫ້ຄົນເຖົ້າກິນກ່ອນ ແລ້ວຕັກເທື່ອລະໜ້ອຍ.','Let elders start, then take a little at a time.'],['ໃຊ້ມືກິນເຂົ້າໜຽວ ແລະ ບ່ວງກິນແກງ.','Eat sticky rice with your hand and soup with a spoon.'],['ຖ້າອີ່ມ ເວົ້າວ່າ “ອີ່ມແລ້ວ, ແຊບຫຼາຍ”.','When full, say “im laeo, saep lai”.']]),false,'rice')+
   src10([t('ວິກິພີເດຍລາວ: ເອາະຫຼາມ','Lao Wikipedia: or lam'),'https://lo.wikipedia.org/wiki/ເອາະຫຼາມ'],['UNESCO: larb','https://ich.unesco.org/en/RL/02409'],['National Geographic','https://www.nationalgeographic.com/travel/article/culinary-guide-laos'],['Wikipedia: seen savanh','https://en.wikipedia.org/wiki/Seen_savanh'])
- if(k===7)return `<p>${t('ອອກສຽງໃນຕົວອັກສອນລາຕິນເປັນພຽງປະມານ. ໃຫ້ຄົນລາວອ່ານຄຳລາວໃນໜ້ານີ້ຈະແນ່ນອນກວ່າ.','The Latin spelling is approximate. Lao is tonal, so showing the Lao text often works best.')}</p>`+words10.map(([n,l])=>`<h3>${lo9(n)}</h3><ul class="wo10">${l.map(([a,b,c])=>`<li><b lang="lo">${a}</b><i>${b}</i><span>${c}</span></li>`).join('')}</ul>`).join('')
- return `<p>${t('ລາຄາສຳລັບຜູ້ໃຫຍ່ຕ່າງປະເທດ. ວັດ ແລະ ຫໍພິພິທະພັນຫຼາຍແຫ່ງປິດຕອນທ່ຽງ.','Prices for foreign adults. Many temples and museums close at midday.')}</p>`+table10([t('ສະຖານທີ່','Place'),t('ຄ່າເຂົ້າ','Fee'),t('ໂມງ','Hours')],fees10.map(([i,n,f,h])=>[lo9(n)+'<br><small>'+P[i][+en]+'</small>',Array.isArray(f)?lo9(f):f,lo9(h)]))+'<p class="note">'+t('ລາຄາເຫຼົ່ານີ້ອາດຂຶ້ນແລ້ວ ເພາະບໍ່ມີລາຍການທາງການຂອງປີ 2026–2027. ເອົາເງິນສົດເຜື່ອໄວ້ໜ້ອຍໜຶ່ງເດີ້.','These may have gone up, as there is no dated official list for 2026–2027. Bring a little extra cash.')+'</p>'+
-  fold10(t('ເຮືອຖ້ຳກອງລໍ','Kong Lor cave boat'),'<p>'+t('ແຕ່ລະແຫຼ່ງບອກບໍ່ຄືກັນ: 130,000 ₭ ຕໍ່ລຳ (ມິຖຸນາ 2026) ຫຼື 100,000–250,000 ₭ ຕໍ່ຄົນ (2026). ຖາມຢູ່ທ່າກ່ອນຂຶ້ນ.','Sources disagree: 130,000 ₭ per boat (June 2026) or 100,000–250,000 ₭ per person (2026). Ask at the pier first.')+'</p>')+
+ if(k===7)return `<p>${t('ອອກສຽງໃນຕົວອັກສອນລາຕິນເປັນພຽງປະມານ. ໃຫ້ຄົນລາວອ່ານຄຳລາວໃນໜ້ານີ້ຈະແນ່ນອນກວ່າ.','The Latin spelling is approximate. Lao is tonal, so showing the Lao text often works best.')} ${t('ກົດຄຳໃດ ຄຳນັ້ນຈະໃຫຍ່ເຕັມຈໍ.','Tap a phrase to show it large.')}</p>`+words10.map(([n,l],a)=>`<h3 class="top16">${pic16(['hello','food','bag','tuk','help','num'][a])}${lo9(n)}</h3><ul class="say17">${l.map(([x,y,z],b)=>`<li><button onclick="show16(${a},${b})"><b lang="lo">${x}</b><i>${y}</i><span lang="en">${z}</span></button></li>`).join('')}</ul>`).join('')
+ return `<p>${t('ລາຄາສຳລັບຜູ້ໃຫຍ່ຕ່າງປະເທດ. ວັດ ແລະ ຫໍພິພິທະພັນຫຼາຍແຫ່ງປິດຕອນທ່ຽງ.','Prices for foreign adults. Many temples and museums close at midday.')}</p>`+fee16()+'<p class="note">'+t('ລາຄາເຫຼົ່ານີ້ອາດຂຶ້ນແລ້ວ ເພາະບໍ່ມີລາຍການທາງການຂອງປີ 2026–2027. ເອົາເງິນສົດເຜື່ອໄວ້ໜ້ອຍໜຶ່ງເດີ້.','These may have gone up, as there is no dated official list for 2026–2027. Bring a little extra cash.')+'</p>'+
+  fold10(t('ເຮືອຖ້ຳກອງລໍ','Kong Lor cave boat'),'<p>'+t('ແຕ່ລະແຫຼ່ງບອກບໍ່ຄືກັນ: 130,000 ₭ ຕໍ່ລຳ (ມິຖຸນາ 2026) ຫຼື 100,000–250,000 ₭ ຕໍ່ຄົນ (2026). ຖາມຢູ່ທ່າກ່ອນຂຶ້ນ.','Sources disagree: 130,000 ₭ per boat (June 2026) or 100,000–250,000 ₭ per person (2026). Ask at the pier first.')+'</p>',false,'cave')+
   src10(['Tourism Laos',TL+page10[13]],['IDC Travel','https://www.idctravel.com/blog/best-museums-in-laos.html'],['Wikivoyage','https://en.wikivoyage.org/wiki/Luang_Prabang'],['vatphou-champassak.com','https://vatphou-champassak.com/'])
 }
 const ride10=()=>fold10(t('ໄປມາໃນເມືອງແນວໃດ?','How do I get around town?'),list10([
@@ -239,5 +293,5 @@ const ride10=()=>fold10(t('ໄປມາໃນເມືອງແນວໃດ?','H
 ['<b>ຕຸກຕຸກ:</b> ຕົກລົງລາຄາກ່ອນຂຶ້ນ ແລະ ຖາມວ່າຕໍ່ຄົນ ຫຼື ທັງຄັນ.','<b>Tuk-tuk:</b> agree the fare first, and ask if it is per person or for the whole vehicle.'],
 ['<b>ສະຖານີລົດໄຟວຽງຈັນ:</b> ລົດເມສາຍ 28 ປະມານ 25,000 ₭, ແທັກຊີປະມານ $15.','<b>Vientiane railway station:</b> bus 28 is about 25,000 ₭, a taxi about $15.'],
 ['<b>ສະຖານີຫຼວງພະບາງ:</b> ລົດເມສີຂຽວຈາກສວນທາດຫຼວງ 55,000 ₭ (ປ້າຍປີ 2026).','<b>Luang Prabang station:</b> green bus from That Luang Park, 55,000 ₭ (2026 sign).'],
-['<b>ກວາງຊີ:</b> ລົດລວມ 45,000 ₭ ຂາດຽວ, 90,000 ₭ ໄປກັບ (ຕຸລາ 2025).','<b>Kuang Si:</b> shared bus 45,000 ₭ one way, 90,000 ₭ return (Oct 2025).']])+src10(['Seat61','https://www.seat61.com/Laos.htm'],['Hobo Maps','https://hobomaps.com/LPbusToRailStation2026.jpg'],['Wikivoyage','https://en.wikivoyage.org/wiki/Luang_Prabang'],['KPL','https://kpl.gov.la/detail.aspx?id=95012']))
+['<b>ກວາງຊີ:</b> ລົດລວມ 45,000 ₭ ຂາດຽວ, 90,000 ₭ ໄປກັບ (ຕຸລາ 2025).','<b>Kuang Si:</b> shared bus 45,000 ₭ one way, 90,000 ₭ return (Oct 2025).']])+src10(['Seat61','https://www.seat61.com/Laos.htm'],['Hobo Maps','https://hobomaps.com/LPbusToRailStation2026.jpg'],['Wikivoyage','https://en.wikivoyage.org/wiki/Luang_Prabang'],['KPL','https://kpl.gov.la/detail.aspx?id=95012']),false,'tuk')
 function drawMore10(){drawThemes10();drawHeet10();drawLife10();drawBoard10();draw11();drawHow11()}

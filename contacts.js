@@ -51,41 +51,74 @@ function clean11(o){
 }
 const pack11=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
 const open11=s=>{try{return clean11(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt()))))}catch{return null}}
-const all11=()=>[...mine11,...seed11]
-const said11=c=>[...(c.x||[]),...(praise11[c.id]||[])]
+// approved recommendations everyone can see; visitors' own copies stay local until approved
+let live11=[]
+const on11=/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(shared.url)&&/^sb_publishable_/.test(shared.key)
+const base11=()=>[...seed11,...live11.filter(l=>!seed11.some(s=>s.id===l.id))]
+const all11=()=>{const b=base11();return [...mine11.filter(m=>!b.some(x=>x.id===m.id)),...b]}
+const said11=c=>{const l=live11.find(x=>x.id===c.id)?.x||[],k=q=>q.q+'|'+q.by,own=[...(mine11.find(x=>x.id===c.id)?.x||[]),...(praise11[c.id]||[])];return [...l,...(l===c.x?[]:c.x||[]),...own].filter((q,i,a)=>a.findIndex(z=>k(z)===k(q)&&String(z.g)===String(q.g))===i)}
+async function api11(path,body){
+ const res=await fetch(shared.url+'/rest/v1/'+path,{method:body?'POST':'GET',headers:{apikey:shared.key,...(body?{'Content-Type':'application/json',Prefer:'return=minimal'}:{})},body:body&&JSON.stringify(body),signal:AbortSignal.timeout(12000)})
+ if(!res.ok)throw Object.assign(new Error('shared list: '+res.status),{status:res.status});return body?null:res.json()
+}
+async function load11(){
+ if(!on11)return
+ try{const by=new Map;for(const o of await api11('recommendations?select=person,name,category,province,phone,whatsapp,other,praise,tags,by_name,created_at&order=id.asc&limit=1000')){
+   const c=clean11({id:o.person,c:o.category,i:o.province,n:o.name,p:o.phone,wa:o.whatsapp,o:o.other,x:[{q:o.praise,by:o.by_name,g:o.tags,d:String(o.created_at).slice(0,10)}]});if(!c)continue
+   if(by.has(c.id))by.get(c.id).x.push(...c.x);else by.set(c.id,{...c,l:1})}
+  live11=[...by.values()];draw11()}catch(e){console.warn(e.message)}
+}
+// send one recommendation for review
+const post11=(c,x)=>api11('recommendations',{person:c.id.toLowerCase(),name:c.n,category:c.c,province:c.i,phone:c.p||'',whatsapp:c.wa||'',other:c.o||(c.p||c.wa?'':c.u||c.e||''),praise:x.q,tags:x.g,by_name:x.by,consent:true})
 const day11=d=>d?+d.slice(8)+' '+lo9(months9[+d.slice(5,7)-1])+' '+d.slice(0,4):''
+load11()
 function count11(i){return all11().filter(c=>c.i===i).length}
+// picture on each card: what you actually do there. Visitors' own entries get the picture of their type.
+const kind17={drive:['car','#f8d9bd'],guide:['trek','#cfe6cf'],stay:['guest','#d3e1f2'],food:['stew','#f8e6ad'],craft:['craft','#f6d9d9'],help:['info','#dfdcec']}
+const does17={'Style Motorbikes Laos':'moto','Laos Adventure Tours (Lao ADV Tours)':'moto','Keochampa Songthaew Station':'tuk','Tiger Trail':'trek','White Rabbit Travel Laos':'boat','Phou Iu Travel & Ecotourism':'kayak','Discovering Laos':'kayak','The Hiker':'trek','The Gibbon Experience':'tree','Nam Et-Phou Louey National Park':'night','Sousath Travel':'jar','Green Discovery Laos - Thakhek office':'cave','Green Discovery Laos - Vang Vieng office':'kayak','Marvelaos Travel and Tour - Buengva homestay':'home','Elephant Conservation Center':'ele','Ban Lao Meuang Feuang':'guest','Tamarind Restaurant and Cooking School':'pan','Laos Buffalo Dairy':'cow','Bolaven Plateau Coffee Producers Cooperative (CPC)':'coffee','Mystic Mountain Coffee':'coffee','Traditional Arts and Ethnology Centre (TAEC)':'craft','Lao Pottery House':'vase','Nahm Dong Park':'sew','Mulberries Silk Farm':'silk','RDK Group - Docs':'form'}
+const ln17=a=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${a}"/></svg>`,line17={tel:ln17('M6 3h3l2 5-2.500 1.700a11 11 0 0 0 5.800 5.800L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3Z'),chat:ln17('M4 20l1.300-4A8.500 8.500 0 1 1 8.500 19ZM9 10.500h6M9 13.500h4'),mail:ln17('M3 6h18v12H3ZM3.500 6.500 12 13l8.500-6.500'),web:ln17('M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM3 12h18M12 3c3.500 3 3.500 15 0 18M12 3c-3.500 3-3.500 15 0 18'),like:ln17('M12 20S4 15 4 9a4.300 4.300 0 0 1 8-2 4.300 4.300 0 0 1 8 2c0 6-8 11-8 11Z'),send:ln17('M4 12 20 4l-5 16-3.500-6.500ZM11.500 13.500 20 4')}
 function card11(c,gift){
- const own=mine11.some(x=>x.id===c.id),says=said11(c),b=(href,label,cls='')=>`<a class="${cls}" ${/^(tel|mailto)/.test(href)?'':'target="_blank" rel="noopener nofollow"'} href="${esc(href)}">${label}</a>`,url=/^https:\/\/\S+$/.test(c.o||'')?c.o:''
- return `<li class="ct11" id="c-${c.id}"><div><small>${lo9(cats11.find(x=>x[0]===c.c)[1])}, ${c.t?lo9(c.t)+', ':''}${P[c.i][+en]}</small><h3>${esc(c.n)}</h3>${c.w?`<p>${lo9(c.w)}</p>`:''}
+ const own=mine11.some(x=>x.id===c.id),says=said11(c),k=kind17[c.c],url=/^https:\/\/\S+$/.test(c.o||'')?c.o:'',wa='https://wa.me/'+(c.wa||'').replace(/\D/g,'')
+ const b=(href,ic,label,cls='')=>`<a class="${cls}" ${/^(tel|mailto)/.test(href)?'':'target="_blank" rel="noopener nofollow"'} href="${esc(href)}">${line17[ic]}<span>${label}</span></a>`
+ const from=c.s?`<a target="_blank" rel="noopener" href="${esc(c.s)}">${c.of?t('ເບີຈາກເວັບທ່ອງທ່ຽວທາງການ','Number from the official tourism site'):t('ເບີຈາກເວັບຂອງເຂົາ','Number from their own site')}</a>${c.y?t('. ໜ້ານັ້ນລົງປີ '+c.y+', ໂທຖາມກ່ອນໄປ','. That page is from '+c.y+', so call before you go'):''}`:c.l?t('ນັກທ່ອງທ່ຽວແນະນຳ. ທີມງານອ່ານກ່ອນຂຶ້ນເວັບ ແຕ່ບໍ່ໄດ້ໃຊ້ບໍລິການເອງ.','Recommended by a traveller. Our team read it first but has not used the service.'):gift?t('ໝູ່ສົ່ງມາໃຫ້. ເຮົາຍັງບໍ່ໄດ້ກວດເບີນີ້.','Sent by a friend. We have not checked this contact.'):on11?c.w8?t('ລໍຖ້າທີມງານກວດ. ຕອນນີ້ມີແຕ່ເຈົ້າທີ່ເຫັນ.','Waiting for our team to check it. Only you can see it for now.'):t('ຢູ່ໃນເຄື່ອງຂອງເຈົ້າ, ຍັງບໍ່ໄດ້ສົ່ງຂຶ້ນເວັບ.','On your device, not sent to the site.'):t('ຢູ່ໃນເຄື່ອງຂອງເຈົ້າ. ກົດສົ່ງໃຫ້ໝູ່ເພື່ອບອກຕໍ່.','Kept on your device. Send it to a friend to pass it on.')
+ return `<li class="nc17" id="c-${c.id}" style="--k:${k[1]}"><div class="hd17"><div><small>${c.t?lo9(c.t)+', ':''}${P[c.i][+en]}</small><h3>${esc(c.n)}</h3>${c.w?`<p>${lo9(c.w)}</p>`:''}</div>${pic16(does17[c.n]||k[0])}</div>
 ${says.map(q=>`<blockquote>${q.q?`<p>“${esc(q.q)}”</p>`:''}${q.g.length?`<span class="tg11">${q.g.map(x=>`<i>${lo9(tags11[x])}</i>`).join('')}</span>`:''}<small>${esc(q.by||t('ນັກທ່ອງທ່ຽວ','A traveller'))}${q.d?', '+day11(q.d):''}</small></blockquote>`).join('')}
-${says.length?'':`<p class="nil11">${t('ຍັງບໍ່ມີໃຜຍ້ອງ. ເຄີຍໃຊ້ບໍລິການບໍ? ເລົ່າໃຫ້ໝູ່ຟັງແດ່.','No praise yet. Used them before? Tell your friends.')}</p>`}
-<small class="from11">${c.s?t('ເບີຈາກ','Contact from')+` <a target="_blank" rel="noopener" href="${esc(c.s)}">${c.of?t('ເວັບທ່ອງທ່ຽວທາງການ','the official tourism site'):t('ເວັບຂອງເຂົາ','their own site')}</a>, ${t('ອ່ານ 31 ທັນວາ 2026','read 31 Dec 2026')}${c.y?'. '+t('ໜ້ານັ້ນລົງປີ '+c.y+', ໂທຖາມກ່ອນໄປ','That page is dated '+c.y+', so call before you go'):''}`:gift?t('ໝູ່ສົ່ງມາໃຫ້. ເຮົາຍັງບໍ່ໄດ້ກວດເບີນີ້.','Sent by a friend. We have not checked this contact.'):t('ຢູ່ໃນເຄື່ອງຂອງເຈົ້າ. ກົດສົ່ງໃຫ້ໝູ່ເພື່ອບອກຕໍ່.','Kept on your device. Send it to a friend to pass it on.')}</small></div>
-<div class="go11">${c.p?b('tel:'+tel11(c.p),t('ໂທ ','Call ')+esc(c.p),'call11'):''}${c.wa?b('https://wa.me/'+c.wa.replace(/\D/g,''),'WhatsApp'):''}${c.e?b('mailto:'+c.e,t('ສົ່ງອີເມວ','Email')):''}${c.u?b(c.u,t('ເປີດເວັບ','Website')):''}${url?b(url,t('ເປີດລິ້ງ','Open link')):c.o?`<span>${esc(c.o)}</span>`:''}
-<div>${gift?`<button class="btn" onclick="keep11()">${t('ເກັບໄວ້','Keep it')}</button>`:`<button onclick="praise11f('${c.id}')">${t('ຂ້ອຍກໍແນະນຳ','I recommend them too')}</button><button onclick="send11('${c.id}')">${t('ສົ່ງໃຫ້ໝູ່','Send to a friend')}</button>${own?`<button onclick="drop11('${c.id}')">${t('ລຶບ','Delete')}</button>`:''}`}</div></div></li>`
+<div class="go17">${c.p?b('tel:'+tel11(c.p),'tel',`<small>${t('ໂທ','Call')}</small> ${esc(c.p)}`,'call17'):c.wa?b(wa,'chat',`<small>WhatsApp</small> ${esc(c.wa)}`,'call17'):''}${c.wa&&c.p?b(wa,'chat','WhatsApp'):''}${c.e?b('mailto:'+c.e,'mail',t('ອີເມວ','Email')):''}${c.u?b(c.u,'web',t('ເວັບ','Website')):''}${url?b(url,'web',t('ເປີດລິ້ງ','Open link')):c.o?`<em>${esc(c.o)}</em>`:''}</div>
+<div class="ft17">${gift?`<button class="btn" onclick="keep11()">${t('ເກັບໄວ້','Keep it')}</button>`:`<button onclick="praise11f('${c.id}')">${line17.like}${says.length?t('ຂ້ອຍກໍມັກ','I liked them too'):t('ຍ້ອງເປັນຄົນທຳອິດ','Be the first to praise')}</button><button onclick="send11('${c.id}')">${line17.send}${t('ສົ່ງໃຫ້ໝູ່','Send to a friend')}</button>${own?`<button onclick="drop11('${c.id}')">${t('ລຶບ','Delete')}</button>`:on11?`<button onclick="report11('${c.id}')">${t('ແຈ້ງບັນຫາ','Report')}</button>`:''}`}</div><small class="from17">${from}</small></li>`
+}
+function pick17(k,top){
+ cat11=k;draw11();const e=$('#contacts')
+ if(top)e.querySelector('.cl17')?.scrollIntoView({block:'start'})
+ e.querySelector(`[data-k="${k}"]`)?.focus({preventScroll:true})
 }
 function draw11(){
  if(!$('#contacts'))return
- const hit=all11().filter(c=>(cat11==='all'||(cat11==='mine'?mine11.includes(c)||praise11[c.id]:c.c===cat11))&&(prov11<0||c.i===prov11)).sort((a,b)=>said11(b).length-said11(a).length)
- $('#contacts').innerHTML=(gift11?`<div class="gift11"><h2>${t('ໝູ່ແນະນຳຄົນນີ້ໃຫ້ເຈົ້າ','A friend recommends this person')}</h2><ul>${card11(gift11,true)}</ul></div>`:'')+
-`<div class="pick9"><select aria-label="${t('ເລືອກແຂວງ','Province')}" onchange="prov11=+this.value;draw11()"><option value="-1">${t('ທຸກແຂວງ','All provinces')}</option>${P.map((p,i)=>count11(i)?`<option value="${i}" ${prov11===i?'selected':''}>${p[+en]} (${count11(i)})</option>`:'').join('')}</select>${[['all',['ທັງໝົດ','All']],...cats11,['mine',['ຂອງຂ້ອຍ','Mine']]].map(([k,n])=>`<button class="gbtn" aria-pressed="${cat11===k}" onclick="cat11='${k}';draw11()">${lo9(n)}</button>`).join('')}</div>
-<ul class="cl11">${hit.map(c=>card11(c)).join('')||`<li class="none9">${cat11==='mine'?t('ເຈົ້າຍັງບໍ່ໄດ້ແນະນຳໃຜ. ນຶກເຖິງຄົນຂັບ ຫຼື ໄກ້ທີ່ເຈົ້າມັກແມ້.','You have not recommended anyone yet. Think of a driver or guide you liked.'):t('ບ່ອນນີ້ຍັງຫວ່າງ. ຮູ້ຈັກໃຜດີບໍ?','Nobody here yet. Know someone good?')} <button class="more9" onclick="recommend11()">${t('ແນະນຳຄົນທຳອິດ','Add the first one')}</button></li>`}</ul>`
+ const here=all11().filter(c=>prov11<0||c.i===prov11),mine=c=>mine11.includes(c)||praise11[c.id],of=k=>k==='all'?here:here.filter(c=>k==='mine'?mine(c):c.c===k),sort=l=>[...l].sort((a,b)=>said11(b).length-said11(a).length)
+ const chip=(k,a)=>`<button class="gbtn" data-k="${k}" aria-pressed="${cat11===k}" onclick="pick17('${k}')">${a} ${of(k).length||''}</button>`,list=l=>`<ul class="cl17">${l.map(c=>card11(c)).join('')}</ul>`
+ const groups=cat11==='all'?cats11.map(x=>[x,sort(of(x[0]))]).filter(g=>g[1].length):[],hit=sort(of(cat11))
+ $('#contacts').innerHTML=(gift11?`<div class="gift11"><h2>${t('ໝູ່ແນະນຳຄົນນີ້ໃຫ້ເຈົ້າ','A friend recommends this person')}</h2><ul class="cl17">${card11(gift11,true)}</ul></div>`:'')+
+`<h2 class="big15">${t('ຊອກຫາໃຜຢູ່?','Who do you need?')}</h2><div class="who17">${cats11.map(([k,n])=>`<button data-k="${k}" aria-pressed="${cat11===k}" style="--k:${kind17[k][1]}" onclick="pick17(cat11==='${k}'?'all':'${k}')">${pic16(kind17[k][0])}<b>${lo9(n)}</b><small>${of(k).length?t(of(k).length+' ບ່ອນ',of(k).length+(of(k).length===1?' place':' places')):t('ຍັງຫວ່າງ','None yet')}</small></button>`).join('')}</div>
+<div class="pick9 at17"><select aria-label="${t('ເລືອກແຂວງ','Province')}" onchange="prov11=+this.value;draw11()"><option value="-1">${t('ທຸກແຂວງ','All provinces')}</option>${P.map((p,i)=>count11(i)||prov11===i?`<option value="${i}" ${prov11===i?'selected':''}>${p[+en]} (${count11(i)})</option>`:'').join('')}</select>${chip('all',t('ທັງໝົດ','All'))}${chip('mine',t('ຂອງຂ້ອຍ','Mine'))}</div>
+${hit.some(c=>c.s)?`<p class="note17">${t('ເຮົາອ່ານເບີຈາກເວັບຂອງແຕ່ລະບ່ອນ ຫຼື ເວັບທ່ອງທ່ຽວທາງການ ວັນທີ 31 ທັນວາ 2026. ເຮົາຍັງບໍ່ໄດ້ໃຊ້ບໍລິການເອງ.','We read these numbers on each place’s own site or the official tourism site on 31 December 2026. We have not used the services ourselves.')}</p>`:''}
+${groups.length?groups.map(([[k,n],l])=>`<section class="grp17"><h2>${lo9(n)}</h2>${list(prov11<0&&l.length>5?l.slice(0,4):l)}${prov11<0&&l.length>5?`<button class="all17" style="--k:${kind17[k][1]}" onclick="pick17('${k}',1)">${t('ເບິ່ງອີກ '+(l.length-4)+' ບ່ອນ','See '+(l.length-4)+' more')}</button>`:''}</section>`).join(''):hit.length?list(hit):`<div class="nil17">${pic16('pass')}<p>${cat11==='mine'?t('ເຈົ້າຍັງບໍ່ໄດ້ແນະນຳໃຜ. ນຶກເຖິງຄົນຂັບ ຫຼື ໄກ້ທີ່ເຈົ້າມັກແມ້.','You have not recommended anyone yet. Think of a driver or guide you liked.'):t('ບ່ອນນີ້ຍັງຫວ່າງ. ຮູ້ຈັກໃຜດີບໍ?','Nobody here yet. Know someone good?')}</p><button class="btn" onclick="recommend11()">${t('ແນະນຳຄົນທຳອິດ','Add the first one')}</button></div>`}`
 }
 function drawHow11(){
  if(!$('#how'))return
- $('#how').innerHTML=`<div class="two10"><div><h2>${t('ບອກຕໍ່ແນວໃດ','How passing it on works')}</h2><ol class="st11"><li>${t('ພົບຄົນດີ? ກົດ “ແນະນຳຄົນດີ” ແລ້ວເລົ່າວ່າເຂົາດີແນວໃດ.','Met someone good? Tap “Recommend someone” and say what they did well.')}</li><li>${t('ຂໍອະນຸຍາດເຂົາກ່ອນ ແລ້ວໃສ່ເບີ ຫຼື WhatsApp.','Ask them first, then add their phone or WhatsApp.')}</li><li>${t('ກົດ “ສົ່ງໃຫ້ໝູ່”. ໝູ່ເປີດລິ້ງແລ້ວຍ້ອງຕື່ມ ແລະ ສົ່ງຕໍ່ໄດ້ອີກ.','Tap “Send to a friend”. They can add their own praise and pass it on again.')}</li></ol></div>
-<div><h2>${t('ກ່ອນຕົກລົງກັນ','Before you book')}</h2>${list10([['ຖາມລາຄາລວມ, ເວລາ ແລະ ບ່ອນຮັບ ໃຫ້ຈະແຈ້ງໃນຂໍ້ຄວາມ.','Agree the full price, time and pick-up point in writing.'],['ຢ່າໂອນເງິນເຕັມຈຳນວນກ່ອນພົບກັນ.','Do not send the full amount before you meet.'],['ຂໍເບິ່ງລົດ ແລະ ໝວກກັນກະທົບກ່ອນອອກທາງ.','Look at the vehicle and helmets before you set off.'],['painamlao ບໍ່ໄດ້ຄ່ານາຍໜ້າ ແລະ ບໍ່ໄດ້ທົດລອງທຸກຮ້ານ. ເບີອາດປ່ຽນໄດ້.','painamlao earns no commission and has not tried every service. Contacts can change.']])}</div></div>`
+ const step=[['hello',['ພົບຄົນດີ','Meet someone good'],['ກົດ “ແນະນຳຄົນດີ” ແລ້ວເລົ່າວ່າເຂົາດີແນວໃດ.','Tap “Recommend someone” and say what they did well.']],['card',['ຂໍເບີເຂົາ','Ask for their number'],['ຂໍອະນຸຍາດເຂົາກ່ອນ ແລ້ວໃສ່ເບີ ຫຼື WhatsApp.','Ask them first, then add their phone or WhatsApp.']],['pass',['ສົ່ງໃຫ້ໝູ່','Send it to a friend'],['ໝູ່ເປີດລິ້ງແລ້ວຍ້ອງຕື່ມ ແລະ ສົ່ງຕໍ່ໄດ້ອີກ.','They open the link, add their own praise and pass it on again.']]]
+ const tip=[['money',['ຕົກລົງລາຄາກ່ອນ','Agree the price first'],['ຖາມລາຄາລວມ, ເວລາ ແລະ ບ່ອນຮັບ ໃຫ້ຈະແຈ້ງໃນຂໍ້ຄວາມ.','Get the full price, time and pick-up point in writing.']],['safe',['ຢ່າໂອນເງິນໝົດກ່ອນ','Do not pay it all up front'],['ພົບກັນກ່ອນ ແລ້ວຈຶ່ງຈ່າຍເຕັມຈຳນວນ.','Meet first, then pay the full amount.']],['moto',['ເບິ່ງລົດກ່ອນ','Check the vehicle'],['ຂໍເບິ່ງລົດ ແລະ ໝວກກັນກະທົບກ່ອນອອກທາງ.','Look at the vehicle and helmets before you set off.']]]
+ $('#how').innerHTML=`<h2 class="big15">${t('ບອກຕໍ່ແນວໃດ','How passing it on works')}</h2><ol class="how17">${step.map(([k,a,b],j)=>`<li>${pic16(k,'c'+[0,1,3][j])}<b>${lo9(a)}</b><p>${lo9(b)}</p></li>`).join('')}</ol>
+<h2 class="big15">${t('ກ່ອນຕົກລົງກັນ','Before you book')}</h2><ul class="tip15">${tip.map(([k,a,b])=>`<li>${pic16(k)}<p><b>${lo9(a)}</b>${lo9(b)}</p></li>`).join('')}</ul><p class="note17">${t('painamlao ບໍ່ໄດ້ຄ່ານາຍໜ້າ ແລະ ບໍ່ໄດ້ທົດລອງທຸກຮ້ານ. ເບີອາດປ່ຽນໄດ້.','painamlao earns no commission and has not tried every service. Contacts can change.')}</p>`
 }
 const tagPick11=()=>`<fieldset class="tp11"><legend>${t('ດີແນວໃດ? ເລືອກໄດ້ຫຼາຍຂໍ້','What was good? Pick any')}</legend>${tags11.map((x,k)=>`<label><input type="checkbox" name="g" value="${k}"><span>${lo9(x)}</span></label>`).join('')}</fieldset>`
 const field11=(name,label,attr='')=>`<label class="f11"><span>${label}</span><input name="${name}" ${attr}></label>`
 function recommend11(i=prov11>=0?prov11:cur){
- modal(t('ແນະນຳຄົນດີ','Recommend someone'),`<form id="rec11"><p class="muted">${t('ເລົ່າສັ້ນໆກໍພໍ. ບັນທຶກໃນເຄື່ອງນີ້ກ່ອນ ແລ້ວເຈົ້າຈຶ່ງກົດສົ່ງໃຫ້ໝູ່.','A few words are enough. It is saved on this device first, then you choose who to send it to.')}</p>
-<div class="composer"><select name="c" aria-label="${t('ປະເພດ','Type')}">${cats11.map(([k,n])=>`<option value="${k}">${lo9(n)}</option>`).join('')}</select><select name="i" aria-label="${t('ແຂວງ','Province')}">${P.map((p,j)=>`<option value="${j}" ${j===i?'selected':''}>${p[+en]}</option>`).join('')}</select></div>
+ modal(t('ແນະນຳຄົນດີ','Recommend someone'),`<form id="rec11"><p class="muted">${on11?t('ເລົ່າສັ້ນໆກໍພໍ. ທີມງານຈະອ່ານກ່ອນ ແລ້ວທຸກຄົນຈຶ່ງເຫັນ.','A few words are enough. Our team reads it first, then everyone can see it.'):t('ເລົ່າສັ້ນໆກໍພໍ. ບັນທຶກໃນເຄື່ອງນີ້ກ່ອນ ແລ້ວເຈົ້າຈຶ່ງກົດສົ່ງໃຫ້ໝູ່.','A few words are enough. It is saved on this device first, then you choose who to send it to.')}</p>
+<fieldset class="ty17"><legend>${t('ເຂົາເຮັດຫຍັງ?','What do they do?')}</legend>${cats11.map(([k,n],j)=>`<label style="--k:${kind17[k][1]}"><input type="radio" name="c" value="${k}" ${(kind17[cat11]?cat11===k:!j)?'checked':''}><span>${pic16(kind17[k][0])}${lo9(n)}</span></label>`).join('')}</fieldset><div class="composer"><select name="i" aria-label="${t('ແຂວງ','Province')}">${P.map((p,j)=>`<option value="${j}" ${j===i?'selected':''}>${p[+en]}</option>`).join('')}</select></div>
 ${field11('n',t('ຊື່ຄົນ ຫຼື ຮ້ານ','Name of the person or shop'),'required maxlength="80"')}
 <label class="f11"><span>${t('ເຈົ້າມັກຫຍັງ?','What did you like?')}</span><textarea name="q" rows="3" maxlength="400" placeholder="${t('ຕົວຢ່າງ: ຂັບຊ້າ, ມາຮັບຕົງເວລາ, ບອກລາຄາກ່ອນ','For example: drove calmly, came on time, told us the price first')}"></textarea></label>${tagPick11()}
 ${field11('p',t('ເບີໂທ','Phone'),'type="tel" maxlength="30" placeholder="+856 20 …"')}${field11('wa','WhatsApp','type="tel" maxlength="30" placeholder="+856 20 …"')}${field11('o',t('Facebook, LINE ຫຼື ລິ້ງອື່ນ','Facebook, LINE or another link'),'maxlength="160"')}${field11('by',t('ຊື່ຫຼິ້ນຂອງເຈົ້າ (ບໍ່ໃສ່ກໍໄດ້)','Your first name (optional)'),'maxlength="40"')}
-<label class="ok11"><input type="checkbox" name="ok"><span>${t('ເຈົ້າຂອງເບີຕົກລົງໃຫ້ແບ່ງປັນແລ້ວ','They agreed to have this contact shared')}</span></label>
-<div class="problem" role="alert"></div><button class="btn">${t('ບັນທຶກຄຳແນະນຳ','Save recommendation')}</button></form>`)
+<label class="ok11"><input type="checkbox" name="ok"><span>${on11?t('ເຈົ້າຂອງເບີຕົກລົງໃຫ້ລົງໃນເວັບສາທາລະນະແລ້ວ','They agreed to have this contact on a public website'):t('ເຈົ້າຂອງເບີຕົກລົງໃຫ້ແບ່ງປັນແລ້ວ','They agreed to have this contact shared')}</span></label>
+<input class="hp11" name="site" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="problem" role="alert"></div><button class="btn">${on11?t('ສົ່ງຄຳແນະນຳ','Send recommendation'):t('ບັນທຶກຄຳແນະນຳ','Save recommendation')}</button></form>`)
  $('#rec11').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),err=x=>{$('.problem').textContent=x},v=k=>(f.get(k)||'').trim()
   if(!v('p')&&!v('wa')&&!v('o'))return err(t('ໃສ່ຊ່ອງທາງຕິດຕໍ່ຢ່າງໜ້ອຍໜຶ່ງຢ່າງ ໝູ່ຈຶ່ງຕິດຕໍ່ໄດ້.','Add at least one way to reach them.'))
   if([v('p'),v('wa')].some(x=>x&&x.replace(/\D/g,'').length<7))return err(t('ເບີນີ້ສັ້ນເກີນໄປ. ກວດອີກເທື່ອໜຶ່ງເດີ້.','That number looks too short. Please check it.'))
@@ -93,16 +126,29 @@ ${field11('p',t('ເບີໂທ','Phone'),'type="tel" maxlength="30" placeholde
   if(!f.get('ok'))return err(t('ຖາມເຈົ້າຂອງເບີກ່ອນ ແລ້ວຕິກຊ່ອງນີ້.','Ask them first, then tick the box.'))
   const c=clean11({id:'u'+Date.now().toString(36),c:v('c'),i:v('i'),n:v('n'),p:v('p'),wa:v('wa'),o:v('o'),x:[{q:v('q'),by:v('by'),d:today9,g:f.getAll('g').map(Number)}]})
   if(!c)return err(t('ກວດຊື່ ແລະ ເບີອີກເທື່ອໜຶ່ງເດີ້.','Please check the name and contact.'))
-  save11([c,...mine11],praise11,err)&&done11(c)}
+  share11(e.target,c,c.x[0],()=>save11([c,...mine11],praise11,err),err)}
+}
+// honeypot field "site" stays empty for people; a filled one is dropped quietly
+async function share11(form,c,x,keep,err){
+ if(form.site?.value)return done11(c)
+ if(!on11)return keep()&&done11(c)
+ const b=form.querySelector('.btn'),was=b.textContent;b.disabled=true;b.textContent=t('ກຳລັງສົ່ງ…','Sending…')
+ try{await post11(c,x);c.w8=1;keep();done11(c,true)}catch(e){b.disabled=false;b.textContent=was;err(e.status===429?t('ຕອນນີ້ມີຄົນສົ່ງຫຼາຍ. ລອງອີກໃນ 10 ນາທີເດີ້.','Lots of people are sending right now. Please try again in 10 minutes.'):t('ສົ່ງບໍ່ໄດ້. ກວດອິນເຕີເນັດແລ້ວລອງອີກເທື່ອໜຶ່ງ. ສິ່ງທີ່ຂຽນຍັງຢູ່.','Could not send. Check your internet and try again. What you wrote is still here.'))}
+}
+function report11(id){
+ const c=all11().find(x=>x.id===id)
+ modal(t('ມີຫຍັງບໍ່ຖືກກັບ ','What is wrong with ')+esc(c.n)+'?',`<form id="rep11"><fieldset class="tp11 one11">${[['wrong',t('ເບີຜິດ ຫຼື ໂທບໍ່ຕິດ','Wrong or dead number')],['remove',t('ນີ້ແມ່ນເບີຂອງຂ້ອຍ, ຂໍໃຫ້ລຶບອອກ','This is my number, please remove it')],['bad',t('ມີບັນຫາກັບບໍລິການ','Bad experience')]].map(([k,a],j)=>`<label><input type="radio" name="reason" value="${k}" ${j?'':'checked'}><span>${a}</span></label>`).join('')}</fieldset><label class="f11"><span>${t('ເລົ່າຕື່ມ (ບໍ່ໃສ່ກໍໄດ້)','Anything to add? (optional)')}</span><textarea name="note" rows="2" maxlength="300"></textarea></label><div class="problem" role="alert"></div><button class="btn">${t('ສົ່ງໃຫ້ທີມງານ','Send to our team')}</button></form>`)
+ $('#rep11').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),b=e.target.querySelector('.btn');b.disabled=true
+  try{await api11('reports',{person:id.toLowerCase(),reason:f.get('reason'),note:(f.get('note')||'').trim()});modal(t('ຂອບໃຈທີ່ບອກເຮົາ','Thanks for telling us'),`<p>${t('ທີມງານຈະກວດໃຫ້.','Our team will take a look.')}</p>`)}catch{b.disabled=false;$('.problem').textContent=t('ສົ່ງບໍ່ໄດ້. ລອງອີກເທື່ອໜຶ່ງເດີ້.','Could not send. Please try again.')}}
 }
 function save11(m,p,err=()=>{}){try{store4('contacts',m);store4('praise',p);mine11=m;praise11=p;draw11();return true}catch{err(t('ບັນທຶກບໍ່ໄດ້. ບຣາວເຊີອາດບໍ່ມີບ່ອນເກັບ.','Could not save. Your browser storage may be full.'));return false}}
-function done11(c){cat11='all';prov11=-1;draw11();modal(t('ຂອບໃຈ! ບັນທຶກແລ້ວ','Thank you! Saved'),`<p>${t('ຢາກໃຫ້ໝູ່ເຫັນ','Want a friend to see')} ${esc(c.n)}? ${t('ສົ່ງລິ້ງຜ່ານ WhatsApp ຫຼື Facebook ໄດ້ເລີຍ.','Send the link by WhatsApp or Facebook.')}</p><button class="btn" onclick="send11('${c.id}')">${t('ສົ່ງໃຫ້ໝູ່','Send to a friend')}</button>`)}
+function done11(c,sent){cat11='all';prov11=-1;draw11();modal(sent?t('ຂອບໃຈ! ສົ່ງແລ້ວ','Thank you! Sent'):t('ຂອບໃຈ! ບັນທຶກແລ້ວ','Thank you! Saved'),`<p>${sent?t('ທີມງານຈະອ່ານກ່ອນ ແລ້ວທຸກຄົນຈຶ່ງເຫັນ. ','Our team reads it first, then everyone can see it. '):''}${t('ຢາກໃຫ້ໝູ່ເຫັນ','Want a friend to see')} ${esc(c.n)}? ${t('ສົ່ງລິ້ງຜ່ານ WhatsApp ຫຼື Facebook ໄດ້ເລີຍ.','Send the link by WhatsApp or Facebook.')}</p><button class="btn" onclick="send11('${c.id}')">${t('ສົ່ງໃຫ້ໝູ່','Send to a friend')}</button>`)}
 function praise11f(id){
  const c=all11().find(x=>x.id===id)
- modal(t('ເຈົ້າມັກຫຍັງກ່ຽວກັບ ','What did you like about ')+esc(c.n)+'?',`<form id="pra11"><label class="f11"><span>${t('ເລົ່າໃຫ້ຟັງແດ່','Tell us')}</span><textarea name="q" rows="3" maxlength="400"></textarea></label>${tagPick11()}${field11('by',t('ຊື່ຫຼິ້ນຂອງເຈົ້າ (ບໍ່ໃສ່ກໍໄດ້)','Your first name (optional)'),'maxlength="40"')}<div class="problem" role="alert"></div><button class="btn">${t('ບັນທຶກຄຳແນະນຳ','Save recommendation')}</button></form>`)
+ modal(t('ເຈົ້າມັກຫຍັງກ່ຽວກັບ ','What did you like about ')+esc(c.n)+'?',`<form id="pra11"><label class="f11"><span>${t('ເລົ່າໃຫ້ຟັງແດ່','Tell us')}</span><textarea name="q" rows="3" maxlength="400"></textarea></label>${tagPick11()}${field11('by',t('ຊື່ຫຼິ້ນຂອງເຈົ້າ (ບໍ່ໃສ່ກໍໄດ້)','Your first name (optional)'),'maxlength="40"')}<input class="hp11" name="site" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="problem" role="alert"></div><button class="btn">${on11?t('ສົ່ງຄຳແນະນຳ','Send recommendation'):t('ບັນທຶກຄຳແນະນຳ','Save recommendation')}</button></form>`)
  $('#pra11').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),q=(f.get('q')||'').trim(),g=f.getAll('g').map(Number),err=x=>{$('.problem').textContent=x}
   if(!q&&!g.length)return err(t('ບອກໜ້ອຍໜຶ່ງວ່າເຂົາດີແນວໃດ ຫຼື ເລືອກປ້າຍຂ້າງເທິງ.','Say what was good, or pick one of the tags.'))
-  save11(mine11,{...praise11,[id]:[...(praise11[id]||[]),{q,g,by:(f.get('by')||'').trim(),d:today9}].slice(-8)},err)&&done11(c)}
+  const x={q,g,by:(f.get('by')||'').trim(),d:today9};share11(e.target,{...c},x,()=>save11(mine11,{...praise11,[id]:[...(praise11[id]||[]),x].slice(-8)},err),err)}
 }
 async function send11(id){
  const c=all11().find(x=>x.id===id),{c:k,i,n,p,wa,o}=c,x=said11(c),base=new URL('contacts.html',location.href)
@@ -118,5 +164,5 @@ function drop11(id){modal(t('ລຶບຄຳແນະນຳນີ້ບໍ?','De
 function hash11(){
  const h=location.hash
  if(h.startsWith('#r=')){gift11=open11(h.slice(3));draw11();if(!gift11)modal(t('ເປີດລິ້ງນີ້ບໍ່ໄດ້','This link does not work'),`<p>${t('ລິ້ງອາດຂາດໄປບາງສ່ວນ. ລອງຂໍໃຫ້ໝູ່ສົ່ງໃໝ່.','Part of it may be missing. Ask your friend to send it again.')}</p>`)}
- else if(/^#c=[\w-]+$/.test(h)){const e=document.getElementById('c-'+h.slice(3));e?.classList.add('lit11');e?.scrollIntoView({block:'center'})}
+ else if(/^#c=[\w-]+$/.test(h)){const c=all11().find(x=>x.id===h.slice(3));if(c){cat11=c.c;prov11=-1;draw11()}const e=document.getElementById('c-'+h.slice(3));e?.classList.add('lit11');e?.scrollIntoView({block:'center'})}
 }

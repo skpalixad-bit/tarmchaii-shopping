@@ -39,18 +39,20 @@ for(let j=0,n=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const a=j*nx+i;idx.set([a,a+n
 const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(pos,3));geo.setAttribute('uv',new T.BufferAttribute(uvs,2));geo.setAttribute('aId',new T.BufferAttribute(ids,1));geo.setIndex(new T.BufferAttribute(idx,1))
 colour.colorSpace=T.SRGBColorSpace;colour.anisotropy=min(8,R.capabilities.getMaxAnisotropy())
 const map=new T.DataTexture(new Uint8Array(ip.d.buffer),ip.w,ip.h,T.RGBAFormat);map.flipY=false;map.needsUpdate=true
-const lift=new Float32Array(19),U={tC:{value:colour},tI:{value:map},uL:{value:lift},uH:{value:0},uS:{value:0},uD:{value:0},uR:{value:calm?1:0},uT:{value:0},uP:{value:new T.Vector2(1.4/ip.w,1.4/ip.h)}}
+const lift=new Float32Array(19),U={tC:{value:colour},tI:{value:map},uL:{value:lift},uH:{value:new T.Vector2},uK:{value:new T.Vector2},uS:{value:0},uSk:{value:0},uD:{value:0},uR:{value:calm?1:0},uT:{value:0},uP:{value:new T.Vector2(1.4/ip.w,1.4/ip.h)}}
 const relief=new T.Mesh(geo,new T.ShaderMaterial({uniforms:U,transparent:true,vertexShader:`attribute float aId;uniform float uL[19];uniform float uR;varying vec2 v;void main(){v=uv;vec3 p=position;p.y=p.y*uR+uL[int(aId+.5)];gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
-fragmentShader:`uniform sampler2D tC,tI;uniform vec2 uP;uniform float uH,uS,uD,uT;varying vec2 v;
+fragmentShader:`uniform sampler2D tC,tI;uniform vec2 uP;uniform vec2 uH,uK;uniform float uS,uSk,uD,uT;varying vec2 v;
 float cov(float id){float s=0.;for(int x=-1;x<2;x++)for(int y=-1;y<2;y++)s+=step(abs(texture2D(tI,vec2(v.x,1.-v.y)+vec2(x,y)*uP).r*255.-id),.5);return s/9.;}
 void main(){vec3 c=texture2D(tC,v).rgb;vec4 q=texture2D(tI,vec2(v.x,1.-v.y));
  float w=q.g*(.5+.5*sin(v.x*260.+v.y*190.-uT*1.4))*(.5+.5*sin(v.y*310.-v.x*120.+uT*.9));c+=w*vec3(.10,.16,.15);
- float s=uS>.5?cov(uS):0.,h=uH>.5?cov(uH):0.;
+ float cl=sin(v.x*7.+uT*.055+sin(v.y*5.-uT*.03)*1.3)*sin(v.y*8.-uT*.04+sin(v.x*6.)*1.1);c*=1.-.13*smoothstep(.12,.75,cl);c+=vec3(.035,.03,.012)*smoothstep(.1,.8,-cl);
+ float s=0.,h=0.;if(uS>.5)s=cov(uS)*uSk;if(uH.x>.5)h=cov(uH.x)*uK.x;if(uH.y>.5)h=max(h,cov(uH.y)*uK.y);
  c=mix(c,mix(c,vec3(.56,.66,.60),.55),uD*(1.-s)*(1.-h));
  c=mix(c,c*1.28+vec3(.05,.035,.0),max(h,s*.6));
- float eh=smoothstep(.05,.45,h)*(1.-smoothstep(.6,.98,h)),es=smoothstep(.05,.45,s)*(1.-smoothstep(.6,.98,s));
+ float eh=0.,es=0.;if(uH.x>.5){float e=cov(uH.x);eh=smoothstep(.05,.45,e)*(1.-smoothstep(.6,.98,e))*uK.x;}if(uH.y>.5){float e=cov(uH.y);eh=max(eh,smoothstep(.05,.45,e)*(1.-smoothstep(.6,.98,e))*uK.y);}
+ if(uS>.5){float e=cov(uS);es=smoothstep(.05,.45,e)*(1.-smoothstep(.6,.98,e))*uSk;}
  c=mix(c,vec3(1.,.93,.70),eh);c=mix(c,vec3(.80,.17,.03),es);
- vec2 e=min(v,1.-v);float a=smoothstep(0.,.3,e.x)*smoothstep(0.,.2,e.y);gl_FragColor=vec4(c,mix(a*.85,1.,q.b));
+ vec2 e=min(v,1.-v);float a=smoothstep(0.,.42,e.x)*smoothstep(.02,.3,e.y);gl_FragColor=vec4(c,mix(a*.8,1.,q.b));
  #include <colorspace_fragment>
 }`}));S.add(relief)
 
@@ -110,7 +112,7 @@ function mascot(n){
   g.traverse(o=>{const m=o.name.match(/_(head|body|lid|legL|legR|armL|armR)$/);if(m){Q[m[1]]=o;o.userData.r=o.rotation.clone()}
    if(o.isMesh){if(!/gloss|scale/.test(o.material.name))o.material.clearcoat=0;if(o.material.metalness>.5&&o.material.metalness<.6){o.material.metalness=.28;o.material.roughness=.3}
     const key=o.parent.name.endsWith('_head')||o.parent.parent?.name.endsWith('_head')?n+'_head':n;if(SOFT[key]&&new RegExp(SOFT[key][0]).test(o.material.name)){o.material=soften(o.material.clone(),key,V);o.frustumCulled=false}}})
-  root.add(g);const s=shadow(1.3);root.add(s);c.size=.40*3.3/(c.h+.8)*1.18;root.scale.setScalar(c.size);root.visible=false;c.g=g;c.root=root;c.hi=1;S.add(root);return c})
+  root.add(g);const s=shadow(1.3);root.add(s);c.size=.40*3.3/(c.h+.8)*1.18;root.scale.setScalar(c.size);c.g=g;c.root=root;c.hi=1;return R.compileAsync(root,cam,S).then(()=>{root.visible=false;S.add(root);return c})})
 }
 const set=(o,x=0,y=0,z=0)=>{if(o)o.rotation.set(o.userData.r.x+x,o.userData.r.y+y,o.userData.r.z+z)},bump=x=>sin(PI*min(1,max(0,x)))
 function act(n,c,t,dt,G){   // G: 1 while walking or swimming
@@ -130,30 +132,44 @@ function drawPins(){
   b.onmouseenter=b.onfocus=()=>hover(p.i,b);b.onmouseleave=b.onblur=()=>hover(-1);pinBox.append(b);const x=X(p.lon),z=Z(p.lat)+(p.station!=null?0:.2);return {b,i:p.i,v:new T.Vector3(x,ground(x,z)+.03,z)}})
 }
 /* ---------- hover and choose ---------- */
-let hov=-1,sel=-1,seen=false
+let hov=-1,sel=-1,seen=false;const tip={x:0,y:0,X:0,Y:0,k:0}
+function glow(i){if(U.uH.value.x===i+1)return;if(i>=0||U.uH.value.x){U.uH.value.y=U.uH.value.x;U.uK.value.y=U.uK.value.x;U.uH.value.x=i+1;U.uK.value.x=0}}
 function hover(i,el,x,y){
- if(i!==hov){hov=i;U.uH.value=i+1;canvas.style.cursor=i<0?'grab':'pointer';if(i>=0){card.innerHTML=hover9(i);if(!seen){seen=true;bubble.classList.add('gone')}pins.forEach(p=>p.b.classList.toggle('near',p.i===i))}else pins.forEach(p=>p.b.classList.remove('near'));card.classList.toggle('on',i>=0&&i!==sel&&!matchMedia('(hover:none)').matches)}
+ if(i!==hov){hov=i;glow(i);canvas.style.cursor=i<0?'grab':'pointer';if(i>=0){card.innerHTML=hover9(i);if(!seen){seen=true;bubble.classList.add('gone')}pins.forEach(p=>p.b.classList.toggle('near',p.i===i))}else pins.forEach(p=>p.b.classList.remove('near'));card.classList.toggle('on',i>=0&&i!==sel&&!matchMedia('(hover:none)').matches)}
  if(i<0)return;const r=land.getBoundingClientRect();if(el){const q=el.getBoundingClientRect();x=q.left+q.width/2;y=q.top}
- x-=r.left;y-=r.top;const w=card.offsetWidth,h=card.offsetHeight,right=land.classList.contains('open')&&!small?r.width-440:r.width;card.style.transform=`translate(${x+24+w>right?x-w-22:x+22}px,${min(r.height-h-12,max(80,y-h/2))}px)`
+ x-=r.left;y-=r.top;const w=card.offsetWidth,h=card.offsetHeight,right=land.classList.contains('open')&&!small?r.width-440:r.width;tip.X=x+26+w>right?x-w-24:x+24;tip.Y=min(r.height-h-12,max(80,y-h/2));if(!tip.k){tip.x=tip.X;tip.y=tip.Y}tip.k=1
 }
 const ray=new T.Raycaster(),m2=new T.Vector2
+const hit=new T.Vector3
 function under(e){   // walk the pointer's ray down to the relief
  const r=canvas.getBoundingClientRect();m2.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(m2,cam);const {origin:o,direction:d}=ray.ray;if(d.y>=0)return -1
- let t=(.62-o.y)/d.y;const end=(-.06-o.y)/d.y,n=110;for(let k=0;k<=n;k++){const s=t+(end-t)*k/n,x=o.x+d.x*s,z=o.z+d.z*s;if(o.y+d.y*s<=ground(x,z)){const [u,v]=uv(x,z);return idAt(u,v)-1}}return -1
+ let t=(.62-o.y)/d.y;const end=(-.06-o.y)/d.y,n=110;for(let k=0;k<=n;k++){const s=t+(end-t)*k/n,x=o.x+d.x*s,z=o.z+d.z*s;if(o.y+d.y*s<=ground(x,z)){hit.set(x,0,z);const [u,v]=uv(x,z);return idAt(u,v)-1}}return -1
 }
 let down
-canvas.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!e.buttons)hover(under(e),null,e.clientX,e.clientY)})
-canvas.addEventListener('pointerleave',()=>hover(-1))
-canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];goal.k=1})
+let mouse=null   // read once a frame, however fast the pointer reports
+canvas.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!e.buttons)mouse=e})
+canvas.addEventListener('pointerleave',()=>{mouse=null;hover(-1)})
+canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];goal.k=1;vel.p.set(0,0,0);vel.t.set(0,0,0)})
+// pinch, on a trackpad or with two fingers; a plain wheel still scrolls the page
+canvas.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();toward(e);zoomTo(zoom*Math.exp(-e.deltaY*.012))},{passive:false})
+const fingers=new Map;let gap=0
+canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')fingers.set(e.pointerId,e)})
+addEventListener('pointermove',e=>{if(!fingers.has(e.pointerId))return;fingers.set(e.pointerId,e);if(fingers.size!==2)return;const [a,b]=[...fingers.values()],g=hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(gap){down=null;toward({clientX:(a.clientX+b.clientX)/2,clientY:(a.clientY+b.clientY)/2});zoomTo(zoom*g/gap)}gap=g})
+for(const k of['pointerup','pointercancel'])addEventListener(k,e=>{fingers.delete(e.pointerId);gap=0})
+canvas.addEventListener('dblclick',e=>{if(sel<0&&under(e)<0){toward(e);zoomTo(zoom>1.2?1:1.8)}})
 canvas.addEventListener('pointerup',e=>{if(!down||hypot(e.clientX-down[0],e.clientY-down[1])>7)return;const i=under(e);if(i>=0)pick(i)})
 
 /* ---------- camera ---------- */
-const goal={p:new T.Vector3,t:new T.Vector3,k:1},off={x:0,y:0,X:0,Y:0};let zoom=1,W=1,H=1
+const goal={p:new T.Vector3,t:new T.Vector3,k:1},vel={p:new T.Vector3,t:new T.Vector3,o:new T.Vector2},focus=new T.Vector3,off={x:0,y:0,X:0,Y:0};let zoom=1,W=1,H=1
+// critically damped spring: starts gently, never overshoots, never stops short
+function spring(a,b,v,time,dt,keys){const w=2/time,x=w*dt,q=1/(1+x+.48*x*x+.235*x*x*x);for(const k of keys){const c=a[k]-b[k],m=(v[k]+w*c)*dt;v[k]=(v[k]-w*m)*q;a[k]=b[k]+(c+m)*q}}
+function toward(e){if(sel<0&&zoom<1.15){under(e);focus.set(min(2.6,max(-2.6,hit.x)),0,min(3,max(-3,hit.z)))}}
+function zoomTo(k){zoom=min(3,max(.85,k));aim()}
 function aim(now){
- const f=Math.tan(cam.fov*rad/2),open=sel>=0&&land.classList.contains('open'),wide=W>=800,L=wide?(open?W*.02:Math.min(390,W*.36)):0,Rr=open&&wide?440:0,B=wide?0:(open?H*.56:190),A=wide?60:150,w=W-L-Rr,h=H-A-B
+ const f=Math.tan(cam.fov*rad/2),open=sel>=0&&land.classList.contains('open'),wide=W>=800,L=wide?(open?W*.02:Math.min(390,W*.36)):0,Rr=open&&wide?440:0,B=wide?(open?0:46):(open?H*.56:190),A=wide?30:150,w=W-L-Rr,h=H-A-B
  let el=(wide?43:52)*rad,az=0,d,t
  if(open){const m=marks9[sel];t=new T.Vector3(X(m[1]),.1,Z(m[0])-.05);el=33*rad;d=2.9/(2*f)*max(H/h*.95,H/w*1.05)/1.0}
- else{t=new T.Vector3(-.05,0,.12);d=max(8.3*sin(el)+.7,0)/(2*f)*H/h;d=max(d,7.9/(2*f)*H/w)*1.04}
+ else{t=new T.Vector3(-.05,0,.12);d=max(8.3*sin(el)+.7,0)/(2*f)*H/h;d=max(d,(wide?8.15:7.9)/(2*f)*H/w)*1.04;if(zoom>1)t.lerp(focus,1-1/zoom)}
  d/=zoom;goal.t.copy(t);goal.p.set(t.x+sin(az)*d*cos(el),t.y+sin(el)*d,t.z+cos(az)*d*cos(el));off.X=-(L-Rr)/2;off.Y=-(A-B)/2
  if(now||calm){cam.position.copy(goal.p);O.target.copy(goal.t);off.x=off.X;off.y=off.Y;goal.k=1;O.update()}else goal.k=0
 }
@@ -161,51 +177,60 @@ function size(){W=land.clientWidth;H=land.clientHeight;R.setSize(W,H,false);cam.
 
 /* ---------- where the mascot stands ---------- */
 let who='boun',hush;const spot={a:new T.Vector3,b:new T.Vector3,k:1,free:true}
+// mascots always stand on Lao soil: nearest spot whose whole footprint is inside the country (or the chosen province)
+const soil=(x,z,i,f)=>{for(let k=0;k<13;k++){const a=k*PI/6,q=k===12?0:f,[u,v]=uv(x+cos(a)*q,z+sin(a)*q),d=idAt(u,v);if(!d||i>=0&&d!==i+1)return false}return true}
+function inside(x,z,i){for(const f of i<0?[.4,.3,.2]:[.22,.14,.08])for(let r=0;r<1.6;r+=.06)for(let k=0,n=r?24:1;k<n;k++){const a=k*PI/12,X=x+cos(a)*r,Z=z+sin(a)*r;if(soil(X,Z,i,f))return [X,Z]}return [x,z]}
 function send(i){
- const swim=layer9==='travel'&&i<0;spot.free=swim;const m=layer9==='places'&&i<0?[15.7,102.6]:marks9[i<0?({places:8,events:next9()[0]?.p??13,people:13}[layer9]??13):i],x=X(m[1])+(i<0?-.62:.36),z=Z(m[0])+(i<0?.5:.34),c=CAST[who]
+ const swim=layer9==='travel'&&i<0;spot.free=swim;const m=i<0?[16.68,105.3]:marks9[i],[x,z]=inside(X(m[1])+(i<0?0:.36),Z(m[0])+(i<0?0:.34),i),c=CAST[who]
  spot.a.copy(c.root?.visible&&!spot.first?c.root.position:new T.Vector3(x,ground(x,z)+1.4,z));spot.b.set(x,ground(x,z),z);spot.k=0;if(c.root)c.hi=1
 }
 async function change(){
  land.dataset.layer=layer9;who=layers9.find(l=>l[0]===layer9)[1];track.visible=train.visible=layer9==='travel';drawPins();bubble.textContent=say9();seen=false
  for(const c of Object.values(CAST))if(c.root)c.root.visible=false;const n=who;try{await mascot(n)}catch(e){console.warn('mascot',n,e);bubble.classList.add('gone');return}
- if(n===who){CAST[n].root.visible=true;if(sel<0)bubble.classList.remove('gone');clearTimeout(hush);if(small)hush=setTimeout(()=>bubble.classList.add('gone'),5000);spot.first=true;send(sel);spot.first=false}
+ if(n===who){CAST[n].root.visible=true;if(sel<0)bubble.classList.remove('gone');clearTimeout(hush);hush=setTimeout(()=>bubble.classList.add('gone'),small?5000:9000);spot.first=true;send(sel);spot.first=false}
 }
 
 /* ---------- loop ---------- */
 let t=0,last=0,on=true;const slow={n:0,t:0};const v3=new T.Vector3
 function frame(now){
  if(!on)return;requestAnimationFrame(frame);const dt=min(.05,(now-last)/1000||0);last=now;t+=dt
- if(U.uR.value<1)U.uR.value=min(1,U.uR.value+dt/1.5);const e=1-(1-U.uR.value)**3,ee=1-Math.exp(-dt*4.2);if(!calm)U.uT.value=t
- for(let i=0;i<19;i++)lift[i]+=((i&&i-1===hov?.045:i&&i-1===sel?.03:0)-lift[i])*min(1,dt*9)
+ if(U.uR.value<1)U.uR.value=min(1,U.uR.value+dt/1.5);const e=1-(1-U.uR.value)**3,ee=1-Math.exp(-dt*4.2),gk=1-Math.exp(-dt*11),K=U.uK.value;if(!calm)U.uT.value=t
+ if(mouse){const m=mouse;mouse=null;hover(under(m),null,m.clientX,m.clientY)}
+ K.x+=((U.uH.value.x?1:0)-K.x)*gk;K.y-=K.y*gk;U.uSk.value+=((sel>=0?1:0)-U.uSk.value)*gk
+ if(tip.k){tip.x+=(tip.X-tip.x)*gk;tip.y+=(tip.Y-tip.y)*gk;card.style.transform=`translate3d(${tip.x}px,${tip.y}px,0)`;if(hov<0)tip.k=max(0,tip.k-dt*5)}
+ for(let i=0;i<19;i++)lift[i]+=((i&&i===U.uH.value.x?.045:i&&i-1===sel?.03:0)-lift[i])*(1-Math.exp(-dt*8))
  U.uD.value+=((sel>=0?1:0)-U.uD.value)*min(1,dt*5)
  for(const g of models){g.position.y=g.userData.y*e+lift[g.userData.p];g.visible=e>.3}
  if(balloon&&!calm)balloon.position.y=2.7+sin(t*.7)*.18
  if(!calm)for(const m of mist)m.position.x=m.userData.x+sin(t*.05+m.userData.i*2)*.5
  {const k=calm?.1:.02+.17*(.5-.5*cos(t*.05)),p=river.getPointAt(k),q=river.getTangentAt(k),dir=sin(t*.05)>=0?1:-1;boat.position.set(p.x,ground(p.x,p.z)+.06+sin(t*1.6)*.003,p.z);boat.rotation.y=Math.atan2(-q.z*dir,q.x*dir)}
  if(train.visible){const k=.5-.5*cos(t*.16),p=rail.fine.getPointAt(k),q=rail.fine.getTangentAt(k);train.position.copy(p);train.lookAt(p.x+q.x,p.y+q.y,p.z+q.z)}
- if(goal.k<1){goal.k=min(1,goal.k+dt*.55);cam.position.lerp(goal.p,ee);O.target.lerp(goal.t,ee)}
- off.x+=(off.X-off.x)*ee;off.y+=(off.Y-off.y)*ee;cam.setViewOffset(W,H,off.x,off.y,W,H);O.update()
+ if(goal.k<1){spring(cam.position,goal.p,vel.p,.62,dt,'xyz');spring(O.target,goal.t,vel.t,.62,dt,'xyz');if(cam.position.distanceTo(goal.p)<.001&&vel.p.length()<.002)goal.k=1}
+ spring(off,{x:off.X,y:off.Y},vel.o,.62,dt,'xy');cam.setViewOffset(W,H,off.x,off.y,W,H);O.update()
  const c=CAST[who];if(c.root?.visible){
   let G=0;const az=O.getAzimuthalAngle()
   if(spot.free){const k=.26+.3*(.5-.5*cos(t*.035)),dir=sin(t*.035)>=0?1:-1,p=river.getPointAt(k),q=river.getTangentAt(k);G=calm?0:1;c.root.position.set(p.x,ground(p.x,p.z)-.03,p.z);c.root.rotation.y=az+(q.x*dir>0?50:-50)*rad}
   else{if(spot.k<1){spot.k=min(1,spot.k+dt*1.25);const k=calm?1:1-(1-spot.k)**2;c.root.position.lerpVectors(spot.a,spot.b,k);c.root.position.y+=bump(k)*(spot.a.distanceTo(spot.b)>.3?.5:.1)*(calm?0:1);G=1-spot.k}c.root.rotation.y=az+c.turn*rad;c.root.position.y=max(c.root.position.y,spot.b.y+(spot.k>=1&&sel>=0?lift[sel+1]:0))}
-  c.near=(c.near??1)+((sel>=0?.5:1)-(c.near??1))*ee;c.root.scale.setScalar(c.size*c.near);act(who,c,t,dt,G);v3.copy(c.root.position);v3.y+=c.h*c.root.scale.y*1.05;v3.project(cam);bubble.style.transform=`translate(${min(W-120,max(110,(v3.x+1)/2*W))}px,${(1-v3.y)/2*H}px) translate(-50%,-100%)`
+  c.near=(c.near??.52)+((sel>=0?.5:.52)-(c.near??.52))*ee;c.root.scale.setScalar(c.size*c.near);act(who,c,t,dt,G);v3.copy(c.root.position).project(cam);const beside=W-(v3.x+1)/2*W>(small?235:290)&&!spot.free&&sel<0;v3.copy(c.root.position);v3.y+=c.h*c.root.scale.y*(beside?.6:1.05);v3.project(cam);bubble.classList.toggle('beside',beside);bubble.style.transform=beside?`translate(${(v3.x+1)/2*W+34}px,${(1-v3.y)/2*H}px) translate(0,-50%)`:`translate(${min(W-120,max(110,(v3.x+1)/2*W))}px,${(1-v3.y)/2*H}px) translate(-50%,-100%)`
  }else bubble.style.transform='translate(-999px,0)'
- for(const p of pins){v3.copy(p.v);v3.y=v3.y*e+lift[p.i+1];v3.project(cam);p.b.style.transform=`translate(${((v3.x+1)/2*W).toFixed(1)}px,${((1-v3.y)/2*H).toFixed(1)}px)`}
+ for(const p of pins){v3.copy(p.v);v3.y=v3.y*e+lift[p.i+1];v3.project(cam);p.b.style.transform=`translate3d(${((v3.x+1)/2*W).toFixed(2)}px,${((1-v3.y)/2*H).toFixed(2)}px,0)`}
  R.render(S,cam)
  // slower graphics: lower the resolution once or twice instead of dropping frames
- if(t>3&&++slow.n){slow.t+=dt;if(slow.n===45){if(slow.t/45>.03&&R.getPixelRatio()>1){R.setPixelRatio(max(1,R.getPixelRatio()*.75));R.setSize(W,H,false)}slow.n=slow.t=0}}
+ if(t>3&&++slow.n){slow.t+=dt;if(slow.n===45){if(slow.t/45>.021&&R.getPixelRatio()>1.1){R.setPixelRatio(max(1.1,R.getPixelRatio()*.8));R.setSize(W,H,false)}slow.n=slow.t=0}}
 }
 const wake=v=>{const was=on;on=v&&!document.hidden;if(on&&!was){last=performance.now();requestAnimationFrame(frame)}};let shown=true
 new IntersectionObserver(([x])=>{shown=x.isIntersecting;wake(shown)}).observe(land);document.addEventListener('visibilitychange',()=>wake(shown))
 new ResizeObserver(size).observe(land)
 
 window.map3d={
- focus(i){sel=i;U.uS.value=i+1;zoom=1;card.classList.remove('on');aim();if(CAST[who].root?.visible)send(i);if(i>=0){seen=true;bubble.classList.add('gone')}pins.forEach(p=>p.b.classList.toggle('chosen',p.i===i))},
- zoom(k){if(k==='home'){closeSheet9();return}zoom=min(3,max(.8,zoom*(k==='in'?1.35:1/1.35)));aim()},
- layer(){sel=-1;U.uS.value=0;zoom=1;aim();change()},pins:drawPins,words(){drawPins();bubble.textContent=say9()},
+ focus(i){hover(-1);mouse=null;if(i>=0){if(i!==sel)U.uSk.value=0;U.uS.value=i+1}sel=i;zoom=1;card.classList.remove('on');aim();if(CAST[who].root?.visible)send(i);if(i>=0){seen=true;bubble.classList.add('gone')}pins.forEach(p=>p.b.classList.toggle('chosen',p.i===i))},
+ zoom(k){if(k==='home'){closeSheet9();return}if(zoom<1.15)focus.set(0,0,0);zoomTo(zoom*(k==='in'?1.4:1/1.4))},
+ hint(i){if(sel<0){glow(i);pins.forEach(p=>p.b.classList.toggle('near',p.i===i))}},
+ layer(){hover(-1);sel=-1;zoom=1;aim();change()},pins:drawPins,words(){drawPins();bubble.textContent=say9()},
  stats:()=>R.info.render
 }
 size();if(!calm){cam.position.set(goal.p.x-1.2,goal.p.y*.55,goal.p.z*1.5);aim()}
-change();last=performance.now();requestAnimationFrame(frame);land.classList.add('ready')
+// build every shader before the first picture, so the opening rise never stutters
+track.visible=train.visible=true;await R.compileAsync(S,cam);R.initTexture(colour);R.initTexture(map);R.render(S,cam);track.visible=train.visible=false
+await new Promise(r=>setTimeout(r,60));change();last=performance.now();requestAnimationFrame(frame);land.classList.add('ready')
 if(land.classList.contains('open'))window.map3d.focus(cur)   // arrived through a province link

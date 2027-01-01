@@ -9,18 +9,18 @@ const addDays9=(d,n)=>new Date(Date.parse(d)+n*864e5).toISOString().slice(0,10)
 
 /* ---------- Dated events. k: fest, sport, market, play. s: 0 fixed, 1 announced, 2 estimate, 3 set by each village ---------- */
 const events9=[
-{a:'2026-12-29',b:'2026-12-31',n:['ນັບຖອຍຫຼັງປີໃໝ່ ປະຕູໄຊ','Vientiane Countdown at Patuxai'],p:13,k:'fest',s:1,w:['ປະຕູໄຊ, ວຽງຈັນ. ເຂົ້າຟຣີ','Patuxai, Vientiane. Free entry'],u:VON+'events/vientiane-countdown-20261229'},
-{a:'2026-12-25',b:'2027-01-03',n:['ຕະຫຼາດຄຣິສມາດ ແລະ ປີໃໝ່','Christmas and Countdown Market'],p:13,k:'market',s:1,w:['Vientiane Center, ຊັ້ນ 1','Vientiane Center, first floor'],u:VON+'events/vientiane-center-christmas-countdown-20261225'},
-{a:'2027-01-02',b:'2027-01-03',n:['ແຂ່ງໝາກຮຸກ Vientiane Open ຄັ້ງທີ 17','17th Vientiane Open Chess Tournament'],p:13,k:'play',s:1,w:['ຄະນະກຳມະການໂອລິມປິກແຫ່ງຊາດລາວ, 10:00','National Olympic Committee of Laos, 10:00'],u:VON+'events/vientiane-open-chess-17th-20270102'},
-{a:'2027-01-09',b:'2027-01-09',n:['Laos Pickleball Major ລຸ້ນເຍົາວະຊົນ','Laos Pickleball Major, juniors'],p:13,k:'sport',s:1,w:['Ruby Sports Pickleball Club','Ruby Sports Pickleball Club'],u:LW+'laos-pickleball-major-junior-px67e'},
-{a:'2027-01-15',b:'2027-01-16',n:['ບຸນປີໃໝ່ຍີ່ປຸ່ນ','Japanese New Year Festival'],p:13,k:'fest',s:1,w:['ສະຖາບັນລາວ-ຍີ່ປຸ່ນ, 09:30–16:00','Laos–Japan Institute, 09:30–16:00'],u:LW+'japanese-new-year-festival-2027-o3j3q'},
-{a:'2027-01-16',b:'2027-01-16',n:['ແຂ່ງພິກເກິລບອລທີມ 12 ນັກສັດ','Zodiac Team Pickleball Championship'],p:13,k:'sport',s:1,w:['Ruby Sport. ມາເບິ່ງໄດ້','Ruby Sport. Spectators welcome'],u:VON+'events/ruby-sport-zodiac-team-pickleball-20270116'},
-{a:'2027-01-17',b:'2027-01-17',n:['ແລ່ນປ່າ V Trail Laos','V Trail Laos'],p:14,k:'sport',s:1,w:['ວັງວຽງ. 10, 30 ແລະ 50 ກມ','Vang Vieng. 10, 30 and 50 km'],u:ARC},
-{a:'2027-02-18',b:'2027-02-18',n:['ມາຣາທອນວຽງຈັນ Indian Ocean Challenge','Laos Vientiane Marathon, Indian Ocean Challenge'],p:13,k:'sport',s:1,w:['ສວນເຈົ້າອະນຸວົງ. 42 ກມ','Chao Anouvong Park. 42 km'],u:ARC},
-{a:'2027-02-21',b:'2027-02-21',n:['ບຸນພະທາດສີໂຄດຕະບອງ','That Sikhottabong Festival'],p:6,k:'fest',s:2,w:['ພະທາດສີໂຄດຕະບອງ, ທ່າແຂກ','That Sikhottabong, Thakhek'],u:'https://www.asiantrails.travel/destinations/laos-events/'},
-{a:'2027-02-21',b:'2027-02-21',n:['ເຄິ່ງມາຣາທອນວັງວຽງ','Vang Vieng Half Marathon'],p:14,k:'sport',s:1,w:['ໂຮງຮຽນປະຖົມນາທອງ, 05:00. 5, 10 ແລະ 21 ກມ','Nathong Primary School, 05:00. 5, 10 and 21 km'],u:LW+'vangvieng-half-marathon-2027-f62bu'},
-{a:'2027-03-07',b:'2027-03-07',n:['ເຄິ່ງມາຣາທອນສາກົນວຽງຈັນ','Vientiane International Half Marathon'],p:13,k:'sport',s:1,w:['ວຽງຈັນ. ຈຸດເລີ່ມຍັງບໍ່ປະກາດ','Vientiane. Start venue to be announced'],u:ARC},
-...fest7.map((f,j)=>({a:['2026-12-01','2027-02-08','2027-02-19','2027-04-14','2027-05-01','2027-07-18','2027-08-31','2027-10-15','2027-10-16','2027-11-13'][j],b:f[0],n:f[2],p:f[3],k:'fest',s:f[4],w:f[5],l:f[4]===3?f[1]:0,u:'https://www.idctravel.com/blog/festivals-in-laos.html'}))
+{g:'countdown',a:'2026-12-29',b:'2026-12-31',n:['ນັບຖອຍຫຼັງປີໃໝ່ ປະຕູໄຊ','Vientiane Countdown at Patuxai'],p:13,k:'fest',s:1,w:['ປະຕູໄຊ, ວຽງຈັນ. ເຂົ້າຟຣີ','Patuxai, Vientiane. Free entry'],u:VON+'events/vientiane-countdown-20261229'},
+{g:'market',a:'2026-12-25',b:'2027-01-03',n:['ຕະຫຼາດຄຣິສມາດ ແລະ ປີໃໝ່','Christmas and Countdown Market'],p:13,k:'market',s:1,w:['Vientiane Center, ຊັ້ນ 1','Vientiane Center, first floor'],u:VON+'events/vientiane-center-christmas-countdown-20261225'},
+{g:'chess',a:'2027-01-02',b:'2027-01-03',n:['ແຂ່ງໝາກຮຸກ Vientiane Open ຄັ້ງທີ 17','17th Vientiane Open Chess Tournament'],p:13,k:'play',s:1,w:['ຄະນະກຳມະການໂອລິມປິກແຫ່ງຊາດລາວ, 10:00','National Olympic Committee of Laos, 10:00'],u:VON+'events/vientiane-open-chess-17th-20270102'},
+{g:'pickle',a:'2027-01-09',b:'2027-01-09',n:['Laos Pickleball Major ລຸ້ນເຍົາວະຊົນ','Laos Pickleball Major, juniors'],p:13,k:'sport',s:1,w:['Ruby Sports Pickleball Club','Ruby Sports Pickleball Club'],u:LW+'laos-pickleball-major-junior-px67e'},
+{g:'japan',a:'2027-01-15',b:'2027-01-16',n:['ບຸນປີໃໝ່ຍີ່ປຸ່ນ','Japanese New Year Festival'],p:13,k:'fest',s:1,w:['ສະຖາບັນລາວ-ຍີ່ປຸ່ນ, 09:30–16:00','Laos–Japan Institute, 09:30–16:00'],u:LW+'japanese-new-year-festival-2027-o3j3q'},
+{g:'pickle',a:'2027-01-16',b:'2027-01-16',n:['ແຂ່ງພິກເກິລບອລທີມ 12 ນັກສັດ','Zodiac Team Pickleball Championship'],p:13,k:'sport',s:1,w:['Ruby Sport. ມາເບິ່ງໄດ້','Ruby Sport. Spectators welcome'],u:VON+'events/ruby-sport-zodiac-team-pickleball-20270116'},
+{g:'trail',a:'2027-01-17',b:'2027-01-17',n:['ແລ່ນປ່າ V Trail Laos','V Trail Laos'],p:14,k:'sport',s:1,w:['ວັງວຽງ. 10, 30 ແລະ 50 ກມ','Vang Vieng. 10, 30 and 50 km'],u:ARC},
+{g:'road',a:'2027-02-18',b:'2027-02-18',n:['ມາຣາທອນວຽງຈັນ Indian Ocean Challenge','Laos Vientiane Marathon, Indian Ocean Challenge'],p:13,k:'sport',s:1,w:['ສວນເຈົ້າອະນຸວົງ. 42 ກມ','Chao Anouvong Park. 42 km'],u:ARC},
+{g:'stupa',a:'2027-02-21',b:'2027-02-21',n:['ບຸນພະທາດສີໂຄດຕະບອງ','That Sikhottabong Festival'],p:6,k:'fest',s:2,w:['ພະທາດສີໂຄດຕະບອງ, ທ່າແຂກ','That Sikhottabong, Thakhek'],u:'https://www.asiantrails.travel/destinations/laos-events/'},
+{g:'road2',a:'2027-02-21',b:'2027-02-21',n:['ເຄິ່ງມາຣາທອນວັງວຽງ','Vang Vieng Half Marathon'],p:14,k:'sport',s:1,w:['ໂຮງຮຽນປະຖົມນາທອງ, 05:00. 5, 10 ແລະ 21 ກມ','Nathong Primary School, 05:00. 5, 10 and 21 km'],u:LW+'vangvieng-half-marathon-2027-f62bu'},
+{g:'road',a:'2027-03-07',b:'2027-03-07',n:['ເຄິ່ງມາຣາທອນສາກົນວຽງຈັນ','Vientiane International Half Marathon'],p:13,k:'sport',s:1,w:['ວຽງຈັນ. ຈຸດເລີ່ມຍັງບໍ່ປະກາດ','Vientiane. Start venue to be announced'],u:ARC},
+...fest7.map((f,j)=>({g:['hmong','elephant','vatphou','pimai','rocket','candle','race','fireboat','race','thatluang'][j],a:['2026-12-01','2027-02-08','2027-02-19','2027-04-14','2027-05-01','2027-07-18','2027-08-31','2027-10-15','2027-10-16','2027-11-13'][j],b:f[0],n:f[2],p:f[3],k:'fest',s:f[4],w:f[5],l:f[4]===3?f[1]:0,u:'https://www.idctravel.com/blog/festivals-in-laos.html'}))
 ].sort((x,y)=>x.a<y.a?-1:1)
 const next9=(days=400)=>{const l=addDays9(today9,days);const k=e=>(e.a<today9?today9:e.a)+e.b;return events9.filter(e=>e.b>=today9&&e.a<=l).sort((x,y)=>k(x)<k(y)?-1:1)}
 function date9(e){
@@ -78,43 +78,62 @@ function pins9(){
 }
 function say9(){
  const touch=matchMedia('(hover:none)').matches,e=next9()[0]
- return {places:touch?t('ແຕະແຂວງທີ່ຢາກໄປໄດ້ເລີຍ','Tap a province to look inside'):t('ສະບາຍດີ! ຊີ້ໃສ່ແຂວງໃດກໍໄດ້','Sabaidee! Point at any province'),events:e?t('ງານຕໍ່ໄປ: ','Next up: ')+lo9(e.n):'',people:t('ວຽງຈັນມື້ນີ້ມີ ','')+on9(day9).filter(x=>x.p!==8).length+t(' ບ່ອນໃຫ້ພົບໝູ່',' places to meet people in Vientiane today'),travel:t('ວຽງຈັນໄປຫຼວງພະບາງ ປະມານ 2 ຊົ່ວໂມງ','Vientiane to Luang Prabang in about 2 hours')}[layer9]
+ return {places:touch?t('ແຕະແຂວງທີ່ຢາກໄປໄດ້ເລີຍ','Tap a province'):t('ສະບາຍດີ! ຊີ້ໃສ່ແຂວງໃດກໍໄດ້','Sabaidee! Point at any province'),events:e?t('ງານຕໍ່ໄປ: ','Next up: ')+lo9(e.n):'',people:t('ວຽງຈັນມື້ນີ້ມີ ','')+on9(day9).filter(x=>x.p!==8).length+t(' ບ່ອນໃຫ້ພົບໝູ່',' places to meet people in Vientiane today'),travel:t('ວຽງຈັນໄປຫຼວງພະບາງ ປະມານ 2 ຊົ່ວໂມງ','Vientiane to Luang Prabang in about 2 hours')}[layer9]
 }
 // what the hover card shows
+function pic9(i){const j=i-(i>8)-(i>14);return i===8?'url(0.jpg) center/cover':i===14?'url(2.jpg) center/cover':`url(atlas.webp) ${j%4*100/3}% ${Math.floor(j/4)*100/3}% / 400% auto`}
 function hover9(i){
- const p=P[i],e=next9().find(e=>e.p===i),j=i-(i>8)-(i>14),bg=i===8?'url(0.jpg) center/cover':i===14?'url(2.jpg) center/cover':`url(atlas.webp) ${j%4*100/3}% ${Math.floor(j/4)*100/3}% / 400% auto`
- return `<i style="background:${bg}"></i><b>${p[+en]}</b><span>${p[2+(+en)]}<br>${p[4+(+en)]}</span>${e?`<em>${date9(e)}: ${lo9(e.n)}</em>`:''}`
+ const p=P[i],e=next9().find(e=>e.p===i)
+ return `<i style="background:${pic9(i)}"></i><b>${p[+en]}</b><span>${p[2+(+en)]}<br>${p[4+(+en)]}</span>${e?`<em>${date9(e)}: ${lo9(e.n)}</em>`:''}`
 }
-function setLayer9(k){layer9=k;closeSheet9(false);land9();window.map3d?.layer()}
+function setLayer9(k){layer9=k;closeSheet9(false);land9();const b=$('.cast9 [aria-pressed=true]');b.classList.add('hop');b.focus({preventScroll:true});window.map3d?.layer()}
 function openSheet9(i){$('#land').classList.add('open');$('#sheet').inert=false;name9();history.replaceState(null,'','?'+at(i));window.map3d?.focus(i)}
 function closeSheet9(back=true){$('#land').classList.remove('open');$('#sheet').inert=true;if(location.search)history.replaceState(null,'',location.pathname);name9();if(back)window.map3d?.focus(-1)}
 function train9(a,b){from7=a;to7=b;guide7(4,cur)}
 function land9(){
  if(!has3d)return
- const row=(a,b,c,f)=>`<button class="row9" onclick="${f}"><time>${a}</time><span><b>${b}</b><small>${c}</small></span></button>`
+ const row=(a,b,c,f,i=-1,pic)=>`<button class="row9" onclick="${f}" ${i<0?'':`onmouseenter="window.map3d?.hint(${i})" onmouseleave="window.map3d?.hint(-1)"`}>${pic?`<i class="th9" style="background:${pic9(i)}"></i>`:''}<time>${a}</time><span><b>${b}</b><small>${c}</small></span></button>`
  const list={
-  places:[8,14,17,4].map(i=>row('',P[i][+en],marks9[i][3+(+en)],`pick(${i})`)).join(''),
-  events:next9().slice(0,4).map(e=>row(date9(e),lo9(e.n),P[e.p][+en],`pick(${e.p})`)).join('')+`<button class="more9" onclick="go('events')">${t('ເບິ່ງງານທັງໝົດ','See all events')}</button>`,
+  places:[8,14,17,4].map(i=>row('',P[i][+en],marks9[i][3+(+en)],`pick(${i})`,i,true)).join(''),
+  events:next9().slice(0,4).map(e=>row(date9(e),lo9(e.n),P[e.p][+en],`pick(${e.p})`,e.p)).join('')+`<button class="more9" onclick="go('events')">${t('ເບິ່ງງານທັງໝົດ','See all events')}</button>`,
   people:on9(day9).slice(0,4).map(x=>row(time9(x),lo9(x.n),lo9(x.w),"go('abroad')")).join('')+`<button class="more9" onclick="go('abroad')">${t('ເບິ່ງນັດພົບທັງອາທິດ','See the whole week')}</button>`,
   travel:[[0,2],[0,1],[1,2],[2,5]].map(([a,b])=>row('',lo9(stations7[a])+' – '+lo9(stations7[b]),'≈ '+(fares7[a+'-'+b]?.[0]??'')+',000\u00a0₭',`train9(${a},${b})`)).join('')+`<button class="more9" onclick="guide7(4,cur)">${t('ລົດເມ, ເຮືອ ແລະ ດ່ານ','Buses, boats and borders')}</button>`}[layer9]
  $('#ui9').innerHTML=`<h1>${t('ສະບາຍດີ, ຢາກໄປໃສ?','Sabaidee! Where to?')}</h1><div class="find9"><button onclick="findPlace()">${icon('search')}<span>${t('ຊອກບ່ອນທ່ຽວ','Find a place')}</span></button><select aria-label="${t('ເລືອກແຂວງ','Choose a province')}" onchange="pick(+this.value)"><option value="" hidden>${t('ເລືອກແຂວງ','Province')}</option>${P.map((p,i)=>`<option value="${i}">${p[+en]}</option>`).join('')}</select></div>
-<div class="cast9" role="group" aria-label="${t('ສິ່ງທີ່ສະແດງໃນແຜນທີ່','What the map shows')}">${layers9.map(([k,m,n])=>`<button aria-pressed="${layer9===k}" onclick="setLayer9('${k}')"><img src="map3d/${m}.jpg" alt="" width="60" height="60">${lo9(n)}</button>`).join('')}</div><div class="list9">${list}</div>`
- $('#zoom9').innerHTML=[['+','in',t('ຊູມເຂົ້າ','Zoom in')],['−','out',t('ຊູມອອກ','Zoom out')],['N','home',t('ເບິ່ງທັງປະເທດ','Whole country')]].map(([a,b,c])=>`<button aria-label="${c}" title="${c}" onclick="window.map3d?.zoom('${b}')">${a}</button>`).join('')
+<div class="cast9" role="group" aria-label="${t('ສິ່ງທີ່ສະແດງໃນແຜນທີ່','What the map shows')}">${layers9.map(([k,m,n])=>`<button aria-pressed="${layer9===k}" onclick="setLayer9('${k}')"><span><img src="map3d/${m}.webp" alt="" width="112" height="126"></span>${lo9(n)}</button>`).join('')}</div><div class="list9">${list}</div>`
+ $('#zoom9').innerHTML=[['−','out',t('ຊູມອອກ','Zoom out')],['+','in',t('ຊູມເຂົ້າ','Zoom in')],['<span>'+t('ທັງປະເທດ','Whole country')+'</span>','home',t('ເບິ່ງທັງປະເທດ','Whole country')]].map(([a,b,c])=>`<button aria-label="${c}" title="${c}" onclick="window.map3d?.zoom('${b}')">${a}</button>`).join('')
  $('#sheet .close').ariaLabel=t('ປິດ','Close')
 }
 
 /* ---------- Events page and expats page ---------- */
 const kinds9=[['all',['ທັງໝົດ','Everything']],['fest',['ບຸນ','Festivals']],['sport',['ແລ່ນ ແລະ ກິລາ','Runs and sport']],['market',['ຕະຫຼາດ','Markets']],['play',['ແຂ່ງຂັນ ແລະ ເກມ','Games']]]
 const st9=()=>[t('ວັນແນ່ນອນ','Date is set'),t('ຜູ້ຈັດບອກແລ້ວ','Confirmed by organiser'),t('ວັນປະມານ','Date may move'),t('ບ້ານເລືອກວັນເອງ','Village picks the day')]
+const days15=()=>t(['ວັນອາທິດ','ວັນຈັນ','ວັນອັງຄານ','ວັນພຸດ','ວັນພະຫັດ','ວັນສຸກ','ວັນເສົາ'],['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'])
+// the date as a poster: small line, big line, small line
+function big15(e){
+ const [A,B]=[e.a,e.b].map(x=>[+x.slice(8),+x.slice(5,7)-1]),m=x=>lo9(months9[x])
+ if(e.l)return ['',lo9(e.l),'',1]
+ if(e.a!==e.b&&e.a<=today9)return [t('ຮອດ','Until'),B[0],m(B[1])]
+ if(A[1]!==B[1])return ['',date9(e),'',1]
+ return e.a===e.b?['',A[0],m(A[1])+(e.s===2?'':', '+days15()[new Date(e.a).getUTCDay()])]:['',A[0]+'–'+B[0],m(A[1])]
+}
+function soon15(e){
+ const n=Math.round((Date.parse(e.a)-Date.parse(today9))/864e5)
+ if(e.s===3)return e.a<=today9?t('ຊ່ວງນີ້','Around now'):''
+ return n<=0?t('ດຽວນີ້','On now'):n===1?t('ມື້ອື່ນ','Tomorrow'):n<=45?t('ອີກ '+n+' ມື້','In '+n+' days'):''
+}
+const inMonth15=(e,m)=>e.a.slice(0,7)<=m&&e.b.slice(0,7)>=m
 function eventList9(){
- const lim=addDays9(today9,30),l=next9().filter(e=>(kind9==='all'||e.k===kind9)&&(when9==='30'?e.a<=lim:when9==='all'||e.a.slice(0,7)<=when9&&e.b.slice(0,7)>=when9))
- return l.map(e=>`<li><time>${date9(e)}</time><div><b>${lo9(e.n)}</b><p>${P[e.p][+en]}. ${lo9(e.w)}.</p><p class="near9">${e.p===15?'':t('ແວ່ນຳກັນ: ','While you’re there: ')+P[e.p][2+(+en)]+t(' ແລະ ',' and ')+P[e.p][4+(+en)]}</p></div><div class="act9"><em class="s${e.s}">${st9()[e.s]}</em><button onclick="show9(${e.p})">${t('ເບິ່ງໃນແຜນທີ່','Show on map')}</button><a target="_blank" rel="noopener" href="${e.u}">${t('ອ່ານຕໍ່','Read more')}</a></div></li>`).join('')||`<li class="none9">${t('ຊ່ວງນີ້ຍັງງຽບຢູ່. ລອງເລືອກເດືອນອື່ນ ຫຼື ກົດ “ທັງໝົດ” ເບິ່ງ.','It’s quiet around then. Try another month, or tap “Everything”.')}</li>`
+ const lim=addDays9(today9,30),l=next9().filter(e=>(kind9==='all'||e.k===kind9)&&(when9==='30'?e.a<=lim:when9==='all'||inMonth15(e,when9)))
+ return l.map(e=>{const [x,y,z,long]=big15(e),q=soon15(e),A=art15[e.g]
+  return `<li><div class="art15${A[2]?' dark':''}" style="background:${A[0]}">${pic15(e.g)}${q?`<em>${q}</em>`:''}<time class="${long?'long':''}">${x?`<small>${x}</small>`:''}<b>${y}</b>${z?`<small>${z}</small>`:''}</time></div><h3>${lo9(e.n)}</h3><p>${lo9(e.w)}. <span>${P[e.p][+en]}</span></p><div class="act15"><i class="s${e.s}">${st9()[e.s]}</i><button onclick="show9(${e.p})">${t('ແຜນທີ່','Map')}</button><a target="_blank" rel="noopener" href="${e.u}">${t('ອ່ານຕໍ່','Read more')}</a></div></li>`}).join('')||`<li class="none9">${t('ຊ່ວງນີ້ຍັງງຽບຢູ່. ລອງເລືອກເດືອນອື່ນ ຫຼື ກົດ “ທັງໝົດ” ເບິ່ງ.','It’s quiet around then. Try another month, or tap “Everything”.')}</li>`
 }
 function show9(i){visit('map','layer=events&'+at(i))}
 function drawEvents9(){
  if(!$('#events'))return
- const ms=[...new Set(events9.filter(e=>e.b>=today9).map(e=>(e.a<today9?today9:e.a).slice(0,7)))].sort()
- $('#events').innerHTML=`<div class="head9"><div class="pick9"><select aria-label="${t('ຊ່ວງເວລາ','Dates')}" onchange="when9=this.value;drawEvents9()"><option value="30">${t('30 ມື້ຂ້າງໜ້າ','Next 30 days')}</option>${ms.map(m=>`<option value="${m}" ${when9===m?'selected':''}>${lo9(months9[+m.slice(5)-1])} ${m.slice(0,4)}</option>`).join('')}<option value="all" ${when9==='all'?'selected':''}>${t('ທັງປີ','All year')}</option></select>${kinds9.map(([k,n])=>`<button class="gbtn" aria-pressed="${kind9===k}" onclick="kind9='${k}';drawEvents9()">${lo9(n)}</button>`).join('')}</div></div><ol class="ev9">${eventList9()}</ol><p class="src7">${t('ເຮົາກວດລາຍການນີ້ວັນທີ 31 ທັນວາ 2026. ບຸນທີ່ຂຽນ “ວັນປະມານ” ນັບຕາມດວງຈັນ ອາດເລື່ອນໄດ້ມື້ສອງມື້. ຖາມຜູ້ຈັດກ່ອນອອກເດີນທາງເດີ້.','We checked this list on 31 Dec 2026. “Date may move” means it follows the moon and can shift a day or two. Check with the organiser before you set off.')} <a target="_blank" rel="noopener" href="${VON}">VientianeON</a>, <a target="_blank" rel="noopener" href="https://events.laosway.com/en/events">Laosway Events</a>, <a target="_blank" rel="noopener" href="${ARC}">Asia Run Calendar</a></p>`
+ const y=+today9.slice(0,4),m0=+today9.slice(5,7)-1,ms=[...Array(12)].map((_,k)=>{const n=m0+k;return (y+Math.floor(n/12))+'-'+String(n%12+1).padStart(2,'0')}).filter(m=>events9.some(e=>e.b>=today9&&inMonth15(e,m)))
+ const n=f=>next9().filter(e=>(kind9==='all'||e.k===kind9)&&f(e)).length,lim=addDays9(today9,30),x=$('.mon15')?.scrollLeft||0
+ $('#events').innerHTML=`<div class="mon15" role="group" aria-label="${t('ຊ່ວງເວລາ','Dates')}">${[['30',t('30 ມື້ຂ້າງໜ້າ','Next 30 days'),n(e=>e.a<=lim)],...ms.map(m=>[m,lo9(months9[+m.slice(5)-1]),n(e=>inMonth15(e,m))]),['all',t('ທັງປີ','All year'),n(()=>true)]].map(([k,a,c])=>`<button aria-pressed="${when9===k}" ${c?'':'class="nil"'} onclick="when9='${k}';drawEvents9()"><b>${a}</b><small>${t(c+' ງານ',c===1?'1 event':c+' events')}</small></button>`).join('')}</div><div class="pick9">${kinds9.map(([k,n])=>`<button class="gbtn" aria-pressed="${kind9===k}" onclick="kind9='${k}';drawEvents9()">${lo9(n)}</button>`).join('')}</div><ol class="ev15">${eventList9()}</ol><p class="src7">${t('ເຮົາກວດລາຍການນີ້ວັນທີ 31 ທັນວາ 2026. ບຸນທີ່ຂຽນ “ວັນປະມານ” ນັບຕາມດວງຈັນ ອາດເລື່ອນໄດ້ມື້ສອງມື້. ຖາມຜູ້ຈັດກ່ອນອອກເດີນທາງເດີ້.','We checked this list on 31 Dec 2026. “Date may move” means it follows the moon and can shift a day or two. Check with the organiser before you set off.')} <a target="_blank" rel="noopener" href="${VON}">VientianeON</a>, <a target="_blank" rel="noopener" href="https://events.laosway.com/en/events">Laosway Events</a>, <a target="_blank" rel="noopener" href="${ARC}">Asia Run Calendar</a></p>`
+ $('.mon15').scrollLeft=x
 }
 function drawAbroad9(){
  if(!$('#abroad'))return
