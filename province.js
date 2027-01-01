@@ -84,20 +84,27 @@ const tray20='<svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy=
 let dish20=0
 const say20=d=>`<h3>${lo9(d[1])}</h3><p>${lo9(d[2])}</p>`
 function dishPick20(k){dish20=k;const s=story20[at20];document.querySelectorAll('.pha20 button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));$('#say20').innerHTML=say20(s.food[k])}
+const nav20=()=>`<nav class="chap20" aria-label="${t('ຕອນຕ່າງໆ','Chapters')}">${chap20.map(([k,a])=>`<a href="#${k}">${lo9(a)}</a>`).join('')}</nav>`
+const go20=(s,h,note)=>`<section class="b20 go20" id="travel"><h2>${h}</h2><ul>${s.ways.map(([p,a,f,d,x,l,k])=>`<li style="--k:${k}"><div class="lane20"><span>${lo9(f)}</span><i>${pic16(p)}</i></div><div class="tx20"><h3>${lo9(a)}</h3><strong>${lo9(d)}</strong><p>${lo9(x)}${l?` <a href="${l[2]}">${lo9(l)}</a>`:''}</p></div></li>`).join('')}</ul><p class="note20">${note}</p>${src20(s.goSrc)}</section>`
+const hand20=(s,h)=>`<section class="b20 hand20" id="hands"><h2>${h}</h2><ul>${s.craft.map(([p,a,b])=>`<li>${pic16(p)}<h3>${lo9(a)}</h3><p>${lo9(b)}</p></li>`).join('')}</ul>${src20(s.craftSrc)}</section>`
+const end20=(i,svg)=>{const n=P[i][+en],q=at(i),vn=encodeURI('contacts.html?'+decodeURIComponent(q));return `<section class="b20 end20">${svg}<div><h2>${t('ພ້ອມໄປ'+n+'ແລ້ວບໍ?','Ready for '+n+'?')}</h2><p><a class="btn" href="index.html?${q}&view=1">${t('ເບິ່ງທີ່ພັກ ແລະ ຄ່າໃຊ້ຈ່າຍ','Stays and costs')}</a><a href="${vn}">${t('ຫາຄົນຂັບ ຫຼື ໄກ້','Find a driver or guide')}</a><a href="guide.html?${q}#routes">${t('ເບິ່ງແຜນທ່ຽວ','See trip plans')}</a><a href="index.html">${t('ກັບໄປແຜນທີ່','Back to the map')}</a></p></div></section>`}
+// a province with a page of its own design puts its builder here: make20[i]=()=>html, and its scroll work in tick20
+const make20={},tick20=[]
 function story20html(i){
- const s=story20[i],n=P[i][+en],q=at(i),vn=encodeURI('contacts.html?'+decodeURIComponent(q))
+ if(make20[i])return make20[i]()
+ const s=story20[i],n=P[i][+en]
  return `<section class="open20">${scene20}<div><h1>${n}</h1><p>${lo9(s.line)}</p></div></section>
-<nav class="chap20" aria-label="${t('ຕອນຕ່າງໆ','Chapters')}">${chap20.map(([k,a])=>`<a href="#${k}">${lo9(a)}</a>`).join('')}</nav>
+${nav20()}
 <section class="b20 hist20" id="history"><h2>${t('ຈາກເມືອງຊວາ ຫາ ມໍລະດົກໂລກ','From Muang Sua to World Heritage')}</h2><div class="river20"><svg aria-hidden="true"><path class="w1"/><path class="w2"/><path class="w3" transform="translate(-9 0)"/><path class="w3 x" transform="translate(8 14)"/><g class="bt20"><path fill="#6b3a2a" d="M0-34Q15-12 13 12 10 30 0 36-10 30-13 12-15-12 0-34Z"/><path fill="#c8452d" d="M-9-10Q0-14 9-10V16Q0 20-9 16Z"/></g></svg><ol>${s.history.map(([y,a,b,p])=>`<li>${p?pic16(p):''}<div><b>${y}</b><h3>${lo9(a)}</h3><p>${lo9(b)}</p></div></li>`).join('')}</ol></div><p class="note20">${lo9(s.historyNote)}</p>${src20(s.historySrc)}</section>
-<section class="b20 go20" id="travel"><h2>${t('ມາທາງໃດດີ?','Which way will you come?')}</h2><ul>${s.ways.map(([p,a,f,d,x,l,k])=>`<li style="--k:${k}"><div class="lane20"><span>${lo9(f)}</span><i>${pic16(p)}</i></div><div class="tx20"><h3>${lo9(a)}</h3><strong>${lo9(d)}</strong><p>${lo9(x)}${l?` <a href="${l[2]}">${lo9(l)}</a>`:''}</p></div></li>`).join('')}</ul><p class="note20">${t('ຮອດແລ້ວ ເມືອງເກົ່າຍ່າງ ຫຼື ຂີ່ລົດຖີບໄດ້ໝົດ. ໄປໄກໃຊ້ຕຸກຕຸກ ຫຼື ແອັບ LOCA.','Once here, walk or cycle the old town. For longer trips take a tuk-tuk or use the LOCA app.')}</p>${src20(s.goSrc)}</section>
+${go20(s,t('ມາທາງໃດດີ?','Which way will you come?'),t('ຮອດແລ້ວ ເມືອງເກົ່າຍ່າງ ຫຼື ຂີ່ລົດຖີບໄດ້ໝົດ. ໄປໄກໃຊ້ຕຸກຕຸກ ຫຼື ແອັບ LOCA.','Once here, walk or cycle the old town. For longer trips take a tuk-tuk or use the LOCA app.'))}
 <section class="b20 food20" id="food"><div class="tb20"><div class="pha20">${tray20}${s.food.map((d,k)=>`<button class="p${k}" aria-pressed="${k===dish20}" aria-label="${lo9(d[1])}" onclick="dishPick20(${k})">${pic16(d[0])}</button>`).join('')}</div><div><h2>${t('ນັ່ງອ້ອມພາເຂົ້ານຳກັນ','Sit down and eat with us')}</h2><p>${t('ແຕະຖ້ວຍທີ່ຢາກຊິມ.','Tap a dish to taste it.')}</p><div id="say20" aria-live="polite">${say20(s.food[dish20])}</div></div></div>${src20(s.foodSrc)}</section>
 <section class="b20 alms20" id="ways"><h2>${t('ກ່ອນຕາເວັນຂຶ້ນ: ໃສ່ບາດ','Before sunrise: the alms round')}</h2><svg class="monks20" viewBox="0 0 900 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${[...Array(9)].map((_,k)=>`<g transform="translate(${70+k*94} ${150-(k%3)*3}) scale(${1-(k%2)*.06})"><path fill="#e08a2c" d="M-18-84Q-26-40-24-8H22Q26-44 16-84Q0-94-18-84Z"/><path fill="#c56f1d" d="M-18-84Q4-60 20-30L22-8H8Q2-50-20-70Z"/><circle cx="0" cy="-102" r="14" fill="#8d5f43"/><ellipse cx="20" cy="-46" rx="12" ry="11" fill="#2c2a35"/><path fill="#4a4353" d="M9-52h22v6H9Z"/><path fill="#8d5f43" d="M-11-8h7V4h-7ZM5-8h7V4H5Z"/></g>`).join('')}</svg><dl>${s.alms.map(([a,b,c])=>`<div><dt>${t(a,b)}</dt><dd>${lo9(c)}</dd></div>`).join('')}</dl></section>
 <section class="b20 feast20">${s.feasts.map(([g,d,a,b,c])=>`<article style="background:${art15[g][0]}" ${art15[g][2]?'class="dk"':''}>${pic15(g)}<div><time>${lo9(d)}</time><h3>${lo9(a)}</h3><p>${lo9(b)}</p>${c?`<small>${lo9(c)}</small>`:''}</div></article>`).join('')}${src20(s.tradSrc)}</section>
 <section class="b20 see20" id="see"><h2>${t('ບ່ອນທີ່ຄົນມາຮອດແລ້ວຕ້ອງໄປ','Places people come here for')}</h2><div class="ph20"><figure><img src="1.jpg" alt="" loading="lazy" width="506" height="508"><figcaption>${t('ວັດຊຽງທອງ','Wat Xieng Thong')}</figcaption></figure><figure><img src="0.jpg" alt="" loading="lazy" width="506" height="508"><figcaption>${t('ຕາດກວາງຊີ','Kuang Si Falls')}</figcaption></figure></div>
 <table><thead><tr><th>${t('ບ່ອນ','Place')}</th><th>${t('ຄົນຕ່າງປະເທດ','Visitors')}</th><th>${t('ຄົນລາວ','Lao')}</th></tr></thead><tbody>${s.see.map(([p,a,h,f,l,u])=>`<tr><th scope="row">${pic16(p)}<span><a target="_blank" rel="noopener" href="${TLP20+u}">${lo9(a)}</a><small>${h}</small></span></th><td>${f} ₭</td><td>${l?l+' ₭':t('ຟຣີ','Free')}</td></tr>`).join('')}</tbody></table><p class="note20">${t('ລາຄາໃໝ່ຕັ້ງແຕ່ 15 ພະຈິກ 2026 ຈາກເວັບທ່ອງທ່ຽວຫຼວງພະບາງ. ຫຼາຍເວັບຍັງຂຽນລາຄາເກົ່າ. ຫໍພິພິທະພັນອາດປິດບາງມື້, ຖາມກ່ອນໄປ.','New fees from 15 November 2026, from the Luang Prabang tourism site. Many guides still show the old ones. The museum may close on some days, so ask first.')}</p>
 <div class="nk20">${pic16('trek')}<p><b>${t('ມີເວລາອີກ 2 ມື້?','Got two more days?')}</b> ${t('ຂຶ້ນໄປໜອງຂຽວ ປະມານ 140 ກມ. ເບິ່ງພູຫີນ ແລ້ວນັ່ງເຮືອຕໍ່ໄປເມືອງງອຍ 1 ຊົ່ວໂມງ.','Go up to Nong Khiaw, about 140 km, for the limestone peaks, then an hour by boat to Muang Ngoi.')}</p></div></section>
-<section class="b20 hand20" id="hands"><h2>${t('ເບິ່ງມືຄົນເຮັດ','Watch it being made')}</h2><ul>${s.craft.map(([p,a,b])=>`<li>${pic16(p)}<h3>${lo9(a)}</h3><p>${lo9(b)}</p></li>`).join('')}</ul>${src20(s.craftSrc)}</section>
-<section class="b20 end20">${night20}<div><h2>${t('ພ້ອມໄປ'+n+'ແລ້ວບໍ?','Ready for '+n+'?')}</h2><p><a class="btn" href="index.html?${q}&view=1">${t('ເບິ່ງທີ່ພັກ ແລະ ຄ່າໃຊ້ຈ່າຍ','Stays and costs')}</a><a href="${vn}">${t('ຫາຄົນຂັບ ຫຼື ໄກ້','Find a driver or guide')}</a><a href="guide.html?${q}#routes">${t('ເບິ່ງແຜນທ່ຽວ','See trip plans')}</a><a href="index.html">${t('ກັບໄປແຜນທີ່','Back to the map')}</a></p></div></section>`
+${hand20(s,t('ເບິ່ງມືຄົນເຮັດ','Watch it being made'))}
+${end20(i,night20)}`
 }
 /* ---------- the river follows the years, and the boat follows your scroll ---------- */
 let river20=null
@@ -115,9 +122,10 @@ function move20(){
  wait20=0
  if(river20){const {box,p,len,tab,li,ys,boat}=river20,y=Math.max(0,Math.min(box.clientHeight,innerHeight*.58-box.getBoundingClientRect().top)),s=(tab.find(a=>a[0]>=y)||tab[240])[1],a=p.getPointAtLength(s),b=p.getPointAtLength(Math.min(len,s+6))
   p.style.strokeDashoffset=len-s;boat.setAttribute('transform',`translate(${a.x} ${a.y}) rotate(${s>len-7?180:Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI+90})`);li.forEach((e,k)=>e.classList.toggle('on',y>=ys[k]-30))}
+ tick20.forEach(f=>f())
  if(scrollY<innerHeight&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.scene20 [data-d]').forEach(g=>g.setAttribute('transform',`translate(0 ${(scrollY*g.dataset.d).toFixed(1)})`))
  const nav=$('.chap20'),on=chap20.map(c=>c[0]).filter(k=>document.getElementById(k).getBoundingClientRect().top<innerHeight*.4).pop()
  nav.querySelectorAll('a').forEach(a=>{const o=a.hash==='#'+on;if(o!==a.classList.contains('on')){a.classList.toggle('on',o);o?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');if(o)nav.scrollTo({left:a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}})
 }
 addEventListener('scroll',()=>{wait20||=requestAnimationFrame(move20)},{passive:true})
-function run20(){lay20();new ResizeObserver(lay20).observe($('.river20'))}
+function run20(){if($('.river20')){lay20();new ResizeObserver(lay20).observe($('.river20'))}else move20()}

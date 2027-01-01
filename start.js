@@ -9,7 +9,7 @@ render()
 if(page==='map'){
  if(province>=0){if(has3d)openSheet9(cur);else if(innerWidth<=800)$('.panel').scrollIntoView()}
  if(location.hash==='#quest')quests(cur)
- if(has3d)import('./map3d/map3d.js?v=20').catch(e=>{console.warn('3D map unavailable',e);document.documentElement.classList.remove('wait');flat9()})
+ if(has3d)import('./map3d/map3d.js?v=21').catch(e=>{console.warn('3D map unavailable',e);document.documentElement.classList.remove('wait');flat9()})
  addEventListener('keydown',e=>{if(e.key==='Escape'&&has3d&&!d.open)closeSheet9()})
 }
 if(page==='contacts'){hash11();addEventListener('hashchange',hash11)}
