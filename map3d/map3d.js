@@ -2,8 +2,6 @@
 // Heights: Terrain Tiles (AWS open data). Borders: geoBoundaries 2017. Rivers and lakes: Natural Earth.
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
-import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js'
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
 
 const $=s=>document.querySelector(s),{sin,cos,abs,PI,min,max,sqrt,hypot}=Math,rad=PI/180
@@ -13,12 +11,17 @@ const X=lon=>(lon-104)*C,Z=lat=>18.2-lat
 const land=$('#land'),canvas=$('#view9'),pinBox=$('#pins9'),card=$('#hover9'),bubble=$('#say9')
 
 /* ---------- data ---------- */
+// a weak connection may drop a file halfway: try again before giving up on the map
+const again=async f=>{for(let k=0;;k++)try{return await f(k)}catch(e){if(k>2)throw e;await new Promise(r=>setTimeout(r,400*(k+1)))}}
+const grab=(name,how)=>again(async k=>{const r=await fetch(BASE+name,k?{cache:'reload'}:how);if(!r.ok)throw Error(name+' '+r.status);return r.blob()})
 async function pixels(name){
- const b=await(await fetch(BASE+name)).blob(),i=await createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none'}),c=document.createElement('canvas')
+ const b=await grab(name),i=await createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none'}),c=document.createElement('canvas')
  c.width=i.width;c.height=i.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);return {w:i.width,h:i.height,d:x.getImageData(0,0,i.width,i.height).data}
 }
-const [hp,ip,colour]=await Promise.all([pixels('laos-height.png'),pixels('laos-id.png'),new T.TextureLoader().loadAsync(BASE+'laos-color.jpg')])
-const G=new Float32Array(hp.w*hp.h);for(let i=0;i<G.length;i++)G[i]=(hp.d[i*4]*256+hp.d[i*4+1])/20*UP
+const [hp,ip,colour]=await Promise.all([pixels('laos-height.webp'),pixels('laos-id.webp'),again(k=>new T.TextureLoader().loadAsync(BASE+'laos-color.webp'+(k?'?k='+k:'')))])
+// the mascot and its loader come after the map, never before it
+const glb={},bytes=n=>glb[n]??=grab(n+'.glb',{priority:'low'}).then(b=>b.arrayBuffer());bytes(layers9.find(l=>l[0]===layer9)[1]).catch(()=>{})
+const G=new Float32Array(hp.w*hp.h);for(let i=0;i<G.length;i++)G[i]=(hp.d[i*4]*256+hp.d[i*4+1])*5*UP   // stored in steps of 5 m
 const idAt=(u,v)=>{const x=u*ip.w|0,y=v*ip.h|0;return x<0||y<0||x>=ip.w||y>=ip.h?0:ip.d[(y*ip.w+x)*4]}
 const inAt=(u,v)=>ip.d[(min(ip.h-1,v*ip.h|0)*ip.w+min(ip.w-1,u*ip.w|0))*4+2]/255
 const uv=(x,z)=>[(x/C+104-W0)/(E0-W0),(z-18.2+N0)/(N0-S0)]
@@ -39,7 +42,7 @@ for(let j=0,n=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const a=j*nx+i;idx.set([a,a+n
 const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(pos,3));geo.setAttribute('uv',new T.BufferAttribute(uvs,2));geo.setAttribute('aId',new T.BufferAttribute(ids,1));geo.setIndex(new T.BufferAttribute(idx,1))
 colour.colorSpace=T.SRGBColorSpace;colour.anisotropy=min(8,R.capabilities.getMaxAnisotropy())
 const map=new T.DataTexture(new Uint8Array(ip.d.buffer),ip.w,ip.h,T.RGBAFormat);map.flipY=false;map.needsUpdate=true
-const lift=new Float32Array(19),U={tC:{value:colour},tI:{value:map},uL:{value:lift},uH:{value:new T.Vector2},uK:{value:new T.Vector2},uS:{value:0},uSk:{value:0},uD:{value:0},uR:{value:calm?1:0},uT:{value:0},uP:{value:new T.Vector2(1.4/ip.w,1.4/ip.h)}}
+const lift=new Float32Array(19),U={tC:{value:colour},tI:{value:map},uL:{value:lift},uH:{value:new T.Vector2},uK:{value:new T.Vector2},uS:{value:0},uSk:{value:0},uD:{value:0},uR:{value:1},uT:{value:0},uP:{value:new T.Vector2(1.4/ip.w,1.4/ip.h)}}
 const relief=new T.Mesh(geo,new T.ShaderMaterial({uniforms:U,transparent:true,vertexShader:`attribute float aId;uniform float uL[19];uniform float uR;varying vec2 v;void main(){v=uv;vec3 p=position;p.y=p.y*uR+uL[int(aId+.5)];gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
 fragmentShader:`uniform sampler2D tC,tI;uniform vec2 uP;uniform vec2 uH,uK;uniform float uS,uSk,uD,uT;varying vec2 v;
 float cov(float id){float s=0.;for(int x=-1;x<2;x++)for(int y=-1;y<2;y++)s+=step(abs(texture2D(tI,vec2(v.x,1.-v.y)+vec2(x,y)*uP).r*255.-id),.5);return s/9.;}
@@ -96,7 +99,8 @@ const mistTex=(()=>{const c=document.createElement('canvas');c.width=c.height=12
 const mist=[[-3.6,-3.6,1.5],[2.6,-3.4,2.1],[3.5,-1.2,1.7],[-3.7,1.1,1.5],[4.2,1.6,1.4],[-.4,-4.4,1.5],[.4,3.3,1.9]].map(([x,z,s],i)=>{const m=new T.Sprite(new T.SpriteMaterial({map:mistTex,transparent:true,opacity:.62,depthWrite:false}));m.position.set(x,.42,z);m.scale.set(s*1.5,s*.72,1);m.userData={x,i};S.add(m);return m})
 
 /* ---------- mascots ---------- */
-const draco=new DRACOLoader();draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/');const gl=new GLTFLoader();gl.setDRACOLoader(draco)
+const kit=Promise.all([import('three/addons/loaders/GLTFLoader.js'),import('three/addons/loaders/DRACOLoader.js')]).then(([{GLTFLoader},{DRACOLoader}])=>{const d=new DRACOLoader(),g=new GLTFLoader();d.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/');d.preload();g.setDRACOLoader(d);return g})
+kit.catch(()=>{})
 const CAST={boun:{h:3.3,turn:34},niao:{h:2.15,turn:22},naka:{h:2.75,turn:38},champa:{h:2.15,turn:14}}
 // soft parts bend in the vertex shader; p is the point in its own part's space
 const SOFT={
@@ -107,7 +111,7 @@ champa_head:['.',`vec2 f=p.xy-vec2(0.,.45);float r2=dot(f,f);p.z+=r2*(uB+uA*sin(
 champa:['leaf',`float k=smoothstep(.92,.4,p.y),l=length(p.xz);p.xz*=1.+k*uC;p.xz+=k*uD*vec2(sin(uT+p.z*3.),cos(uT*.8+p.x*3.));p.y+=uD*sin(uT*.9+p.x*2.)*smoothstep(.35,.8,l);`]}
 function soften(m,key,V){m.onBeforeCompile=s=>{Object.assign(s.uniforms,V);s.vertexShader='uniform float uT,uA,uB,uC,uD,uE;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n{vec3 p=transformed;'+SOFT[key][1]+'transformed=p;}')};m.customProgramCacheKey=()=>'soft-'+key;return m}
 function mascot(n){
- const c=CAST[n];return c.load??=gl.loadAsync(BASE+n+'.glb').then(({scene:g})=>{
+ const c=CAST[n];return c.load??=Promise.all([kit,bytes(n)]).then(([gl,b])=>{delete glb[n];return gl.parseAsync(b,BASE)}).then(({scene:g})=>{
   const root=new T.Group(),Q=c.P={},V=c.U=Object.fromEntries([...'TABCDE'].map(k=>['u'+k,{value:0}]))
   g.traverse(o=>{const m=o.name.match(/_(head|body|lid|legL|legR|armL|armR)$/);if(m){Q[m[1]]=o;o.userData.r=o.rotation.clone()}
    if(o.isMesh){if(!/gloss|scale/.test(o.material.name))o.material.clearcoat=0;if(o.material.metalness>.5&&o.material.metalness<.6){o.material.metalness=.28;o.material.roughness=.3}
@@ -186,8 +190,8 @@ function send(i){
 }
 async function change(){
  land.dataset.layer=layer9;who=layers9.find(l=>l[0]===layer9)[1];track.visible=train.visible=layer9==='travel';drawPins();bubble.textContent=say9();seen=false
- for(const c of Object.values(CAST))if(c.root)c.root.visible=false;const n=who;try{await mascot(n)}catch(e){console.warn('mascot',n,e);bubble.classList.add('gone');return}
- if(n===who){CAST[n].root.visible=true;if(sel<0)bubble.classList.remove('gone');clearTimeout(hush);hush=setTimeout(()=>bubble.classList.add('gone'),small?5000:9000);spot.first=true;send(sel);spot.first=false}
+ for(const c of Object.values(CAST))if(c.root)c.root.visible=false;const n=who;try{await mascot(n)}catch(e){land.classList.add('awake');console.warn('mascot',n,e);bubble.classList.add('gone');return}
+ land.classList.add('awake');if(n===who){CAST[n].root.visible=true;if(sel<0)bubble.classList.remove('gone');clearTimeout(hush);hush=setTimeout(()=>bubble.classList.add('gone'),small?5000:9000);spot.first=true;send(sel);spot.first=false}
 }
 
 /* ---------- loop ---------- */
@@ -229,8 +233,8 @@ window.map3d={
  layer(){hover(-1);sel=-1;zoom=1;aim();change()},pins:drawPins,words(){drawPins();bubble.textContent=say9()},
  stats:()=>R.info.render
 }
-size();if(!calm){cam.position.set(goal.p.x-1.2,goal.p.y*.55,goal.p.z*1.5);aim()}
+size()   // starts exactly where the still picture (view-*.webp) stands, so the swap is invisible
 // build every shader before the first picture, so the opening rise never stutters
 track.visible=train.visible=true;await R.compileAsync(S,cam);R.initTexture(colour);R.initTexture(map);R.render(S,cam);track.visible=train.visible=false
-await new Promise(r=>setTimeout(r,60));change();last=performance.now();requestAnimationFrame(frame);land.classList.add('ready')
+change();last=performance.now();requestAnimationFrame(frame);land.classList.add('ready')
 if(land.classList.contains('open'))window.map3d.focus(cur)   // arrived through a province link

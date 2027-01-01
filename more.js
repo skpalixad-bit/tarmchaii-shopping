@@ -259,10 +259,10 @@ const fees10=[
 [13,['ຫໍພະແກ້ວ','Haw Phra Kaew'],'30,000 ₭',['08:00–12:00, 13:00–16:00','08:00–12:00, 13:00–16:00']],
 [13,['ວັດຊຽງຄວນ','Buddha Park'],'30,000 ₭',['08:00–16:00','08:00–16:00']],
 [13,['ສູນ COPE','COPE Visitor Centre'],['ຟຣີ','Free'],['08:30–16:00','08:30–16:00']],
-[8,['ຫໍພິພິທະພັນພະລາຊະວັງ','Royal Palace Museum'],'60,000 ₭',['08:00–11:30, 13:30–16:00. ມື້ປິດບໍ່ແນ່ນອນ, ຖາມກ່ອນ','08:00–11:30, 13:30–16:00. Closing day varies by source']],
-[8,['ວັດຊຽງທອງ','Wat Xieng Thong'],'30,000 ₭',['08:00–17:00','08:00–17:00']],
-[8,['ຕາດກວາງຊີ','Kuang Si Falls'],'60,000 ₭',['08:00–17:30','08:00–17:30']],
-[8,['ຖ້ຳປາກອູ','Pak Ou Caves'],'30,000 ₭',['ບໍ່ພົບໂມງທີ່ຢືນຢັນໄດ້','No confirmed hours']],
+[8,['ຫໍພິພິທະພັນພະລາຊະວັງ','Royal Palace Museum'],'200,000 ₭',['08:00–11:30, 13:30–16:00. ມື້ປິດບໍ່ແນ່ນອນ, ຖາມກ່ອນ','08:00–11:30, 13:30–16:00. Closing day varies by source']],
+[8,['ວັດຊຽງທອງ','Wat Xieng Thong'],'60,000 ₭',['06:00–18:00','06:00–18:00']],
+[8,['ຕາດກວາງຊີ','Kuang Si Falls'],'100,000 ₭',['08:00–17:30','08:00–17:30']],
+[8,['ຖ້ຳປາກອູ','Pak Ou Caves'],'60,000 ₭',['08:00–17:00','08:00–17:00']],
 [17,['ທົ່ງໄຫຫີນ ຈຸດ 1','Plain of Jars Site 1'],'35,000 ₭',['ຈຸດ 2 ແລະ 3: 30,000 ₭','Sites 2 and 3: 30,000 ₭']],
 [5,['ຖ້ຳວຽງໄຊ','Vieng Xai Caves'],'60,000 ₭',['ຮອບ 09:00 ແລະ 13:00','Tours at 09:00 and 13:00']],
 [4,['ວັດພູ','Vat Phou'],'50,000 ₭',['08:00–17:00, ລວມລົດຮັບສົ່ງ','08:00–17:00, cart included']]]
@@ -284,9 +284,9 @@ function guide10(k){
   fold10(t('ຖືກຊວນໄປກິນເຂົ້າ? ດີໃຈນຳ!','Invited for a meal? Lucky you!'),list10([['ນັ່ງພື້ນ ແລະ ບໍ່ຢຽດຕີນໄປຫາຄົນອື່ນ ຫຼື ພາເຂົ້າ.','Sit on the floor and keep your feet away from people and the food.'],['ໃຫ້ຄົນເຖົ້າກິນກ່ອນ ແລ້ວຕັກເທື່ອລະໜ້ອຍ.','Let elders start, then take a little at a time.'],['ໃຊ້ມືກິນເຂົ້າໜຽວ ແລະ ບ່ວງກິນແກງ.','Eat sticky rice with your hand and soup with a spoon.'],['ຖ້າອີ່ມ ເວົ້າວ່າ “ອີ່ມແລ້ວ, ແຊບຫຼາຍ”.','When full, say “im laeo, saep lai”.']]),false,'rice')+
   src10([t('ວິກິພີເດຍລາວ: ເອາະຫຼາມ','Lao Wikipedia: or lam'),'https://lo.wikipedia.org/wiki/ເອາະຫຼາມ'],['UNESCO: larb','https://ich.unesco.org/en/RL/02409'],['National Geographic','https://www.nationalgeographic.com/travel/article/culinary-guide-laos'],['Wikipedia: seen savanh','https://en.wikipedia.org/wiki/Seen_savanh'])
  if(k===7)return `<p>${t('ອອກສຽງໃນຕົວອັກສອນລາຕິນເປັນພຽງປະມານ. ໃຫ້ຄົນລາວອ່ານຄຳລາວໃນໜ້ານີ້ຈະແນ່ນອນກວ່າ.','The Latin spelling is approximate. Lao is tonal, so showing the Lao text often works best.')} ${t('ກົດຄຳໃດ ຄຳນັ້ນຈະໃຫຍ່ເຕັມຈໍ.','Tap a phrase to show it large.')}</p>`+words10.map(([n,l],a)=>`<h3 class="top16">${pic16(['hello','food','bag','tuk','help','num'][a])}${lo9(n)}</h3><ul class="say17">${l.map(([x,y,z],b)=>`<li><button onclick="show16(${a},${b})"><b lang="lo">${x}</b><i>${y}</i><span lang="en">${z}</span></button></li>`).join('')}</ul>`).join('')
- return `<p>${t('ລາຄາສຳລັບຜູ້ໃຫຍ່ຕ່າງປະເທດ. ວັດ ແລະ ຫໍພິພິທະພັນຫຼາຍແຫ່ງປິດຕອນທ່ຽງ.','Prices for foreign adults. Many temples and museums close at midday.')}</p>`+fee16()+'<p class="note">'+t('ລາຄາເຫຼົ່ານີ້ອາດຂຶ້ນແລ້ວ ເພາະບໍ່ມີລາຍການທາງການຂອງປີ 2026–2027. ເອົາເງິນສົດເຜື່ອໄວ້ໜ້ອຍໜຶ່ງເດີ້.','These may have gone up, as there is no dated official list for 2026–2027. Bring a little extra cash.')+'</p>'+
+ return `<p>${t('ລາຄາສຳລັບຜູ້ໃຫຍ່ຕ່າງປະເທດ. ວັດ ແລະ ຫໍພິພິທະພັນຫຼາຍແຫ່ງປິດຕອນທ່ຽງ.','Prices for foreign adults. Many temples and museums close at midday.')}</p>`+fee16()+'<p class="note">'+t('ລາຄາຢູ່ຫຼວງພະບາງແມ່ນລາຄາໃໝ່ຕັ້ງແຕ່ 15 ພະຈິກ 2026. ບ່ອນອື່ນອາດຂຶ້ນແລ້ວ. ເອົາເງິນສົດເຜື່ອໄວ້ໜ້ອຍໜຶ່ງເດີ້.','Luang Prabang fees are the new ones from 15 November 2026. Others may have gone up. Bring a little extra cash.')+'</p>'+
   fold10(t('ເຮືອຖ້ຳກອງລໍ','Kong Lor cave boat'),'<p>'+t('ແຕ່ລະແຫຼ່ງບອກບໍ່ຄືກັນ: 130,000 ₭ ຕໍ່ລຳ (ມິຖຸນາ 2026) ຫຼື 100,000–250,000 ₭ ຕໍ່ຄົນ (2026). ຖາມຢູ່ທ່າກ່ອນຂຶ້ນ.','Sources disagree: 130,000 ₭ per boat (June 2026) or 100,000–250,000 ₭ per person (2026). Ask at the pier first.')+'</p>',false,'cave')+
-  src10(['Tourism Laos',TL+page10[13]],['IDC Travel','https://www.idctravel.com/blog/best-museums-in-laos.html'],['Wikivoyage','https://en.wikivoyage.org/wiki/Luang_Prabang'],['vatphou-champassak.com','https://vatphou-champassak.com/'])
+  src10(['Tourism Luang Prabang','https://tourismluangprabang.org/things-to-do/'],['Tourism Laos',TL+page10[13]],['IDC Travel','https://www.idctravel.com/blog/best-museums-in-laos.html'],['Wikivoyage','https://en.wikivoyage.org/wiki/Luang_Prabang'],['vatphou-champassak.com','https://vatphou-champassak.com/'])
 }
 const ride10=()=>fold10(t('ໄປມາໃນເມືອງແນວໃດ?','How do I get around town?'),list10([
 ['<b>LOCA:</b> ແອັບເອີ້ນລົດຫຼັກໃນວຽງຈັນ ແລະ ຫຼວງພະບາງ. ເຫັນລາຄາກ່ອນຂຶ້ນ. Grab ໃຊ້ບໍ່ໄດ້ໃນລາວ.','<b>LOCA:</b> the main ride app in Vientiane and Luang Prabang. You see the price first. Grab does not work in Laos.'],

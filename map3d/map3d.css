@@ -242,3 +242,10 @@ footer span{font-size:12px}footer span a{color:inherit}
 @media(max-width:559px){.cards18{gap:10px}.cards18>button{position:relative}.cards18 .strip18{position:absolute;right:16px;top:12px;margin:0;font-size:20px!important}.cards18 em{padding-top:4px!important}}
 .cards18>button{text-wrap:balance}
 .strip18{white-space:nowrap;overflow:hidden}@media(min-width:560px) and (max-width:799px){.cards18 .strip18{font-size:20px!important}}
+
+/* a still picture of the same view, shown until the 3D map is ready; the box matches aim() in map3d.js */
+#still9{position:absolute;left:min(390px,36%);right:0;top:30px;bottom:46px;pointer-events:none;transition:opacity .35s .1s}#still9 img{width:100%;height:100%;object-fit:contain;transform:scale(1.3);display:block}
+#view9{transition:opacity .25s}.ready #still9,#land.open #still9{opacity:0}
+#load9{opacity:0;animation:late9 .3s 1.5s both}.ready #load9{animation:none}@keyframes late9{to{opacity:1}}
+.wait main,.wait #land:not(.open) .panel{content-visibility:hidden;contain-intrinsic-size:auto 3000px}
+@media(max-width:799px){#still9{left:0;top:150px;bottom:190px}}

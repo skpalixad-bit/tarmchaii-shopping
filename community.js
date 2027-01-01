@@ -82,7 +82,7 @@ function say9(){
  return {places:touch?t('ແຕະແຂວງທີ່ຢາກໄປໄດ້ເລີຍ','Tap a province'):t('ສະບາຍດີ! ຊີ້ໃສ່ແຂວງໃດກໍໄດ້','Sabaidee! Point at any province'),events:e?t('ງານຕໍ່ໄປ: ','Next up: ')+lo9(e.n):'',people:t('ວຽງຈັນມື້ນີ້ມີ ','')+on9(day9).filter(x=>x.p!==8).length+t(' ບ່ອນໃຫ້ພົບໝູ່',' places to meet people in Vientiane today'),travel:t('ວຽງຈັນໄປຫຼວງພະບາງ ປະມານ 2 ຊົ່ວໂມງ','Vientiane to Luang Prabang in about 2 hours')}[layer9]
 }
 // what the hover card shows
-function pic9(i){const j=i-(i>8)-(i>14);return i===8?'url(0.jpg) center/cover':i===14?'url(2.jpg) center/cover':`url(atlas.webp) ${j%4*100/3}% ${Math.floor(j/4)*100/3}% / 400% auto`}
+function pic9(i,s){const j=i-(i>8)-(i>14),f=(a,b)=>s?a+'-s.webp':a+b;return i===8?`url(${f(0,'.jpg')}) center/cover`:i===14?`url(${f(2,'.jpg')}) center/cover`:`url(${f('atlas','.webp')}) ${j%4*100/3}% ${Math.floor(j/4)*100/3}% / 400% auto`}
 function hover9(i){
  const p=P[i],e=next9().find(e=>e.p===i)
  return `<i style="background:${pic9(i)}"></i><b>${p[+en]}</b><span>${p[2+(+en)]}<br>${p[4+(+en)]}</span>${e?`<em>${date9(e)}: ${lo9(e.n)}</em>`:''}`
@@ -93,7 +93,7 @@ function closeSheet9(back=true){$('#land').classList.remove('open');$('#sheet').
 function train9(a,b){from7=a;to7=b;guide7(4,cur)}
 function land9(){
  if(!has3d)return
- const row=(a,b,c,f,i=-1,pic)=>`<button class="row9" onclick="${f}" ${i<0?'':`onmouseenter="window.map3d?.hint(${i})" onmouseleave="window.map3d?.hint(-1)"`}>${pic?`<i class="th9" style="background:${pic9(i)}"></i>`:''}<time>${a}</time><span><b>${b}</b><small>${c}</small></span></button>`
+ const row=(a,b,c,f,i=-1,pic)=>`<button class="row9" onclick="${f}" ${i<0?'':`onmouseenter="window.map3d?.hint(${i})" onmouseleave="window.map3d?.hint(-1)"`}>${pic?`<i class="th9" style="background:${pic9(i,1)}"></i>`:''}<time>${a}</time><span><b>${b}</b><small>${c}</small></span></button>`
  const list={
   places:[8,14,17,4].map(i=>row('',P[i][+en],marks9[i][3+(+en)],`pick(${i})`,i,true)).join(''),
   events:next9().slice(0,4).map(e=>row(date9(e),lo9(e.n),P[e.p][+en],`pick(${e.p})`,e.p)).join('')+`<button class="more9" onclick="go('events')">${t('ເບິ່ງງານທັງໝົດ','See all events')}</button>`,
