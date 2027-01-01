@@ -31,34 +31,34 @@ function date9(e){
 
 /* ---------- Every week. d: days (0 = Sunday). c: 1 listed this month, 0 older listing, ask first ---------- */
 const week9=[
-{d:[1],h:'17:00',n:['ແລ່ນ Hash ໃນເມືອງ','Monday town hash run'],w:['ຈຸດນັດພົບປ່ຽນທຸກອາທິດ','Meeting point changes weekly'],u:'https://hashlaos.com/',c:0},
-{d:[2,4,6],h:'14:00',n:['ຊີມກາເຟຟຣີ','Free public coffee cupping'],w:['Torch Coffee, ບ້ານທ່າພະລານໄຊ','Torch Coffee, Ban Thapalanxay'],u:VON+'events/torch-coffee-public-cupping-20270102',c:1},
-{d:[2,3,4],h:'18:00',n:['ພິກເກິລບອລພົບໝູ່','MITS Pickleball Social'],w:['Le Society. 150,000\u00a0₭ ລວມໄມ້ ແລະ ເຄື່ອງດື່ມ','Le Society. 150,000\u00a0₭ with paddle and a drink'],u:VON+'regular-events/mits-pickleball-social',c:1,f:'2027-01-05'},
-{d:[4],h:'20:30',n:['ເຕັ້ນລາຕິນຟຣີ','Free Latin dance social'],w:['The Blues Box. ຫ້ອງຮຽນເລີ່ມ 18:00','The Blues Box. Class from 18:00'],u:VON+'events/blues-box-latin-dance-class-20261231',c:1},
-{d:[5],h:'19:00',n:['ໝາກຮຸກຄືນວັນສຸກ','Friday chess'],w:['The Saloon. ຫຼິ້ນບໍ່ເປັນກໍມາໄດ້','The Saloon. Newcomers can learn on the night'],u:VON+'events/saloon-friday-chess-20270101',c:1},
-{d:[6],h:['ເຊົ້າ','Morning'],n:['ແລ່ນກັບ Vientiane City Run Club','Vientiane City Run Club'],w:['ສວນນ້ຳພຸ','Namphu Park'],u:'https://laotiantimes.com/2025/08/01/vientianes-running-boom-more-than-just-exercise-its-a-movement/',c:0},
-{d:[6],h:'17:00',n:['ຮຽນບາຊາຕາ ແລະ ຊາລຊາ','Bachata and salsa classes'],w:['The Blues Box. ມາຄົນດຽວໄດ້','The Blues Box. No partner needed'],u:VON+'events/blues-box-bachata-class-20270102',c:1},
-{d:[6,0],h:'11:00',n:['ຕະຫຼາດນ້ອຍ ສິລະປະ ແລະ ຫັດຖະກຳ','Ta Lard Noy art and craft market'],w:['ຮ້ານ Le Padaek, ຮອດ 20:00','Le Padaek, until 20:00'],u:VON+'events/ta-lard-noy-20270102',c:1},
-{d:[6,0],h:'15:00',n:['ສະໂມສອນໝາກຮຸກ','Weekend Chess Club'],w:['Vientiane Chess Academy, ຖະໜົນຂຸນບູລົມ','Vientiane Chess Academy, Khun Bu Lom Road'],u:VON+'regular-events/vientiane-weekend-chess-club',c:1,f:'2027-01-09'},
-{d:[4,5,6,0],h:'16:30',n:['ໂຍຄະຟຣີແຄມຂອງ','Free riverside yoga flow'],w:['ສວນເຈົ້າອະນຸວົງ','Chao Anouvong Park'],u:VON+'events/yoga-dance-flow-chao-anouvong-20270102',c:1},
-{d:[0],h:'09:30',n:['ທັດຊ໌ຣັກບີ້','Touch rugby'],w:['Vientiane Buffalos, ໃກ້ບ້ານພັກທູດສະຫະລັດ','Vientiane Buffalos, near the US Ambassador’s Residence'],u:'https://jclao.com/sports-and-fitness-in-vientiane/',c:0},
-{d:[0],h:'20:30',n:['ຄືນຊາລຊາຟຣີ','Free salsa night'],w:['Café Indochine','Café Indochine'],u:VON+'events/cafe-indochine-salsa-20270103',c:1},
-{d:[0,1,2,3,4,5,6],h:'09:00, 17:00',n:['ຊ່ວຍນັກຮຽນຝຶກພາສາອັງກິດ','Help students practise English'],w:['Big Brother Mouse, ຫຼວງພະບາງ','Big Brother Mouse, Luang Prabang'],u:'https://www.bigbrothermouse.com/englishpractice.html',c:0,p:8}
+{i:'shoe',v:'go',d:[1],h:'17:00',n:['ແລ່ນ Hash ໃນເມືອງ','Monday town hash run'],w:['ຈຸດນັດພົບປ່ຽນທຸກອາທິດ','Meeting point changes weekly'],u:'https://hashlaos.com/',c:0},
+{i:'cup',v:'eat',d:[2,4,6],h:'14:00',n:['ຊີມກາເຟຟຣີ','Free public coffee cupping'],w:['Torch Coffee, ບ້ານທ່າພະລານໄຊ','Torch Coffee, Ban Thapalanxay'],u:VON+'events/torch-coffee-public-cupping-20270102',c:1},
+{i:'pickle',v:'go',d:[2,3,4],h:'18:00',n:['ພິກເກິລບອລພົບໝູ່','MITS Pickleball Social'],w:['Le Society. 150,000\u00a0₭ ລວມໄມ້ ແລະ ເຄື່ອງດື່ມ','Le Society. 150,000\u00a0₭ with paddle and a drink'],u:VON+'regular-events/mits-pickleball-social',c:1,f:'2027-01-05'},
+{i:'dance',v:'fun',d:[4],h:'20:30',n:['ເຕັ້ນລາຕິນຟຣີ','Free Latin dance social'],w:['The Blues Box. ຫ້ອງຮຽນເລີ່ມ 18:00','The Blues Box. Class from 18:00'],u:VON+'events/blues-box-latin-dance-class-20261231',c:1},
+{i:'chess',v:'play',d:[5],h:'19:00',n:['ໝາກຮຸກຄືນວັນສຸກ','Friday chess'],w:['The Saloon. ຫຼິ້ນບໍ່ເປັນກໍມາໄດ້','The Saloon. Newcomers can learn on the night'],u:VON+'events/saloon-friday-chess-20270101',c:1},
+{i:'shoe',v:'go',d:[6],h:['ເຊົ້າ','Morning'],n:['ແລ່ນກັບ Vientiane City Run Club','Vientiane City Run Club'],w:['ສວນນ້ຳພຸ','Namphu Park'],u:'https://laotiantimes.com/2025/08/01/vientianes-running-boom-more-than-just-exercise-its-a-movement/',c:0},
+{i:'dance',v:'fun',d:[6],h:'17:00',n:['ຮຽນບາຊາຕາ ແລະ ຊາລຊາ','Bachata and salsa classes'],w:['The Blues Box. ມາຄົນດຽວໄດ້','The Blues Box. No partner needed'],u:VON+'events/blues-box-bachata-class-20270102',c:1},
+{i:'stall',v:'buy',d:[6,0],h:'11:00',n:['ຕະຫຼາດນ້ອຍ ສິລະປະ ແລະ ຫັດຖະກຳ','Ta Lard Noy art and craft market'],w:['ຮ້ານ Le Padaek, ຮອດ 20:00','Le Padaek, until 20:00'],u:VON+'events/ta-lard-noy-20270102',c:1},
+{i:'chess',v:'play',d:[6,0],h:'15:00',n:['ສະໂມສອນໝາກຮຸກ','Weekend Chess Club'],w:['Vientiane Chess Academy, ຖະໜົນຂຸນບູລົມ','Vientiane Chess Academy, Khun Bu Lom Road'],u:VON+'regular-events/vientiane-weekend-chess-club',c:1,f:'2027-01-09'},
+{i:'yoga',v:'go',d:[4,5,6,0],h:'16:30',n:['ໂຍຄະຟຣີແຄມຂອງ','Free riverside yoga flow'],w:['ສວນເຈົ້າອະນຸວົງ','Chao Anouvong Park'],u:VON+'events/yoga-dance-flow-chao-anouvong-20270102',c:1},
+{i:'rugby',v:'go',d:[0],h:'09:30',n:['ທັດຊ໌ຣັກບີ້','Touch rugby'],w:['Vientiane Buffalos, ໃກ້ບ້ານພັກທູດສະຫະລັດ','Vientiane Buffalos, near the US Ambassador’s Residence'],u:'https://jclao.com/sports-and-fitness-in-vientiane/',c:0},
+{i:'dance',v:'fun',d:[0],h:'20:30',n:['ຄືນຊາລຊາຟຣີ','Free salsa night'],w:['Café Indochine','Café Indochine'],u:VON+'events/cafe-indochine-salsa-20270103',c:1},
+{i:'phrases',v:'talk',d:[0,1,2,3,4,5,6],h:'09:00, 17:00',n:['ຊ່ວຍນັກຮຽນຝຶກພາສາອັງກິດ','Help students practise English'],w:['Big Brother Mouse, ຫຼວງພະບາງ','Big Brother Mouse, Luang Prabang'],u:'https://www.bigbrothermouse.com/englishpractice.html',c:0,p:8}
 ]
 const time9=x=>Array.isArray(x.h)?lo9(x.h):x.h,key9=x=>Array.isArray(x.h)?'06':x.h
 const on9=(day,date=today9)=>week9.filter(x=>x.d.includes(day)&&(!x.f||date>=x.f)).sort((a,b)=>key9(a)<key9(b)?-1:1)
 
 /* ---------- Groups. g: meet, sport, learn. y: when the source was dated ---------- */
 const groups9=[
-{g:'meet',n:'VientianeON',t:['ປະຕິທິນກິດຈະກຳພາສາອັງກິດ ອັບເດດທຸກມື້ ມີໜັງພາກອັງກິດ ແລະ ກິດຈະກຳເດັກ','English event calendar, updated daily, with English-language films and things for kids'],y:'12/2026',u:VON},
-{g:'meet',n:'InterNations Vientiane',t:['ຊຸມຊົນຄົນຕ່າງປະເທດ ມີສະມາຊິກໃນວຽງຈັນ 1,964 ຄົນ ຕ້ອງສະໝັກກ່ອນ','Expat network listing 1,964 members in Vientiane. Registration needed'],y:'12/2026',u:'https://www.internations.org/vientiane-expats'},
-{g:'meet',n:'WIG Laos',t:['ກຸ່ມອາສາທຸກສັນຊາດ ຕັ້ງແຕ່ປີ 1990 ມີກາເຟຍາມເຊົ້າ ແລະ ຕະຫຼາດການກຸສົນປະຈຳປີ','Volunteers of all nationalities since 1990. Coffee mornings and a yearly charity bazaar'],y:'2017',u:'https://jclao.com/wig-who-we-are-and-what-we-do/'},
-{g:'meet',n:'Expat.com',t:['ກະດານຖາມຕອບສຳລັບຄົນທີ່ກຳລັງຍ້າຍມາຢູ່ວຽງຈັນ','Questions and answers for people moving to Vientiane'],y:'12/2025',u:'https://www.expat.com/en/destination/asia/laos/vientiane/'},
-{g:'sport',n:'Vientiane Hash House Harriers',t:['ແລ່ນ ຫຼື ຍ່າງຕາມຮອຍ ແລ້ວກິນດື່ມນຳກັນ ໃຜກໍເຂົ້າຮ່ວມໄດ້','Run or walk a marked trail, then eat and drink together. Open to anyone'],y:'2019',u:'https://hashlaos.com/'},
-{g:'sport',n:'Vientiane Buffalos',t:['ສະໂມສອນຣັກບີ້ລາວ ແລະ ຕ່າງປະເທດ ມີທີມຊາຍ ແລະ ຍິງ','Lao and international rugby club with men’s and women’s teams'],y:'2026',u:'https://www.laorugby.com/club-rugby'},
-{g:'sport',n:'Vientiane City Run Club',t:['ແລ່ນເຊົ້າວັນເສົາຈາກສວນນ້ຳພຸ','Saturday morning runs from Namphu Park'],y:'08/2025',u:'https://laotiantimes.com/2025/08/01/vientianes-running-boom-more-than-just-exercise-its-a-movement/'},
-{g:'learn',n:'Institut français du Laos',t:['ຮຽນພາສາຝຣັ່ງ, ຫໍສະໝຸດ ແລະ ງານວັດທະນະທຳ ໃນວຽງຈັນ ແລະ ຫຼວງພະບາງ','French classes, library and culture events in Vientiane and Luang Prabang'],y:'12/2026',u:'https://www.if-laos.org/en/'},
-{g:'learn',n:'Big Brother Mouse',t:['ນັກທ່ອງທ່ຽວມາລົມພາສາອັງກິດກັບນັກຮຽນລາວໄດ້ ບໍ່ຕ້ອງຈອງ','Visitors drop in to talk English with Lao students in Luang Prabang'],y:'',u:'https://www.bigbrothermouse.com/englishpractice.html',p:8}
+{i:'cal',g:'meet',n:'VientianeON',t:['ປະຕິທິນກິດຈະກຳພາສາອັງກິດ ອັບເດດທຸກມື້ ມີໜັງພາກອັງກິດ ແລະ ກິດຈະກຳເດັກ','English event calendar, updated daily, with English-language films and things for kids'],y:'12/2026',u:VON},
+{i:'world',g:'meet',n:'InterNations Vientiane',t:['ຊຸມຊົນຄົນຕ່າງປະເທດ ມີສະມາຊິກໃນວຽງຈັນ 1,964 ຄົນ ຕ້ອງສະໝັກກ່ອນ','Expat network listing 1,964 members in Vientiane. Registration needed'],y:'12/2026',u:'https://www.internations.org/vientiane-expats'},
+{i:'give',g:'meet',n:'WIG Laos',t:['ກຸ່ມອາສາທຸກສັນຊາດ ຕັ້ງແຕ່ປີ 1990 ມີກາເຟຍາມເຊົ້າ ແລະ ຕະຫຼາດການກຸສົນປະຈຳປີ','Volunteers of all nationalities since 1990. Coffee mornings and a yearly charity bazaar'],y:'2017',u:'https://jclao.com/wig-who-we-are-and-what-we-do/'},
+{i:'ask',g:'meet',n:'Expat.com',t:['ກະດານຖາມຕອບສຳລັບຄົນທີ່ກຳລັງຍ້າຍມາຢູ່ວຽງຈັນ','Questions and answers for people moving to Vientiane'],y:'12/2025',u:'https://www.expat.com/en/destination/asia/laos/vientiane/'},
+{i:'shoe',g:'sport',n:'Vientiane Hash House Harriers',t:['ແລ່ນ ຫຼື ຍ່າງຕາມຮອຍ ແລ້ວກິນດື່ມນຳກັນ ໃຜກໍເຂົ້າຮ່ວມໄດ້','Run or walk a marked trail, then eat and drink together. Open to anyone'],y:'2019',u:'https://hashlaos.com/'},
+{i:'rugby',g:'sport',n:'Vientiane Buffalos',t:['ສະໂມສອນຣັກບີ້ລາວ ແລະ ຕ່າງປະເທດ ມີທີມຊາຍ ແລະ ຍິງ','Lao and international rugby club with men’s and women’s teams'],y:'2026',u:'https://www.laorugby.com/club-rugby'},
+{i:'shoe',g:'sport',n:'Vientiane City Run Club',t:['ແລ່ນເຊົ້າວັນເສົາຈາກສວນນ້ຳພຸ','Saturday morning runs from Namphu Park'],y:'08/2025',u:'https://laotiantimes.com/2025/08/01/vientianes-running-boom-more-than-just-exercise-its-a-movement/'},
+{i:'book',g:'learn',n:'Institut français du Laos',t:['ຮຽນພາສາຝຣັ່ງ, ຫໍສະໝຸດ ແລະ ງານວັດທະນະທຳ ໃນວຽງຈັນ ແລະ ຫຼວງພະບາງ','French classes, library and culture events in Vientiane and Luang Prabang'],y:'12/2026',u:'https://www.if-laos.org/en/'},
+{i:'phrases',g:'learn',n:'Big Brother Mouse',t:['ນັກທ່ອງທ່ຽວມາລົມພາສາອັງກິດກັບນັກຮຽນລາວໄດ້ ບໍ່ຕ້ອງຈອງ','Visitors drop in to talk English with Lao students in Luang Prabang'],y:'',u:'https://www.bigbrothermouse.com/englishpractice.html',p:8}
 ]
 
 /* ---------- 3D map: layers, mascots, pins ---------- */
@@ -135,13 +135,31 @@ function drawEvents9(){
  $('#events').innerHTML=`<div class="mon15" role="group" aria-label="${t('ຊ່ວງເວລາ','Dates')}">${[['30',t('30 ມື້ຂ້າງໜ້າ','Next 30 days'),n(e=>e.a<=lim)],...ms.map(m=>[m,lo9(months9[+m.slice(5)-1]),n(e=>inMonth15(e,m))]),['all',t('ທັງປີ','All year'),n(()=>true)]].map(([k,a,c])=>`<button aria-pressed="${when9===k}" ${c?'':'class="nil"'} onclick="when9='${k}';drawEvents9()"><b>${a}</b><small>${t(c+' ງານ',c===1?'1 event':c+' events')}</small></button>`).join('')}</div><div class="pick9">${kinds9.map(([k,n])=>`<button class="gbtn" aria-pressed="${kind9===k}" onclick="kind9='${k}';drawEvents9()">${lo9(n)}</button>`).join('')}</div><ol class="ev15">${eventList9()}</ol><p class="src7">${t('ເຮົາກວດລາຍການນີ້ວັນທີ 31 ທັນວາ 2026. ບຸນທີ່ຂຽນ “ວັນປະມານ” ນັບຕາມດວງຈັນ ອາດເລື່ອນໄດ້ມື້ສອງມື້. ຖາມຜູ້ຈັດກ່ອນອອກເດີນທາງເດີ້.','We checked this list on 31 Dec 2026. “Date may move” means it follows the moon and can shift a day or two. Check with the organiser before you set off.')} <a target="_blank" rel="noopener" href="${VON}">VientianeON</a>, <a target="_blank" rel="noopener" href="https://events.laosway.com/en/events">Laosway Events</a>, <a target="_blank" rel="noopener" href="${ARC}">Asia Run Calendar</a></p>`
  $('.mon15').scrollLeft=x
 }
+// the next seven days as one picture: a bar runs across the days a meetup happens on
+const tint18={go:'#bfe0c4',eat:'#f5cda8',fun:'#f5c6cb',play:'#d3cdec',buy:'#f6d97a',talk:'#bfd7f0'}
+const dayOf18=o=>(new Date(today9).getUTCDay()+o)%7
+function pickDay18(day,k){
+ day9=day;drawAbroad9();$(`#abroad .hd18 [data-d="${day}"]`)?.focus({preventScroll:true})
+ const c=k>=0&&$('#m18-'+k);if(c){c.classList.add('lit18');c.scrollIntoView({block:'nearest'})}
+}
+function calendar18(){
+ const o7=[0,1,2,3,4,5,6],names=t(['ອາທິດ','ຈັນ','ອັງຄານ','ພຸດ','ພະຫັດ','ສຸກ','ເສົາ'],['Sun','Mon','Tue','Wed','Thu','Fri','Sat']),runs=[[],[],[]]
+ week9.forEach((x,k)=>{const on=o7.map(o=>x.d.includes(dayOf18(o))&&(!x.f||addDays9(today9,o)>=x.f)),h=+key9(x).slice(0,2);for(let o=0;o<7;o++)if(on[o]){let n=1;while(on[o+n])n++;runs[h<12?0:h<17?1:2].push({x,k,o,n});o+=n}})
+ const at18=o7.find(o=>dayOf18(o)===day9)
+ const bar=({x,k,o,n})=>{const d=at18>=o&&at18<o+n?day9:dayOf18(o);return `<button class="bar18 ${n>2?'w3':n>1?'w2':'w1'}" style="grid-column:${o+1}/span ${n};--k:${tint18[x.v]}" aria-label="${esc(time9(x)+' '+lo9(x.n)+', '+lo9(x.w))}" onclick="pickDay18(${d},${k})">${pic16(x.i)}<time>${time9(x)}</time><b>${lo9(x.n)}</b>${n>2?`<small>${lo9(x.w)}</small>`:''}</button>`}
+ return `<div class="cal18" style="--at:${at18}"><div class="hd18" role="group" aria-label="${t('ເລືອກວັນ','Choose a day')}">${o7.map(o=>`<button data-d="${dayOf18(o)}" aria-pressed="${o===at18}" onclick="pickDay18(${dayOf18(o)})"><small>${o?names[dayOf18(o)]:t('ມື້ນີ້','Today')}</small><b>${+addDays9(today9,o).slice(8)}</b></button>`).join('')}</div>
+${runs.map((r,j)=>r.length?`<div class="part18"><p>${[t('ເຊົ້າ','Morning'),t('ບ່າຍ','Afternoon'),t('ແລງ','Evening')][j]}</p><div>${r.sort((a,b)=>b.n-a.n||(key9(a.x)<key9(b.x)?-1:1)).map(bar).join('')}</div></div>`:'').join('')}</div>`
+}
 function drawAbroad9(){
  if(!$('#abroad'))return
- const names=t(['ອາທິດ','ຈັນ','ອັງຄານ','ພຸດ','ພະຫັດ','ສຸກ','ເສົາ'],['Sun','Mon','Tue','Wed','Thu','Fri','Sat']),now=new Date(today9).getUTCDay(),date=addDays9(today9,(day9-now+7)%7)
- $('#abroad').innerHTML=`<div class="days9" role="group" aria-label="${t('ວັນ','Day')}">${[1,2,3,4,5,6,0].map(x=>`<button aria-pressed="${day9===x}" onclick="day9=${x};drawAbroad9()"><b>${names[x]}</b><small>${x===now?t('ມື້ນີ້','Today'):+addDays9(today9,(x-now+7)%7).slice(8)}</small></button>`).join('')}</div>
-<ul class="wk9">${on9(day9,date).map(x=>`<li><time>${time9(x)}</time><div><b>${lo9(x.n)}</b><span>${lo9(x.w)}</span></div>${x.c?'':`<em>${t('ຖາມເຂົາກ່ອນໄປ','Ask before you go')}</em>`}<a target="_blank" rel="noopener" href="${x.u}">${t('ລາຍລະອຽດ','Details')}</a></li>`).join('')}</ul>
-<div class="cols9"><div><h2>${t('ຢາກເຂົ້າກຸ່ມບໍ?','Want to join a group?')}</h2><div class="pick9">${[['all',t('ທັງໝົດ','All')],['meet',t('ພົບໝູ່','Meet people')],['sport',t('ກິລາ','Sport')],['learn',t('ພາສາ','Languages')]].map(([k,n])=>`<button class="gbtn" aria-pressed="${group9===k}" onclick="group9='${k}';drawAbroad9()">${n}</button>`).join('')}</div><ul class="gr9">${groups9.filter(g=>group9==='all'||g.g===group9).map(g=>`<li><a target="_blank" rel="noopener" href="${g.u}">${g.n}</a><span>${lo9(g.t)}</span><small>${g.y?t('ຂໍ້ມູນຂອງ ','Info from ')+g.y:t('ບໍ່ຮູ້ວ່າຂໍ້ມູນໃໝ່ສ່ຳໃດ, ຖາມກ່ອນໄປ','We don’t know how recent this is, so ask first')}</small></li>`).join('')}</ul></div>
-<aside><h2>${t('ຫາກໍມາຮອດບໍ?','Just landed?')}</h2>${[["guide7(2,cur)",t('ວີຊາ ແລະ ດ່ານ','Visas and borders'),t('ຢູ່ໄດ້ຈັກມື້ ແລະ ຕື່ມຟອມໃດ','How long you can stay, which form to fill in')],["guide7(4,cur)",t('ລົດໄຟ, ລົດເມ, ເຮືອ','Trains, buses, boats'),t('ເວລາ ແລະ ຄ່າປີ້','Times and fares')],["phrases()",t('ເວົ້າລາວຄຳທຳອິດ','First words in Lao'),t('ທັກທາຍ, ຂອບໃຈ, ຖາມລາຄາ','Greetings, thanks, asking prices')],["guide7(3,cur)",t('ເຮັດແນວໃດໃຫ້ງາມ','Good manners'),t('ເຂົ້າວັດ ແລະ ຕັກບາດ','Temples and the alms round')]].map(([f,a,b])=>`<button class="row9" onclick="${f}"><span><b>${a}</b><small>${b}</small></span></button>`).join('')}<button class="btn" onclick="ask(13,null,4)">${t('ຊອກໝູ່ໄປນຳກັນ','Find someone to go with')}</button></aside></div>`
+ const o=[0,1,2,3,4,5,6].find(o=>dayOf18(o)===day9),date=addDays9(today9,o),list=on9(day9,date),n=list.length
+ $('#abroad').innerHTML=`<h2 class="big15">${t('7 ມື້ນີ້ ໄປພົບໝູ່ໃສໄດ້?','Where to meet people in the next 7 days')}</h2><p class="sub18">${t('ແຕະວັນ ຫຼື ຮູບ ເພື່ອເບິ່ງບ່ອນ ແລະ ໂມງ.','Tap a day or a picture to see the place and time.')}</p>${calendar18()}
+<h2 class="when18">${o?days15()[day9]:t('ມື້ນີ້','Today')} ${+date.slice(8)} ${lo9(months9[+date.slice(5,7)-1])}${t(' ໄປໄດ້ '+n+' ບ່ອນ',n===1?', 1 place to go':', '+n+' places to go')}</h2>
+<ul class="day18">${list.map(x=>`<li id="m18-${week9.indexOf(x)}" style="--k:${tint18[x.v]}">${pic16(x.i)}<div><time>${time9(x)}</time><b>${lo9(x.n)}</b><p>${lo9(x.w)}</p>${x.c?'':`<em>${t('ຖາມເຂົາກ່ອນໄປ','Ask before you go')}</em>`}<a target="_blank" rel="noopener" href="${x.u}">${t('ລາຍລະອຽດ','Details')}</a></div></li>`).join('')}</ul>
+<div class="duo18">${pic16('people')}<p><b>${t('ບໍ່ຢາກໄປຄົນດຽວບໍ?','Rather not go alone?')}</b>${t('ຂຽນບອກໃນກະດານລົມ ໃຫ້ຄົນອື່ນໄປນຳ.','Post on the board and see who wants to join.')}</p><button class="btn" onclick="ask(13,null,4)">${t('ຊອກໝູ່ໄປນຳກັນ','Find someone to go with')}</button></div>
+<h2 class="big15">${t('ຢາກເຂົ້າກຸ່ມບໍ?','Want to join a group?')}</h2><div class="pick9">${[['all',t('ທັງໝົດ','All')],['meet',t('ພົບໝູ່','Meet people')],['sport',t('ກິລາ','Sport')],['learn',t('ພາສາ','Languages')]].map(([k,n])=>`<button class="gbtn" data-g="${k}" aria-pressed="${group9===k}" onclick="group9='${k}';drawAbroad9();$('#abroad [data-g=${k}]').focus({preventScroll:true})">${n}</button>`).join('')}</div>
+<ul class="grp18">${groups9.filter(g=>group9==='all'||g.g===group9).map(g=>`<li><a target="_blank" rel="noopener" href="${g.u}"><i style="background:${tint18[{meet:'eat',sport:'go',learn:'talk'}[g.g]]}">${pic16(g.i)}</i><b>${g.n}</b><span>${lo9(g.t)}</span><small>${g.y?t('ຂໍ້ມູນຂອງ ','Info from ')+g.y:t('ບໍ່ຮູ້ວ່າຂໍ້ມູນໃໝ່ສ່ຳໃດ, ຖາມກ່ອນໄປ','We don’t know how recent this is, so ask first')}</small></a></li>`).join('')}</ul>
+<h2 class="big15">${t('ຫາກໍມາຮອດບໍ?','Just landed?')}</h2><div class="new18">${[["guide7(2,cur)",'before',t('ວີຊາ ແລະ ດ່ານ','Visas and borders'),t('ຢູ່ໄດ້ຈັກມື້ ແລະ ຕື່ມຟອມໃດ','How long you can stay, which form to fill in')],["guide7(4,cur)",'travel',t('ລົດໄຟ, ລົດເມ, ເຮືອ','Trains, buses, boats'),t('ເວລາ ແລະ ຄ່າປີ້','Times and fares')],["phrases()",'phrases',t('ເວົ້າລາວຄຳທຳອິດ','First words in Lao'),t('ທັກທາຍ, ຂອບໃຈ, ຖາມລາຄາ','Greetings, thanks, asking prices')],["guide7(3,cur)",'culture',t('ເຮັດແນວໃດໃຫ້ງາມ','Good manners'),t('ເຂົ້າວັດ ແລະ ຕັກບາດ','Temples and the alms round')]].map(([f,k,a,b])=>`<button onclick="${f}">${pic16(k)}<b>${a}</b><small>${b}</small></button>`).join('')}</div>`
 }
 function sections9(){drawEvents9();drawAbroad9()}
 // the province list shows a name only while that province is open
